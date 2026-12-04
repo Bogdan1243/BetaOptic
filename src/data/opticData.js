@@ -316,13 +316,7 @@ export const FRAME_BRANDS_EXTRA = [
     material: "Acetat Clasic & Inox Fin",
     desc: "Rafinament mediteranean parizian, linii fluide și accente de croială impecabilă"
   },
-  {
-    name: "Balenciaga",
-    origin: "Franța",
-    category: "Avangardă High-Fashion",
-    material: "Acetat Dens & Aliaje Turnate",
-    desc: "Siluete futuriste sculpturale, linii cat-eye ascuțite și volumetrii avangardiste"
-  },
+
   {
     name: "Bulget",
     origin: "Europa",
