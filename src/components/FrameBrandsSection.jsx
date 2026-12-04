@@ -1,8 +1,8 @@
 import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Glasses, ChevronLeft, ChevronRight, Grid, Gem, Sun } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Grid, Gem, Sun } from 'lucide-react';
 import { FRAME_BRANDS_MAIN, SUNGLASS_BRANDS_MAIN, FRAME_BRANDS_EXTRA } from '../data/opticData';
-import { getBrandLogo } from '../data/brandLogos';
+import BrandLogo from './BrandLogo';
 import { MobileCarouselGrid } from './CardCarousel';
 
 // Renders a featured brand card (shared by eyeglasses and sunglasses grids)
@@ -179,7 +179,7 @@ export default function FrameBrandsSection({ onOpenExtraFrames }) {
               {FRAME_BRANDS_EXTRA.map((item, i) => (
                   <div
                       key={i}
-                      className="flex-none min-w-[240px] p-4 rounded-xl bg-[#FAF8F5] border border-[#172554]/10 hover:border-[#172554]/30 transition-all flex items-center justify-between"
+                      className="flex-none min-w-[265px] p-4 rounded-xl bg-[#FAF8F5] border border-[#172554]/10 hover:border-[#172554]/30 transition-all flex items-center justify-between gap-3"
                   >
                     <div>
                       <h4 className="serif-title text-lg font-bold text-[#172554]">{item.name}</h4>
@@ -190,20 +190,7 @@ export default function FrameBrandsSection({ onOpenExtraFrames }) {
                         </span>
                       )}
                     </div>
-                    <div className="w-12 h-12 rounded-full bg-white border border-[#172554]/10 flex items-center justify-center text-[#172554] overflow-hidden shrink-0 ml-3">
-                      {getBrandLogo(item.name) ? (
-                          <img
-                              src={getBrandLogo(item.name)}
-                              alt={`Logo ${item.name}`}
-                              width="32"
-                              height="32"
-                              className="w-8 h-8 object-contain"
-                              loading="lazy"
-                          />
-                      ) : (
-                          <Glasses className="w-5 h-5" />
-                      )}
-                    </div>
+                    <BrandLogo name={item.name} />
                   </div>
               ))}
             </div>

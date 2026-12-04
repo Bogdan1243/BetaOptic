@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Disc, Glasses, Sparkles, ShieldCheck, Check, Gift, Calendar } from 'lucide-react';
+import { X, Disc, Sparkles, ShieldCheck, Check, Gift, Calendar } from 'lucide-react';
 import { ATELIER_GALLERY, FRAME_BRANDS_EXTRA } from '../data/opticData';
-import { getBrandLogo } from '../data/brandLogos';
+import BrandLogo from './BrandLogo';
 import { MobileCarouselGrid } from './CardCarousel';
 import ofertaLuniiImage from '../assets/oferta-lunii-nikon.webp';
 import ofertaLuniiImage640 from '../assets/oferta-lunii-nikon-640w.webp';
@@ -261,24 +261,11 @@ export function ExtraFramesModal({ isOpen, onClose }) {
                 {ALL_FRAME_BRANDS_GRID.map((f, idx) => (
                     <div key={idx} className="p-5 rounded-2xl bg-[#F4EFE6] border border-[#E5DEC9] hover:border-[#172554]/30 transition-all flex flex-col justify-between">
                       <div>
-                        <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center justify-between gap-2 mb-3">
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] uppercase font-bold tracking-wider bg-[#172554] text-[#FAF8F5]">
                         {f.origin}
                       </span>
-                          <div className="w-12 h-12 rounded-full bg-white border border-[#172554]/10 flex items-center justify-center overflow-hidden shrink-0">
-                            {getBrandLogo(f.name) ? (
-                                <img
-                                    src={getBrandLogo(f.name)}
-                                    alt={`Logo ${f.name}`}
-                                    width="32"
-                                    height="32"
-                                    className="w-8 h-8 object-contain"
-                                    loading="lazy"
-                                />
-                            ) : (
-                                <Glasses className="w-5 h-5 text-[#C5A059]" />
-                            )}
-                          </div>
+                          <BrandLogo name={f.name} />
                         </div>
                         <h4 className="serif-title text-2xl font-bold text-[#172554] mb-1">{f.name}</h4>
                         <p className="text-xs text-[#172554]/70 mb-2 font-medium">{f.category}</p>

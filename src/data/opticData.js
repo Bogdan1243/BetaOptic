@@ -1,5 +1,5 @@
-import myVideo from '../assets/Video_Atelier.mp4';
-import myVideoMobile from '../assets/Video_Atelier-mobile.mp4';
+import myVideo from '../assets/Video_Atelier_Card_Dreapta.mp4';
+import myVideoMobile from '../assets/Video_Atelier_Card_Dreapta-mobile.mp4';
 import pozaAtelier from '../assets/A-53.webp';
 import pozaAtelier640 from '../assets/A-53-640w.webp';
 import pozaAtelier960 from '../assets/A-53-960w.webp';

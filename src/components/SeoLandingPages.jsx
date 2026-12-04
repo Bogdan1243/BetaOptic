@@ -20,7 +20,7 @@ import {
   PROCESS_STEPS,
   ATELIER_GALLERY,
 } from '../data/opticData';
-import { getBrandLogo } from '../data/brandLogos';
+import BrandLogo from './BrandLogo';
 import LocationSection from './LocationSection';
 
 const VIDEO_POSTER_SVG =
@@ -313,24 +313,11 @@ export function FramesSeoPage({ onBack }) {
                 className="p-5 rounded-2xl bg-[#F4EFE6] border border-[#E5DEC9] flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center justify-between gap-2 mb-3">
                     <span className="px-2.5 py-0.5 rounded-full text-[10px] uppercase font-bold tracking-wider bg-[#172554] text-[#FAF8F5]">
                       {f.origin}
                     </span>
-                    <div className="w-11 h-11 rounded-full bg-white border border-[#172554]/10 flex items-center justify-center overflow-hidden shrink-0">
-                      {getBrandLogo(f.name) ? (
-                        <img
-                          src={getBrandLogo(f.name)}
-                          alt={`Rame ochelari ${f.name} Timișoara`}
-                          width="32"
-                          height="32"
-                          className="w-7 h-7 object-contain"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <Glasses className="w-4 h-4 text-[#C5A059]" />
-                      )}
-                    </div>
+                    <BrandLogo name={f.name} />
                   </div>
                   <h3 className="serif-title text-2xl font-bold text-[#172554] mb-1">
                     {f.name}

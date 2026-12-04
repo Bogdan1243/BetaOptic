@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Grid, Cpu } from 'lucide-react';
-import rightCardVideo from '../assets/Video_Atelier_Card_Dreapta.mp4';
-import rightCardVideoMobile from '../assets/Video_Atelier_Card_Dreapta-mobile.mp4';
+import rightCardVideo from '../assets/Video_Atelier.mp4';
+import rightCardVideoMobile from '../assets/Video_Atelier-mobile.mp4';
 
 const VIDEO_POSTER_SVG =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'/%3E";
