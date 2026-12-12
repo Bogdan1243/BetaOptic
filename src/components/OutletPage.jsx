@@ -74,7 +74,8 @@ const OUTLET_OFFER_TABS = [
       'Oferta perfectă pentru o pereche de rezervă sau o a doua ramă!',
       'Tehnologia Z Suite Progressives — puterea contrastului și o nouă eră de lentile progresive.',
     ],
-    footnote: '*Acordarea perechii gratuite este condiționată de achiziția unei rame noi din magazin. Promoție valabilă până la data de 31 decembrie 2026.',
+    footnote: '*Acordarea perechii gratuite este condiționată de achiziția unei rame noi din magazin.',
+    validityNote: '*Promoție valabilă doar până la data de 19 decembrie.',
   },
 ];
 
@@ -334,6 +335,16 @@ export default function OutletPage({ onBack }) {
                   )}
                 </AnimatePresence>
               </div>
+
+              <motion.div
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 1, delay: 0.25 }}
+                className="md:self-end inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 backdrop-blur-md text-[#FAF8F5] shadow-md text-[10px] sm:text-[11px] font-semibold tracking-wide"
+              >
+                <Calendar className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+                <span>Program de sărbători Închis : 21 Decembrie - 9 Ianuarie</span>
+              </motion.div>
             </nav>
           </header>
 
@@ -584,10 +595,15 @@ export default function OutletPage({ onBack }) {
                         </div>
                       )}
 
-                      {activeOffer.footnote && (
-                        <p className="pt-3 border-t border-[#FAF8F5]/15 text-[11px] text-[#FAF8F5]/60 leading-relaxed">
-                          {activeOffer.footnote}
-                        </p>
+                      {(activeOffer.footnote || activeOffer.validityNote) && (
+                        <div className="pt-3 border-t border-[#FAF8F5]/15 space-y-1.5 text-[11px] text-[#FAF8F5]/60 leading-relaxed">
+                          {activeOffer.footnote && <p>{activeOffer.footnote}</p>}
+                          {activeOffer.validityNote && (
+                            <p className="text-sm sm:text-base font-bold text-[#FAF8F5]">
+                              {activeOffer.validityNote}
+                            </p>
+                          )}
+                        </div>
                       )}
                     </div>
                   </div>

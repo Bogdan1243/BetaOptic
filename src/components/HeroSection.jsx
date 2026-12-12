@@ -10,8 +10,8 @@ import { HERO_DATA } from '../data/opticData';
 import CardCarousel from './CardCarousel';
 
 const OFFER_MENU_ITEMS = [
-  { id: 'saptamana', label: 'Oferta săptămânii', subtitle: '-40% Gigi Studios, Montblanc, Chloé, Philipp Plein', icon: Calendar, badge: 'Activă' },
-  { id: 'luna', label: 'Oferta lunii', subtitle: 'Nikon 1+1 Cadou', icon: Gift, badge: 'Activă' },
+  { id: 'saptamana', label: 'Oferta săptămânii', subtitle: '-40% Montblanc', icon: Calendar, badge: 'Activă' },
+  { id: 'luna', label: 'Oferta lunii', subtitle: 'Nikon 1+1 Cadou • Până la 19 Dec', icon: Gift, badge: 'Activă' },
 ];
 
 export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }) {
@@ -302,6 +302,16 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
               )}
             </AnimatePresence>
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.25 }}
+            className="md:self-end inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 backdrop-blur-md text-[#FAF8F5] shadow-md text-[10px] sm:text-[11px] font-semibold tracking-wide"
+          >
+            <Calendar className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
+            <span>Program de sărbători Închis : 21 Decembrie - 9 Ianuarie</span>
+          </motion.div>
         </nav>
       </header>
 
