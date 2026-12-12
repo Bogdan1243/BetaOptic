@@ -305,6 +305,12 @@ export function ActiveOffersSection({ onOpenOffer }) {
                 />
               </div>
 
+              <div className="mb-3">
+                <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#660413] text-[#FAF8F5] text-xs sm:text-sm font-bold shadow-xs">
+                  Valabil doar până la 19 decembrie
+                </span>
+              </div>
+
               <h3 className="serif-title text-2xl sm:text-3xl font-bold text-[#172554] mb-2">
                 Nikon Presio Z — 1+1 Cadou
               </h3>
@@ -318,13 +324,8 @@ export function ActiveOffersSection({ onOpenOffer }) {
               </p>
             </div>
 
-            <div className="pt-4 border-t border-[#172554]/10 flex items-end justify-between gap-2 text-xs text-[#172554]/70">
-              <span>
-                *Condiționat de achiziția unei rame noi{' '}
-                <strong className="block text-sm sm:text-base font-bold text-[#172554] mt-0.5">
-                  (valabil doar până la 19 decembrie)
-                </strong>
-              </span>
+            <div className="pt-4 border-t border-[#172554]/10 flex items-center justify-between gap-2 text-xs text-[#172554]/70">
+              <span>*Condiționat de achiziția unei rame noi</span>
               <span className="font-semibold text-[#172554] group-hover:text-[#8A6928] transition-colors shrink-0 ml-2">
                 Vezi detalii →
               </span>
@@ -502,10 +503,16 @@ export function OffersModal({ isOpen, activeTab = 'luna', onTabChange, onClose }
                 {/* Offer Details */}
                 <div className="md:col-span-5 flex flex-col justify-between space-y-5">
                   <div className="space-y-4">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C5A059]/20 text-[#172554] border border-[#C5A059]/40 text-[11px] uppercase tracking-wider font-bold">
-                      <Gift className="w-3.5 h-3.5 text-[#C5A059]" />
-                      Oferta Lunii • Activă
-                    </span>
+                    <div className="flex flex-col items-start gap-2.5">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C5A059]/20 text-[#172554] border border-[#C5A059]/40 text-[11px] uppercase tracking-wider font-bold">
+                        <Gift className="w-3.5 h-3.5 text-[#C5A059]" />
+                        Oferta Lunii • Activă
+                      </span>
+
+                      <p className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#660413] text-[#FAF8F5] text-xs sm:text-sm font-bold shadow-xs">
+                        Promoție valabilă doar până la data de 19 decembrie
+                      </p>
+                    </div>
 
                     <h4 className="serif-title text-2xl sm:text-4xl font-bold text-[#172554] leading-tight">
                       Nikon 1+1 Cadou
@@ -533,9 +540,6 @@ export function OffersModal({ isOpen, activeTab = 'luna', onTabChange, onClose }
 
                   <div className="pt-4 border-t border-[#E5DEC9] space-y-2 text-[11px] text-[#172554]/60 leading-relaxed">
                     <p>*Acordarea perechii gratuite este condiționată de achiziția unei rame noi din magazinul partener.</p>
-                    <p className="text-sm sm:text-base font-bold text-[#172554]">
-                      *Promoție valabilă doar până la data de 19 decembrie.
-                    </p>
                   </div>
                 </div>
               </motion.div>

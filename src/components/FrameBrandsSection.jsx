@@ -55,9 +55,6 @@ const renderBrandCard = (brand, index) => {
           </p>
         </div>
 
-        <div className="pt-5 sm:pt-6 mt-5 sm:mt-6 border-t border-[#172554]/10 flex max-sm:flex-wrap items-center justify-between max-sm:gap-2 text-xs text-[#172554]/70">
-          <span className="tracking-wider uppercase">Proba Anatomică în Atelier</span>
-        </div>
       </motion.div>
   );
 };

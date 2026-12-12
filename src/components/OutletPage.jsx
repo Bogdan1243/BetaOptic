@@ -5,10 +5,18 @@ import outletExterior from '../assets/outlet-exterior.webp';
 import outletExterior640 from '../assets/outlet-exterior-640w.webp';
 import outletExterior960 from '../assets/outlet-exterior-960w.webp';
 import outletExterior1280 from '../assets/outlet-exterior-1280w.webp';
-import outletInterior from '../assets/outlet-interior.webp';
-import outletInterior640 from '../assets/outlet-interior-640w.webp';
-import outletInterior960 from '../assets/outlet-interior-960w.webp';
-import outletInterior1280 from '../assets/outlet-interior-1280w.webp';
+import outletInterior2 from '../assets/outlet-interior-2.webp';
+import outletInterior2_640 from '../assets/outlet-interior-2-640w.webp';
+import outletInterior2_960 from '../assets/outlet-interior-2-960w.webp';
+import outletInterior2_1280 from '../assets/outlet-interior-2-1280w.webp';
+import outletInterior3 from '../assets/outlet-interior-3.webp';
+import outletInterior3_640 from '../assets/outlet-interior-3-640w.webp';
+import outletInterior3_960 from '../assets/outlet-interior-3-960w.webp';
+import outletInterior3_1280 from '../assets/outlet-interior-3-1280w.webp';
+import outletInterior4 from '../assets/outlet-interior-4.webp';
+import outletInterior4_640 from '../assets/outlet-interior-4-640w.webp';
+import outletInterior4_960 from '../assets/outlet-interior-4-960w.webp';
+import outletInterior4_1280 from '../assets/outlet-interior-4-1280w.webp';
 import outletHero from '../assets/outlet-hero.webp';
 import outletHero640 from '../assets/outlet-hero-640w.webp';
 import outletHero960 from '../assets/outlet-hero-960w.webp';
@@ -75,7 +83,7 @@ const OUTLET_OFFER_TABS = [
       'Tehnologia Z Suite Progressives — puterea contrastului și o nouă eră de lentile progresive.',
     ],
     footnote: '*Acordarea perechii gratuite este condiționată de achiziția unei rame noi din magazin.',
-    validityNote: '*Promoție valabilă doar până la data de 19 decembrie.',
+    validityNote: 'Promoție valabilă doar până la data de 19 decembrie',
   },
 ];
 
@@ -92,14 +100,34 @@ export const OUTLET_GALLERY_IMAGES = [
     caption: 'Exteriorul showroom-ului Beta Optic Outlet',
   },
   {
-    id: 'outlet-int',
-    src: outletInterior,
-    srcSet: `${outletInterior640} 640w, ${outletInterior960} 960w, ${outletInterior1280} 1200w, ${outletInterior} 1440w`,
+    id: 'outlet-int-2',
+    src: outletInterior2,
+    srcSet: `${outletInterior2_640} 640w, ${outletInterior2_960} 960w, ${outletInterior2_1280} 1280w, ${outletInterior2} 1440w`,
     sizes: '(max-width: 767px) 360px, (max-width: 1023px) 640px, 1440px',
-    width: 1200,
-    height: 1600,
-    title: 'Interiorul Beta Optic Outlet',
-    caption: 'Spațiu modern de consiliere și expunere a ramelor',
+    width: 1440,
+    height: 1080,
+    title: 'Showroom Beta Optic Outlet',
+    caption: 'Zonă de primire și consiliere personalizată',
+  },
+  {
+    id: 'outlet-int-3',
+    src: outletInterior3,
+    srcSet: `${outletInterior3_640} 640w, ${outletInterior3_960} 960w, ${outletInterior3_1280} 1280w, ${outletInterior3} 1440w`,
+    sizes: '(max-width: 767px) 360px, (max-width: 1023px) 640px, 1440px',
+    width: 1440,
+    height: 1080,
+    title: 'Colecții Rame Beta Optic Outlet',
+    caption: 'Expoziție de rame de vedere și ochelari de soare',
+  },
+  {
+    id: 'outlet-int-4',
+    src: outletInterior4,
+    srcSet: `${outletInterior4_640} 640w, ${outletInterior4_960} 960w, ${outletInterior4_1280} 1280w, ${outletInterior4} 1440w`,
+    sizes: '(max-width: 767px) 360px, (max-width: 1023px) 640px, 1440px',
+    width: 1440,
+    height: 1080,
+    title: 'Spațiu Expozițional Outlet',
+    caption: 'Atmosferă luminoasă și selecție variată de branduri',
   },
 ];
 
@@ -565,10 +593,18 @@ export default function OutletPage({ onBack }) {
                         </div>
                       )}
 
-                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/30 text-[#FAF8F5] text-[11px] uppercase tracking-widest font-bold">
-                        <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
-                        {activeOffer.label} • Activă în Outlet
-                      </span>
+                      <div className="flex flex-col items-start gap-2.5">
+                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#C5A059]/20 border border-[#C5A059]/30 text-[#FAF8F5] text-[11px] uppercase tracking-widest font-bold">
+                          <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
+                          {activeOffer.label} • Activă în Outlet
+                        </span>
+
+                        {activeOffer.validityNote && (
+                          <p className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 text-[#FAF8F5] text-xs sm:text-sm font-bold shadow-xs">
+                            {activeOffer.validityNote}
+                          </p>
+                        )}
+                      </div>
 
                       <h3 className="serif-title text-2xl sm:text-4xl font-bold text-[#FAF8F5] leading-tight">
                         {activeOffer.title}
@@ -595,15 +631,10 @@ export default function OutletPage({ onBack }) {
                         </div>
                       )}
 
-                      {(activeOffer.footnote || activeOffer.validityNote) && (
-                        <div className="pt-3 border-t border-[#FAF8F5]/15 space-y-1.5 text-[11px] text-[#FAF8F5]/60 leading-relaxed">
-                          {activeOffer.footnote && <p>{activeOffer.footnote}</p>}
-                          {activeOffer.validityNote && (
-                            <p className="text-sm sm:text-base font-bold text-[#FAF8F5]">
-                              {activeOffer.validityNote}
-                            </p>
-                          )}
-                        </div>
+                      {activeOffer.footnote && (
+                        <p className="pt-3 border-t border-[#FAF8F5]/15 text-[11px] text-[#FAF8F5]/60 leading-relaxed">
+                          {activeOffer.footnote}
+                        </p>
                       )}
                     </div>
                   </div>
@@ -664,15 +695,6 @@ export default function OutletPage({ onBack }) {
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#172554]/80 via-transparent to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
-                  <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 text-[#FAF8F5]">
-                    <h3 className="serif-title text-xl sm:text-2xl font-bold leading-snug">
-                      {img.title}
-                    </h3>
-                    {img.caption && (
-                        <p className="text-sm md:text-xs text-[#FAF8F5]/80 mt-1">{img.caption}</p>
-                    )}
-                  </div>
                 </motion.div>
             ))}
 
