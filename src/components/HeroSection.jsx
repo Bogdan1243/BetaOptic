@@ -77,11 +77,16 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
             />
           </div>
           <div>
-            <span className="font-[Arial] text-3xl sm:text-4xl font-black tracking-widest text-[#172554] uppercase block leading-tight">
-              BETA OPTIC<sup className="text-base sm:text-lg font-bold align-super ml-0.5">®</sup>
-            </span>
-            <span className="block text-sm sm:text-base tracking-[0.2em] text-[#172554] uppercase font-extrabold mt-0.5 leading-snug">
-              Strada Lucian Blaga nr.7<span className="sr-only">, Timișoara</span> <br/>
+            <h1>
+              <span className="font-[Arial] text-3xl sm:text-4xl font-black tracking-widest text-[#172554] uppercase block leading-tight whitespace-nowrap">
+                BETA OPTIC<sup className="text-base sm:text-lg font-bold align-super ml-0.5">®</sup>
+              </span>
+              <span className="block text-xs sm:text-sm tracking-[0.16em] text-[#172554]/90 uppercase font-bold mt-1 leading-snug">
+                Optică Medicală - Consult Oftalmologic
+              </span>
+            </h1>
+            <span className="block text-sm sm:text-base tracking-[0.18em] text-[#172554] uppercase font-extrabold mt-1 leading-snug">
+              Strada Lucian Blaga nr. 7, Timișoara <br/>
               0721 316 224
             </span>
             <ul className="mt-4 sm:mt-5 pt-1 space-y-1.5 text-[11px] sm:text-xs tracking-[0.15em] text-[#172554] uppercase font-bold">
@@ -238,16 +243,6 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
 
       {/* Main Hero Content — pushed lower so the storefront sign in the background photo remains visible */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-44 md:pt-60 pb-10 sm:pb-14 md:pb-16 text-center flex flex-col items-center justify-end mt-auto w-full">
-        {/* Clean Visible SEO H1 Tag Above Slogan */}
-        <motion.h1
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="inline-flex items-center px-4 sm:px-5 py-1.5 rounded-full border border-[#172554]/20 bg-[#FAF8F5]/85 backdrop-blur-md text-[#172554] text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.16em] font-semibold mb-4 sm:mb-6 shadow-xs"
-        >
-          Beta Optic Timișoara — Optică Medicală &amp; Consult Oftalmologic
-        </motion.h1>
-
         {/* Main Slogan strictly requested */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
