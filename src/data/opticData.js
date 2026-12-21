@@ -31,7 +31,7 @@ export const HERO_DATA = {
       question: "Timpul alocat finalizării comenzii depinde de tipul lentilelor alese. Deoarece montajul se face în laboratorul nostru propriu din Timișoara, predarea este rapidă și atent verificată.",
     },
     {
-      question: "Colaborăm cu Nikon — ca unici parteneri oficiali în Timișoara —, Zeiss, Hoya, Essilor și ItalLenti, iar portofoliul de rame include Brunello Cucinelli, Linda Farrow, Henry Jullien, Blackfin, Miu Miu, Maui Jim, Tom Ford și Ray-Ban.",
+      question: "Colaborăm cu Nikon — ca unici parteneri oficiali în Timișoara — Hoya, Zeiss, Essilor și ItalLenti, iar portofoliul de rame include Brunello Cucinelli, Linda Farrow, Henry Jullien, Blackfin, Miu Miu, Maui Jim, Tom Ford și Ray-Ban.",
 
     },
     // DE VERIFICAT: Adaugă perioada exactă de garanție comercială (ex. 24 luni) pentru rame și tratamentele lentilelor.

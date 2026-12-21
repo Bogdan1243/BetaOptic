@@ -5,12 +5,20 @@ import unitateOftalmologica from '../assets/cabinet/unitate-oftalmologica-biomic
 import unitateOftalmologica640 from '../assets/cabinet/unitate-oftalmologica-biomicroscop-foropter-topcon-640w.webp';
 import plusoptixPediatric from '../assets/cabinet/plusoptix-autorefractometru-pediatric.webp';
 import plusoptixPediatric640 from '../assets/cabinet/plusoptix-autorefractometru-pediatric-640w.webp';
-import topconMyah from '../assets/cabinet/topcon-myah-biometru-topograf-cornean.webp';
-import topconMyah640 from '../assets/cabinet/topcon-myah-biometru-topograf-cornean-640w.webp';
+import plusoptixProfil from '../assets/cabinet/plusoptix-autorefractometru-pediatric-profil.webp';
+import plusoptixProfil640 from '../assets/cabinet/plusoptix-autorefractometru-pediatric-profil-640w.webp';
+import plusoptixEcran from '../assets/cabinet/plusoptix-autorefractometru-pediatric-ecran.webp';
+import plusoptixEcran640 from '../assets/cabinet/plusoptix-autorefractometru-pediatric-ecran-640w.webp';
+import topconMyahFata from '../assets/cabinet/topcon-myah-biometru-topograf-cornean-fata.webp';
+import topconMyahFata640 from '../assets/cabinet/topcon-myah-biometru-topograf-cornean-fata-640w.webp';
+import topconMyahLateral from '../assets/cabinet/topcon-myah-biometru-topograf-cornean-lateral.webp';
+import topconMyahLateral640 from '../assets/cabinet/topcon-myah-biometru-topograf-cornean-lateral-640w.webp';
+import topconMyahScreen from '../assets/cabinet/topcon-myah-ecran-diagnostic-cornean.webp';
+import topconMyahScreen640 from '../assets/cabinet/topcon-myah-ecran-diagnostic-cornean-640w.webp';
+import cabinetAnsamblu from '../assets/cabinet/cabinet-oftalmologic-beta-optic-ansamblu.webp';
+import cabinetAnsamblu640 from '../assets/cabinet/cabinet-oftalmologic-beta-optic-ansamblu-640w.webp';
 import biomicroscopTopcon from '../assets/cabinet/biomicroscop-topcon-tonometru-pahimetru.webp';
 import biomicroscopTopcon640 from '../assets/cabinet/biomicroscop-topcon-tonometru-pahimetru-640w.webp';
-import topconTrk2p from '../assets/cabinet/topcon-trk-2p-autorefractometru-tonometru.webp';
-import topconTrk2p640 from '../assets/cabinet/topcon-trk-2p-autorefractometru-tonometru-640w.webp';
 import {
   ArrowLeft,
   ShieldCheck,
@@ -26,50 +34,77 @@ import { MobileCarouselGrid } from './CardCarousel';
 const WHATSAPP_NUMBER = '40721316224';
 
 const CABINET_EQUIPMENT_PHOTOS = [
+  // Rândul 1: Ansamblu cabinet + Biomicroscop + Unitate oftalmologică
+  {
+    id: 'cabinet-oftalmologic-beta-optic-ansamblu',
+    src: cabinetAnsamblu,
+    srcSet: `${cabinetAnsamblu640} 640w, ${cabinetAnsamblu} 1280w`,
+    sizes: '(max-width: 767px) 360px, 480px',
+    width: 1280,
+    height: 960,
+    alt: 'Cabinet oftalmologic Beta Optic Timișoara — vedere de ansamblu cu unitate Topcon',
+    gridClass: 'aspect-[4/3]',
+    imgPosition: 'object-center',
+  },
   {
     id: 'biomicroscop-topcon-tonometru-pahimetru',
     src: biomicroscopTopcon,
     srcSet: `${biomicroscopTopcon640} 640w, ${biomicroscopTopcon} 960w`,
-    sizes: '(max-width: 767px) 360px, 640px',
+    sizes: '(max-width: 767px) 360px, 480px',
     width: 960,
     height: 1280,
     alt: 'Biomicroscop oftalmologic cu lampă cu fantă și tonometru Topcon TRK-2P — Beta Optic Timișoara',
-    gridClass: 'md:col-span-3 aspect-[4/3]',
+    gridClass: 'aspect-[4/3]',
     imgPosition: 'object-center',
   },
   {
     id: 'unitate-oftalmologica-biomicroscop-foropter-topcon',
     src: unitateOftalmologica,
     srcSet: `${unitateOftalmologica640} 640w, ${unitateOftalmologica} 1280w`,
-    sizes: '(max-width: 767px) 360px, 640px',
+    sizes: '(max-width: 767px) 360px, 480px',
     width: 1280,
     height: 960,
     alt: 'Unitate oftalmologică cu foropter, biomicroscop și autorefractometru Topcon — Beta Optic Timișoara',
-    gridClass: 'md:col-span-3 aspect-[4/3]',
+    gridClass: 'aspect-[4/3]',
     imgPosition: 'object-center',
   },
+  // Rândul 2: Topcon MYAH (față, lateral, ecran)
   {
-    id: 'topcon-myah-biometru-topograf-cornean',
-    src: topconMyah,
-    srcSet: `${topconMyah640} 640w, ${topconMyah} 960w`,
+    id: 'topcon-myah-biometru-topograf-cornean-lateral',
+    src: topconMyahLateral,
+    srcSet: `${topconMyahLateral640} 640w, ${topconMyahLateral} 1280w`,
+    sizes: '(max-width: 767px) 360px, 480px',
+    width: 1280,
+    height: 960,
+    alt: 'Biometru optic și topograf cornean Topcon MYAH (vedere laterală) — Beta Optic Timișoara',
+    gridClass: 'aspect-[4/3]',
+    imgPosition: 'object-center',
+  },
+
+  {
+    id: 'topcon-myah-biometru-topograf-cornean-fata',
+    src: topconMyahFata,
+    srcSet: `${topconMyahFata640} 640w, ${topconMyahFata} 960w`,
     sizes: '(max-width: 767px) 360px, 480px',
     width: 960,
     height: 1280,
-    alt: 'Biometru optic și topograf cornean Topcon MYAH — Beta Optic Timișoara',
-    gridClass: 'md:col-span-2 aspect-[4/3] md:aspect-square',
-    imgPosition: 'object-center',
+    alt: 'Biometru optic și topograf cornean Topcon MYAH (vedere din față) — Beta Optic Timișoara',
+    gridClass: 'aspect-[4/3]',
+    imgPosition: 'object-[50%_78%]',
   },
+
   {
-    id: 'topcon-trk-2p-autorefractometru-tonometru',
-    src: topconTrk2p,
-    srcSet: `${topconTrk2p640} 640w, ${topconTrk2p} 960w`,
+    id: 'topcon-myah-ecran-diagnostic-cornean',
+    src: topconMyahScreen,
+    srcSet: `${topconMyahScreen640} 640w, ${topconMyahScreen} 1280w`,
     sizes: '(max-width: 767px) 360px, 480px',
-    width: 960,
-    height: 1280,
-    alt: 'Autorefractometru, keratometru și tonometru Topcon TRK-2P — Beta Optic Timișoara',
-    gridClass: 'md:col-span-2 aspect-[4/3] md:aspect-square',
+    width: 1280,
+    height: 960,
+    alt: 'Ecran diagnostic topograf cornean și biometru Topcon MYAH — Beta Optic Timișoara',
+    gridClass: 'aspect-[4/3]',
     imgPosition: 'object-center',
   },
+  // Rândul 3: Plusoptix pediatric (față, profil, ecran)
   {
     id: 'plusoptix-autorefractometru-pediatric',
     src: plusoptixPediatric,
@@ -77,9 +112,31 @@ const CABINET_EQUIPMENT_PHOTOS = [
     sizes: '(max-width: 767px) 360px, 480px',
     width: 1280,
     height: 960,
-    alt: 'Autorefractometru pediatric Plusoptix și optotip digital — Beta Optic Timișoara',
-    gridClass: 'md:col-span-2 aspect-[4/3] md:aspect-square',
-    imgPosition: 'object-[22%_50%]',
+    alt: 'Autorefractometru pediatric Plusoptix (vedere din față) și optotip digital — Beta Optic Timișoara',
+    gridClass: 'aspect-[4/3]',
+    imgPosition: 'object-center',
+  },
+  {
+    id: 'plusoptix-autorefractometru-pediatric-profil',
+    src: plusoptixProfil,
+    srcSet: `${plusoptixProfil640} 640w, ${plusoptixProfil} 1280w`,
+    sizes: '(max-width: 767px) 360px, 480px',
+    width: 1280,
+    height: 960,
+    alt: 'Autorefractometru pediatric Plusoptix (vedere din profil) — Beta Optic Timișoara',
+    gridClass: 'aspect-[4/3]',
+    imgPosition: 'object-center',
+  },
+  {
+    id: 'plusoptix-autorefractometru-pediatric-ecran',
+    src: plusoptixEcran,
+    srcSet: `${plusoptixEcran640} 640w, ${plusoptixEcran} 1280w`,
+    sizes: '(max-width: 767px) 360px, 480px',
+    width: 1280,
+    height: 960,
+    alt: 'Ecran diagnostic autorefractometru pediatric Plusoptix — Beta Optic Timișoara',
+    gridClass: 'aspect-[4/3]',
+    imgPosition: 'object-center',
   },
 ];
 
@@ -337,7 +394,7 @@ export default function DoctorsPage({ onBack }) {
         className="pt-4 pb-14 sm:pt-6 sm:pb-20 px-4 sm:px-6 md:px-16 w-full max-w-6xl mx-auto"
       >
         <MobileCarouselGrid
-          desktopClassName="md:grid md:grid-cols-6 md:gap-5"
+          desktopClassName="md:grid md:grid-cols-3 md:gap-5"
           label="Galerie foto aparatură oftalmologică"
         >
           {CABINET_EQUIPMENT_PHOTOS.map((photo, idx) => (
