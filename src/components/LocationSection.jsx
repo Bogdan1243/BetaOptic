@@ -185,7 +185,7 @@ export default function LocationSection() {
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <span>© {new Date().getFullYear()} Beta Optic. Toate drepturile rezervate.</span>
-            <span className="serif-title text-base font-bold tracking-widest text-[#FAF8F5]/85 uppercase">
+            <span className="slogan-serif text-base font-bold tracking-widest text-[#FAF8F5]/85 uppercase">
               „Vizibilitatea ta, viziunea noastră”
             </span>
           </div>

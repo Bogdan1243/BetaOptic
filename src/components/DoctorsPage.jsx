@@ -216,14 +216,14 @@ export default function DoctorsPage({ onBack }) {
 
       <main>
       {/* Hero Section of Doctors Page */}
-      <section className="pt-10 pb-10 sm:pt-16 sm:pb-14 px-4 sm:px-6 md:px-16 w-full relative overflow-hidden bg-gradient-to-b from-[#F4EFE6]/60 to-[#FAF8F5]">
+      <section className="pt-8 pb-5 sm:pt-12 sm:pb-7 px-4 sm:px-6 md:px-16 w-full relative overflow-hidden bg-gradient-to-b from-[#F4EFE6]/60 to-[#FAF8F5]">
         <div className="max-w-5xl mx-auto text-center">
           
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-5 sm:mb-6"
+            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-4 sm:mb-5"
           >
             <Stethoscope className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
             <span>Cabinet Oftalmologic & Optometrie</span>
@@ -233,18 +233,10 @@ export default function DoctorsPage({ onBack }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="serif-title text-3xl sm:text-6xl md:text-7xl font-bold text-[#172554] leading-tight mb-5 sm:mb-6"
+            className="serif-title text-3xl sm:text-6xl md:text-7xl font-bold text-[#172554] leading-tight mb-4 sm:mb-5"
           >
             Medici Colaboratori Beta Optic
           </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="text-[#172554]/80 text-base sm:text-xl font-light max-w-2xl mx-auto leading-relaxed mb-0 sm:mb-8"
-          >
-          </motion.p>
 
           {/* Key Value Badges */}
           <motion.div
@@ -263,7 +255,7 @@ export default function DoctorsPage({ onBack }) {
       </section>
 
       {/* Main Doctors Cards Grid Section (fără poze pe carduri — doar nume, titlu și program) */}
-      <section className="pt-10 pb-8 sm:pt-14 sm:pb-10 px-4 sm:px-6 md:px-16 w-full max-w-7xl mx-auto">
+      <section className="pt-4 pb-8 sm:pt-6 sm:pb-10 px-4 sm:px-6 md:px-16 w-full max-w-7xl mx-auto">
         <MobileCarouselGrid
           desktopClassName="md:grid md:grid-cols-2 max-w-3xl mx-auto md:gap-6"
           label="Medici oftalmologi colaboratori Beta Optic"
@@ -279,13 +271,13 @@ export default function DoctorsPage({ onBack }) {
               className="rounded-3xl bg-[#F4EFE6] border border-[#E5DEC9] p-6 sm:p-8 shadow-xs hover:shadow-md hover:border-[#172554]/30 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
-                <span className="text-[11px] uppercase tracking-widest font-bold text-[#8A6928] lg:text-[#C5A059] block mb-1.5">
-                  {doctor.title}
-                </span>
-
                 <h2 className="serif-title text-2xl sm:text-3xl font-bold text-[#172554] leading-snug">
                   {doctor.name}
                 </h2>
+
+                <span className="text-[11px] uppercase tracking-widest font-bold text-[#8A6928] lg:text-[#C5A059] block mt-1.5">
+                  {doctor.title}
+                </span>
               </div>
 
               {/* Program consultații (editabil din src/data/doctorsData.js) */}

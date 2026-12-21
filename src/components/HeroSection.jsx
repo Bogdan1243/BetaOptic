@@ -77,19 +77,17 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
             />
           </div>
           <div>
-            <h1>
-              <span className="font-[Arial] text-3xl sm:text-4xl font-black tracking-widest text-[#172554] uppercase block leading-tight whitespace-nowrap">
-                BETA OPTIC<sup className="text-base sm:text-lg font-bold align-super ml-0.5">®</sup>
-              </span>
-              <span className="block text-xs sm:text-sm tracking-[0.16em] text-[#172554]/90 uppercase font-bold mt-1 leading-snug">
-                Optică Medicală - Consult Oftalmologic
-              </span>
-            </h1>
-            <span className="block text-sm sm:text-base tracking-[0.18em] text-[#172554] uppercase font-extrabold mt-1 leading-snug">
+            <span className="font-[Arial] text-3xl sm:text-4xl font-black tracking-widest text-[#172554] uppercase block leading-tight whitespace-nowrap">
+              BETA OPTIC<sup className="text-base sm:text-lg font-bold align-super ml-0.5">®</sup>
+            </span>
+            <span className="block text-sm sm:text-base tracking-[0.18em] text-[#172554] uppercase font-extrabold mt-0.5 leading-snug">
               Strada Lucian Blaga nr. 7, Timișoara <br/>
               0721 316 224
             </span>
-            <ul className="mt-4 sm:mt-5 pt-1 space-y-1.5 text-[11px] sm:text-xs tracking-[0.15em] text-[#172554] uppercase font-bold">
+            <h1 className="block text-sm sm:text-sm tracking-[0.18em] text-[#172554] uppercase font-extrabold my-4 sm:my-5 leading-snug">
+              Optică Medicală - Consult Oftalmologic
+            </h1>
+            <ul className="space-y-1.5 text-[11px] sm:text-xs tracking-[0.15em] text-[#172554] uppercase font-bold">
               <li className="flex items-center gap-1.5">
                 <span className="text-[#C5A059] font-black">—</span>
                 <span>Lentile personalizate progresive</span>
@@ -248,7 +246,7 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.4 }}
-          className="serif-title text-[2.5rem] sm:text-7xl md:text-8xl lg:text-9xl font-bold text-[#172554] tracking-tight leading-none mb-6 sm:mb-10 lowercase"
+          className="slogan-serif text-[2.5rem] sm:text-7xl md:text-8xl lg:text-9xl font-semibold text-[#172554] tracking-tight leading-none mb-6 sm:mb-10 lowercase"
         >
           „{HERO_DATA.slogan}”
         </motion.p>
