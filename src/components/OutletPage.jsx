@@ -1,10 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import doctorPlaceholder from '../assets/doctors/doctor-placeholder.webp';
 import outletExterior from '../assets/outlet-exterior.webp';
 import outletExterior640 from '../assets/outlet-exterior-640w.webp';
 import outletExterior960 from '../assets/outlet-exterior-960w.webp';
 import outletExterior1280 from '../assets/outlet-exterior-1280w.webp';
+import outletExterior2 from '../assets/outlet-exterior-2.webp';
+import outletExterior2_640 from '../assets/outlet-exterior-2-640w.webp';
+import outletExterior2_960 from '../assets/outlet-exterior-2-960w.webp';
+import outletExterior2_1280 from '../assets/outlet-exterior-2-1280w.webp';
 import outletInterior2 from '../assets/outlet-interior-2.webp';
 import outletInterior2_640 from '../assets/outlet-interior-2-640w.webp';
 import outletInterior2_960 from '../assets/outlet-interior-2-960w.webp';
@@ -21,6 +25,9 @@ import outletHero from '../assets/outlet-hero.webp';
 import outletHero640 from '../assets/outlet-hero-640w.webp';
 import outletHero960 from '../assets/outlet-hero-960w.webp';
 import outletHero1280 from '../assets/outlet-hero-1280w.webp';
+import outletFatadaVideo from '../assets/Video_Outlet_Fatada.mp4';
+import outletFatadaVideoMobile from '../assets/Video_Outlet_Fatada-mobile.mp4';
+import outletFatadaPoster from '../assets/Video_Outlet_Fatada-poster.webp';
 import glassesLogo from '../assets/glasses-logo.webp';
 import optotipOutlet from '../assets/optotip/optotip-outlet.webp';
 import {
@@ -29,12 +36,12 @@ import {
   ShieldCheck,
   Stethoscope,
   Gift,
+  ChevronDown,
   Clock,
   Calendar,
   Camera,
   Store,
   X,
-  Image as ImageIcon,
   MapPin,
   Phone,
   Navigation,
@@ -45,12 +52,30 @@ import { OUTLET_DOCTORS_DATA } from '../data/doctorsData';
 import { OUTLET_HERO_DATA } from '../data/opticData';
 import CardCarousel, { MobileCarouselGrid } from './CardCarousel';
 
-const OUTLET_OFFERS_ANNOUNCEMENT_TITLE = 'Aici veți găsi oferta săptămânii / oferta lunii';
-const OUTLET_OFFERS_ANNOUNCEMENT_MESSAGE =
-  'În acest moment nu există oferte active. Secțiunea va fi actualizată pe măsură ce vor fi disponibile noi oferte.';
+const OUTLET_MONTHLY_OFFER = {
+  badge: 'Oferta Lunii • Ianuarie 2027',
+  period: 'Luna ianuarie 2027',
+  title: 'Consultații gratuite pe bază de programare',
+  description:
+    'În luna ianuarie 2027, beneficiezi de consultații oftalmologice gratuite pe bază de programare în cabinetul Beta Optic Outlet (Strada Paris nr. 2a, Timișoara).',
+  phoneDisplay: '0748 241 952',
+  phoneHref: 'tel:+40748241952',
+};
 
-// Add new Outlet gallery photos to this array when ready
+const OUTLET_WEEKLY_OFFER_FALLBACK = {
+  title: 'Aici veți găsi oferta săptămânii',
+  description:
+    'În acest moment nu există o ofertă a săptămânii activă. Secțiunea va fi actualizată pe măsură ce vor fi disponibile noi oferte.',
+};
+
+const OUTLET_OFFER_MENU_ITEMS = [
+  { id: 'saptamana', label: 'Oferta săptămânii', icon: Calendar },
+  { id: 'luna', label: 'Oferta lunii', badge: 'Ianuarie 2027', icon: Gift },
+];
+
+// 3 exterior items (Row 1) + 3 interior items (Row 2)
 export const OUTLET_GALLERY_IMAGES = [
+  // Rândul 1: Exterior (3)
   {
     id: 'outlet-ext',
     src: outletExterior,
@@ -59,8 +84,30 @@ export const OUTLET_GALLERY_IMAGES = [
     width: 1920,
     height: 1076,
     title: 'Fațada Beta Optic Outlet',
-    caption: 'Exteriorul showroom-ului Beta Optic Outlet',
+    caption: 'Exteriorul magazinului Beta Optic Outlet',
   },
+  {
+    id: 'outlet-video-fatada',
+    type: 'video',
+    src: outletFatadaVideo,
+    mobileVideo: outletFatadaVideoMobile,
+    poster: outletFatadaPoster,
+    width: 608,
+    height: 1080,
+    title: 'Video Fațadă Beta Optic Outlet',
+    caption: 'Prezentare video a magazinului Beta Optic Outlet (Strada Paris 2a)',
+  },
+  {
+    id: 'outlet-ext-2',
+    src: outletExterior2,
+    srcSet: `${outletExterior2_640} 640w, ${outletExterior2_960} 960w, ${outletExterior2_1280} 1280w, ${outletExterior2} 1440w`,
+    sizes: '(max-width: 767px) 360px, (max-width: 1023px) 640px, 1440px',
+    width: 1440,
+    height: 1080,
+    title: 'Vitrina și Firma Luminoasă Beta Optic Outlet',
+    caption: 'Fațada iluminată și vitrina Beta Optic Outlet (Strada Paris 2a)',
+  },
+  // Rândul 2: Interior (3)
   {
     id: 'outlet-int-2',
     src: outletInterior2,
@@ -68,7 +115,7 @@ export const OUTLET_GALLERY_IMAGES = [
     sizes: '(max-width: 767px) 360px, (max-width: 1023px) 640px, 1440px',
     width: 1440,
     height: 1080,
-    title: 'Showroom Beta Optic Outlet',
+    title: 'Magazin Beta Optic Outlet',
     caption: 'Zonă de primire și consiliere personalizată',
   },
   {
@@ -116,10 +163,45 @@ function EyeChartBackground() {
 export default function OutletPage({ onBack }) {
   const [lightboxImage, setLightboxImage] = useState(null);
   const [mapInteractive, setMapInteractive] = useState(false);
+  const [isOffersMenuOpen, setIsOffersMenuOpen] = useState(false);
+  const [activeOfferTab, setActiveOfferTab] = useState(null);
+  const offersMenuRef = useRef(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  useEffect(() => {
+    if (!isOffersMenuOpen) return;
+    const handleClickOutside = (e) => {
+      if (offersMenuRef.current && !offersMenuRef.current.contains(e.target)) {
+        setIsOffersMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOffersMenuOpen(false);
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOffersMenuOpen]);
+
+  useEffect(() => {
+    if (!activeOfferTab) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveOfferTab(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeOfferTab]);
 
   useEffect(() => {
     if (!lightboxImage) return;
@@ -146,7 +228,7 @@ export default function OutletPage({ onBack }) {
                 src={outletHero}
                 srcSet={`${outletHero640} 640w, ${outletHero960} 960w, ${outletHero1280} 1280w, ${outletHero} 1920w`}
                 sizes="(max-width: 767px) 360px, (max-width: 1023px) 768px, 1920px"
-                alt="Showroom-ul Beta Optic Outlet de pe Strada Paris 2a din Timișoara"
+                alt="Magazinul Beta Optic Outlet de pe Strada Paris 2a din Timișoara"
                 width="1920"
                 height="1440"
                 fetchPriority="high"
@@ -185,32 +267,112 @@ export default function OutletPage({ onBack }) {
               <span className="font-[Arial] text-2xl font-bold tracking-widest text-[#172554] uppercase">
                 BETA OPTIC<sup className="text-xs font-bold align-super ml-0.5">®</sup>
               </span>
-                <span className="block text-[12px] tracking-[0.25em] text-[#172554]/70 uppercase font-bold">
-                Strada Paris Nr.2a <br/>
+                <span className="block text-[12px] font-bold tracking-[0.25em] text-[#172554]/70 uppercase font-bold">
+                Strada Paris Nr.2a, Timișoara <br/>
                   0748 241 952
               </span>
               </div>
             </motion.a>
 
             <nav aria-label="Navigare Outlet" className="relative flex flex-col items-start md:items-end gap-2 w-full md:w-auto md:shrink-0 md:ml-auto">
-              <motion.a
-                  href="/"
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 1, delay: 0.1 }}
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
-                      e.preventDefault();
-                      if (onBack) onBack();
-                    }
-                  }}
-                  className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-5 py-2.5 min-h-[44px] md:min-h-0 rounded-full bg-[#FAF8F5]/85 hover:bg-[#172554] border border-[#172554]/20 hover:border-[#172554] backdrop-blur-md text-[#172554] hover:text-[#FAF8F5] transition-all duration-300 shadow-sm cursor-pointer group whitespace-nowrap"
-              >
-                <ArrowLeft className="w-4 h-4 text-[#C5A059] group-hover:-translate-x-1 transition-transform shrink-0" />
-                <span className="text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest font-bold">
-                Pagina Principală
-              </span>
-              </motion.a>
+              <div className="flex flex-wrap md:flex-nowrap items-center md:justify-end gap-1.5 sm:gap-2">
+                {/* Oferte Button with Dropdown (matches HeroSection) */}
+                <div className="sm:relative" ref={offersMenuRef}>
+                  <motion.button
+                    type="button"
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, delay: 0.08 }}
+                    onClick={() => setIsOffersMenuOpen((prev) => !prev)}
+                    aria-expanded={isOffersMenuOpen}
+                    aria-haspopup="true"
+                    className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 min-h-[44px] md:min-h-0 rounded-full border backdrop-blur-md transition-all duration-300 shadow-sm cursor-pointer group whitespace-nowrap ${
+                      isOffersMenuOpen
+                        ? 'bg-[#172554] border-[#172554] text-[#FAF8F5]'
+                        : 'bg-[#FAF8F5]/85 hover:bg-[#172554] border-[#172554]/20 hover:border-[#172554] text-[#172554] hover:text-[#FAF8F5]'
+                    }`}
+                  >
+                    <Gift className="w-3.5 h-3.5 text-[#C5A059] group-hover:scale-110 transition-transform shrink-0" />
+                    <span className="text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest font-bold">
+                      Oferte
+                    </span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 opacity-70 transition-transform duration-300 shrink-0 ${
+                        isOffersMenuOpen ? 'rotate-180 opacity-100' : 'group-hover:opacity-100'
+                      }`}
+                    />
+                  </motion.button>
+
+                  <AnimatePresence>
+                    {isOffersMenuOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                        transition={{ duration: 0.2 }}
+                        className="absolute left-0 right-0 sm:left-auto sm:right-0 mt-2.5 w-full max-w-[calc(100vw-2rem)] sm:w-64 rounded-2xl bg-[#FAF8F5]/95 backdrop-blur-xl border border-[#E5DEC9] shadow-xl p-2 z-40"
+                      >
+                        <div className="px-3 py-1.5 border-b border-[#172554]/10 mb-1">
+                          <span className="text-[10px] uppercase tracking-widest font-bold text-[#C5A059]">
+                            Alege categoria
+                          </span>
+                        </div>
+                        <div className="space-y-1">
+                          {OUTLET_OFFER_MENU_ITEMS.map((item) => {
+                            const Icon = item.icon;
+                            return (
+                              <button
+                                key={item.id}
+                                type="button"
+                                onClick={() => {
+                                  setIsOffersMenuOpen(false);
+                                  setActiveOfferTab(item.id);
+                                }}
+                                className="w-full min-h-[44px] md:min-h-0 flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-left hover:bg-[#172554] text-[#172554] hover:text-[#FAF8F5] transition-all duration-200 group cursor-pointer"
+                              >
+                                <div className="flex items-center gap-2.5 min-w-0">
+                                  <div className="w-8 h-8 rounded-full bg-[#F4EFE6] group-hover:bg-[#FAF8F5]/15 border border-[#E5DEC9] group-hover:border-transparent flex items-center justify-center shrink-0 transition-colors">
+                                    <Icon className="w-4 h-4 text-[#C5A059]" />
+                                  </div>
+                                  <div className="truncate">
+                                    <span className="block text-xs font-bold tracking-wide">
+                                      {item.label}
+                                    </span>
+                                    {item.badge && (
+                                      <span className="block text-[10px] font-bold text-[#8A6928] group-hover:text-[#C5A059] transition-colors">
+                                        {item.badge}
+                                      </span>
+                                    )}
+                                  </div>
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <motion.a
+                    href="/"
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 1, delay: 0.14 }}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                        e.preventDefault();
+                        if (onBack) onBack();
+                      }
+                    }}
+                    className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-5 py-2.5 min-h-[44px] md:min-h-0 rounded-full bg-[#FAF8F5]/85 hover:bg-[#172554] border border-[#172554]/20 hover:border-[#172554] backdrop-blur-md text-[#172554] hover:text-[#FAF8F5] transition-all duration-300 shadow-sm cursor-pointer group whitespace-nowrap"
+                >
+                  <ArrowLeft className="w-4 h-4 text-[#C5A059] group-hover:-translate-x-1 transition-transform shrink-0" />
+                  <span className="text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest font-bold">
+                  Pagina Principală
+                </span>
+                </motion.a>
+              </div>
 
               <motion.div
                 initial={{ opacity: 0, y: -6 }}
@@ -233,7 +395,7 @@ export default function OutletPage({ onBack }) {
                 className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full border border-[#172554]/20 bg-[#FAF8F5]/90 backdrop-blur-md text-[#172554] text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-5 sm:mb-6 shadow-xs"
             >
               <Store className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-              <span>Showroom & Cabinet Oftalmologic • Beta Optic Outlet</span>
+              <span>Optică medicală - Consult Oftalmologic</span>
             </motion.div>
 
             <motion.h1
@@ -297,7 +459,7 @@ export default function OutletPage({ onBack }) {
                 <span>Cabinet Oftalmologic Outlet</span>
               </div>
               <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#172554] leading-tight mb-4">
-                Medicii Colaboratori
+                Medici Colaboratori Beta Optic
               </h2>
               <p className="text-[#172554]/75 text-sm sm:text-base font-light">
                 Un hub de medici tineri, specialiști oftalmologi care oferă consultații în cadrul locației Beta Optic Outlet.
@@ -378,7 +540,7 @@ export default function OutletPage({ onBack }) {
             </MobileCarouselGrid>
           </section>
 
-          {/* SECTION 2: Oferte Outlet (Announcement) */}
+          {/* SECTION 2: Oferta Lunii Outlet */}
           <section
               id="outlet-oferte"
               className="relative z-10 py-14 sm:py-20 px-4 sm:px-6 md:px-16 w-full bg-[#F4EFE6]/40 border-y border-[#E5DEC9]"
@@ -387,16 +549,26 @@ export default function OutletPage({ onBack }) {
               <div className="rounded-3xl bg-[#172554] border border-[#172554] p-8 sm:p-12 shadow-2xl text-center space-y-5">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#FAF8F5]/20 bg-[#FAF8F5]/10 text-[#FAF8F5] text-xs font-bold uppercase tracking-widest">
                   <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
-                  <span>Oferte Beta Optic Outlet</span>
+                  <span>{OUTLET_MONTHLY_OFFER.badge}</span>
                 </div>
 
                 <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#FAF8F5] leading-tight">
-                  {OUTLET_OFFERS_ANNOUNCEMENT_TITLE}
+                  {OUTLET_MONTHLY_OFFER.title}
                 </h2>
 
-                <p className="text-sm sm:text-base md:text-lg text-[#FAF8F5]/80 max-w-2xl mx-auto leading-relaxed">
-                  {OUTLET_OFFERS_ANNOUNCEMENT_MESSAGE}
+                <p className="text-sm sm:text-base md:text-lg text-[#FAF8F5]/85 max-w-2xl mx-auto leading-relaxed">
+                  {OUTLET_MONTHLY_OFFER.description}
                 </p>
+
+                <div className="pt-2">
+                  <a
+                    href={OUTLET_MONTHLY_OFFER.phoneHref}
+                    className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 min-h-[48px] md:min-h-0 rounded-full bg-[#FAF8F5] text-[#172554] hover:bg-[#C5A059] hover:text-[#172554] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 shadow-lg"
+                  >
+                    <Phone className="w-4 h-4 shrink-0" />
+                    <span>Programează-te: {OUTLET_MONTHLY_OFFER.phoneDisplay}</span>
+                  </a>
+                </div>
               </div>
             </div>
           </section>
@@ -410,7 +582,7 @@ export default function OutletPage({ onBack }) {
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-xs uppercase tracking-widest mb-4">
               <Camera className="w-3.5 h-3.5 text-[#C5A059]" />
-              <span>Imagini Showroom</span>
+              <span>Imagini Magazin</span>
             </div>
             <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#172554] leading-tight mb-4">
               Galeria Beta Optic Outlet
@@ -429,7 +601,7 @@ export default function OutletPage({ onBack }) {
                     key={img.id || idx}
                     role="button"
                     tabIndex={0}
-                    aria-label={`Deschide imaginea: ${img.title}`}
+                    aria-label={img.type === 'video' ? `Deschide videoclipul: ${img.title}` : `Deschide imaginea: ${img.title}`}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -443,40 +615,36 @@ export default function OutletPage({ onBack }) {
                     }}
                     className="group relative rounded-3xl overflow-hidden bg-[#172554] border border-[#E5DEC9] shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer aspect-[4/3]"
                 >
-                  <img
-                      src={img.src}
-                      srcSet={img.srcSet}
-                      sizes={img.sizes}
-                      alt={img.title}
-                      width={img.width || 1200}
-                      height={img.height || 900}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
+                  {img.type === 'video' ? (
+                    <video
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      poster={img.poster}
+                      aria-label={img.title}
+                      className="w-full h-full object-cover object-[50%_40%] group-hover:scale-105 transition-transform duration-500"
+                    >
+                      {img.mobileVideo && (
+                        <source src={img.mobileVideo} type="video/mp4" media="(max-width: 767px)" />
+                      )}
+                      <source src={img.src} type="video/mp4" />
+                    </video>
+                  ) : (
+                    <img
+                        src={img.src}
+                        srcSet={img.srcSet}
+                        sizes={img.sizes}
+                        alt={img.title}
+                        width={img.width || 1200}
+                        height={img.height || 900}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  )}
                 </motion.div>
             ))}
-
-            {/* Placeholder Card for upcoming Outlet gallery uploads */}
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.16 }}
-                className="rounded-3xl bg-[#F4EFE6] border-2 border-dashed border-[#E5DEC9] p-6 sm:p-8 flex flex-col items-center justify-center text-center aspect-[4/3]"
-            >
-              <div className="w-12 h-12 rounded-full bg-[#FAF8F5] border border-[#E5DEC9] flex items-center justify-center text-[#C5A059] mb-4">
-                <ImageIcon className="w-5 h-5" />
-              </div>
-              <span className="text-xs uppercase tracking-widest font-bold text-[#8A6928] lg:text-[#C5A059] mb-1">
-              Galerie în curs de actualizare
-            </span>
-              <h3 className="serif-title text-2xl font-bold text-[#172554] mb-2">
-                Mai multe imagini în curând
-              </h3>
-              <p className="text-sm md:text-xs text-[#172554]/65 max-w-xs leading-relaxed">
-                Vom adăuga curând fotografii noi cu ramele și colecțiile din Beta Optic Outlet.
-              </p>
-            </motion.div>
           </MobileCarouselGrid>
         </section>
         </main>
@@ -645,6 +813,137 @@ export default function OutletPage({ onBack }) {
           </div>
         </section>
 
+        {/* Outlet Offers Modal (triggered by top-right Oferte button) */}
+        <AnimatePresence>
+          {activeOfferTab && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-y-auto">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setActiveOfferTab(null)}
+                className="fixed inset-0 bg-[#172554]/80 backdrop-blur-md"
+              />
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                className="relative w-full max-w-2xl bg-[#FAF8F5] text-[#172554] rounded-3xl shadow-2xl overflow-hidden border border-[#E5DEC9] my-auto z-10 max-h-[92dvh] md:max-h-[92vh] flex flex-col"
+              >
+                {/* Modal Header */}
+                <div className="px-5 sm:px-8 py-4 sm:py-5 bg-[#F4EFE6] border-b border-[#E5DEC9] flex flex-col gap-3 sm:gap-4 flex-none">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <span className="text-xs uppercase tracking-widest font-bold text-[#C5A059] flex items-center gap-1.5 mb-1">
+                        <Sparkles className="w-3.5 h-3.5" />
+                        Beta Optic Outlet Timișoara
+                      </span>
+                      <h3 className="serif-title text-2xl sm:text-3xl font-bold text-[#172554]">
+                        Oferte Outlet
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveOfferTab(null)}
+                      className="w-11 h-11 md:w-10 md:h-10 shrink-0 rounded-full border border-[#172554]/20 bg-[#FAF8F5] text-[#172554] flex items-center justify-center hover:bg-[#172554] hover:text-[#FAF8F5] transition-all cursor-pointer"
+                      aria-label="Închide modal"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
+
+                  {/* Category Tabs */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-[#FAF8F5] border border-[#E5DEC9]">
+                    {OUTLET_OFFER_MENU_ITEMS.map((tab) => {
+                      const Icon = tab.icon;
+                      const isActive = activeOfferTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          type="button"
+                          onClick={() => setActiveOfferTab(tab.id)}
+                          className={`relative flex items-center justify-center gap-2 py-2.5 px-3 min-h-[44px] sm:min-h-0 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                            isActive
+                              ? 'bg-[#172554] text-[#FAF8F5] shadow-sm'
+                              : 'text-[#172554]/75 hover:text-[#172554] hover:bg-[#F4EFE6]/70'
+                          }`}
+                        >
+                          <Icon className="w-3.5 h-3.5 shrink-0 text-[#C5A059]" />
+                          <span className="truncate">{tab.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Modal Body */}
+                <div className="p-6 sm:p-10 overflow-y-auto flex-1">
+                  <motion.div
+                    key={activeOfferTab}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className={`p-6 sm:p-8 rounded-2xl border text-center space-y-4 ${
+                      activeOfferTab === 'luna'
+                        ? 'bg-[#172554] border-[#172554] text-[#FAF8F5]'
+                        : 'bg-[#F4EFE6] border-[#E5DEC9] text-[#172554]'
+                    }`}
+                  >
+                    {activeOfferTab === 'luna' ? (
+                      <>
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#FAF8F5]/20 bg-[#FAF8F5]/10 text-[#FAF8F5] text-xs font-bold uppercase tracking-widest">
+                          <Gift className="w-3.5 h-3.5 text-[#C5A059]" />
+                          <span>{OUTLET_MONTHLY_OFFER.badge}</span>
+                        </div>
+                        <h4 className="serif-title text-2xl sm:text-3xl font-bold text-[#FAF8F5] leading-tight">
+                          {OUTLET_MONTHLY_OFFER.title}
+                        </h4>
+                        <p className="text-sm sm:text-base text-[#FAF8F5]/85 leading-relaxed max-w-lg mx-auto">
+                          {OUTLET_MONTHLY_OFFER.description}
+                        </p>
+                        <div className="pt-2">
+                          <a
+                            href={OUTLET_MONTHLY_OFFER.phoneHref}
+                            className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#FAF8F5] text-[#172554] hover:bg-[#C5A059] font-bold text-xs uppercase tracking-wider transition-all shadow-md"
+                          >
+                            <Phone className="w-4 h-4 shrink-0" />
+                            <span>Programează-te: {OUTLET_MONTHLY_OFFER.phoneDisplay}</span>
+                          </a>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="w-12 h-12 rounded-full bg-[#FAF8F5] border border-[#E5DEC9] flex items-center justify-center mx-auto text-[#C5A059]">
+                          <Calendar className="w-5 h-5" />
+                        </div>
+                        <h4 className="serif-title text-2xl sm:text-3xl font-bold text-[#172554] leading-tight">
+                          {OUTLET_WEEKLY_OFFER_FALLBACK.title}
+                        </h4>
+                        <p className="text-sm sm:text-base text-[#172554]/80 leading-relaxed max-w-lg mx-auto">
+                          {OUTLET_WEEKLY_OFFER_FALLBACK.description}
+                        </p>
+                      </>
+                    )}
+                  </motion.div>
+                </div>
+
+                {/* Modal Footer */}
+                <div className="px-5 sm:px-8 py-4 bg-[#F4EFE6] border-t border-[#E5DEC9] flex flex-wrap items-center justify-between gap-3 flex-none text-xs text-[#172554]/70">
+                  <span>Beta Optic Outlet Timișoara — Str. Paris nr. 2a</span>
+                  <button
+                    type="button"
+                    onClick={() => setActiveOfferTab(null)}
+                    className="px-6 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full bg-[#172554] text-[#FAF8F5] uppercase tracking-wider font-bold hover:bg-[#C5A059] hover:text-[#172554] transition-all cursor-pointer"
+                  >
+                    Închide
+                  </button>
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+
         {/* Lightbox Modal for Gallery Images */}
         <AnimatePresence>
           {lightboxImage && (
@@ -667,11 +966,27 @@ export default function OutletPage({ onBack }) {
                     <X className="w-5 h-5" />
                   </button>
                   <div className="bg-[#172554] flex items-center justify-center max-h-[70dvh] md:max-h-[75vh] overflow-hidden">
-                    <img
-                        src={lightboxImage.src}
-                        alt={lightboxImage.title}
+                    {lightboxImage.type === 'video' ? (
+                      <video
+                        key={lightboxImage.id}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        controls
+                        poster={lightboxImage.poster}
+                        aria-label={lightboxImage.title}
                         className="w-full max-h-[70dvh] md:max-h-[75vh] object-contain"
-                    />
+                      >
+                        <source src={lightboxImage.src} type="video/mp4" />
+                      </video>
+                    ) : (
+                      <img
+                          src={lightboxImage.src}
+                          alt={lightboxImage.title}
+                          className="w-full max-h-[70dvh] md:max-h-[75vh] object-contain"
+                      />
+                    )}
                   </div>
                   <div className="px-5 sm:px-6 py-4 bg-[#FAF8F5] flex items-center justify-between">
                     <div>

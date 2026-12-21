@@ -47,11 +47,11 @@ export const OUTLET_HERO_DATA = {
   cards: [
     {
       question: "Ce este Beta Optic Outlet și ce găsesc aici?",
-      answer: "Beta Optic Outlet este showroom-ul nostru din Timișoara unde găsești colecții de rame de vedere și ochelari de soare atent selecționate."
+      answer: "Beta Optic Outlet este outletul nostru din Timișoara unde găsești colecții de rame de vedere și ochelari de soare atent selecționate."
     },
     {
       question: "Unde se află Beta Optic Outlet și ce program are?",
-      answer: "Showroom-ul Beta Optic Outlet se află pe Strada Paris 2a, 300003 Timișoara. Te așteptăm de luni până vineri în intervalul orar 10:00–18:00 (sâmbăta și duminica este închis)."
+      answer: "Magazinul Beta Optic Outlet se află pe Strada Paris 2a, 300003 Timișoara. Te așteptăm de luni până vineri în intervalul orar 10:00–18:00 (sâmbăta și duminica este închis)."
     },
     {
       question: "Se fac consultații oftalmologice și în locația Outlet?",
@@ -59,7 +59,7 @@ export const OUTLET_HERO_DATA = {
     },
     {
       question: "Există oferte active la Beta Optic Outlet?",
-      answer: "Aici veți găsi oferta săptămânii / oferta lunii. În acest moment nu există oferte active; secțiunea va fi actualizată pe măsură ce vor fi disponibile noi oferte."
+      answer: "Da! Oferta lunii ianuarie 2027 la Beta Optic Outlet: consultații oftalmologice gratuite pe bază de programare (Strada Paris nr. 2a, telefon 0748 241 952)."
     },
     {
       question: "Cum mă pot programa la Beta Optic Outlet?",

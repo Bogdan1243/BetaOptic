@@ -129,7 +129,7 @@ const OUTLET_JSON_LD = {
           name: 'Există oferte active la Beta Optic Outlet?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Aici veți găsi oferta săptămânii / oferta lunii. În acest moment nu există oferte active; secțiunea va fi actualizată pe măsură ce vor fi disponibile noi oferte.',
+            text: 'Da! Oferta lunii ianuarie 2027 la Beta Optic Outlet: consultații oftalmologice gratuite pe bază de programare (Strada Paris nr. 2a, telefon 0748 241 952).',
           },
         },
         {
