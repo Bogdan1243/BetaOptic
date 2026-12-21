@@ -47,21 +47,19 @@ export const OUTLET_HERO_DATA = {
   cards: [
     {
       question: "Ce este Beta Optic Outlet și ce găsesc aici?",
-      answer: "Beta Optic Outlet este showroom-ul nostru din Timișoara unde găsești colecții de rame de vedere și ochelari de soare atent selecționate la prețuri speciale de outlet."
+      answer: "Beta Optic Outlet este showroom-ul nostru din Timișoara unde găsești colecții de rame de vedere și ochelari de soare atent selecționate."
     },
     {
       question: "Unde se află Beta Optic Outlet și ce program are?",
       answer: "Showroom-ul Beta Optic Outlet se află pe Strada Paris 2a, 300003 Timișoara. Te așteptăm de luni până vineri în intervalul orar 10:00–18:00 (sâmbăta și duminica este închis)."
     },
-    // DE VERIFICAT: Adaugă prețul consultului oftalmologic în locația Outlet și eventualele reduceri la achiziția ochelarilor.
     {
       question: "Se fac consultații oftalmologice și în locația Outlet?",
       answer: "Da, Beta Optic Outlet dispune de propriul cabinet oftalmologic, unde oferă consultații medicii specialiști oftalmologi Dr. Calaver Iancu Daniela, Dr. Costache Georgiana Larisa și Dr. Zinculescu Laura Miruna."
     },
-    // DE VERIFICAT: Adaugă procentul de reducere sau exemple concrete de promoții active în Outlet.
     {
-      question: "Ce promoții și oferte găsesc la Beta Optic Outlet?",
-      answer: "Rame începând de la 100 de lei, iar în lunile Noiembrie și Decembrie beneficiați de consult gratuit."
+      question: "Există oferte active la Beta Optic Outlet?",
+      answer: "Aici veți găsi oferta săptămânii / oferta lunii. În acest moment nu există oferte active; secțiunea va fi actualizată pe măsură ce vor fi disponibile noi oferte."
     },
     {
       question: "Cum mă pot programa la Beta Optic Outlet?",
@@ -71,14 +69,13 @@ export const OUTLET_HERO_DATA = {
       question: "Pot comanda ochelari compleți cu lentile personalizate în Outlet?",
       answer: "Da, ramele alese în Outlet pot fi echipate cu lentile oftalmice personalizate conform rețetei tale, prelucrate și montate cu precizie în atelierul propriu Beta Optic din Timișoara."
     },
-    // DE VERIFICAT: Adaugă perioada exactă de garanție pentru ramele și lentilele achiziționate în Outlet.
     {
       question: "Ramele din Outlet au aceeași calitate și garanție?",
       answer: "Absolut: toate ramele de vedere, ochelarii de soare și lentilele din Beta Optic Outlet sunt originale și beneficiază de aceeași calitate garantată, consiliere de specialitate și montaj verificat Beta Optic."
     },
     {
       question: "Care este diferența dintre sediul central și Beta Optic Outlet?",
-      answer: "Sediul de pe Str. Lucian Blaga 7 reunește colecțiile actuale de lux și atelierul de montaj, iar Outlet-ul de pe Str. Paris 2a oferă colecții selecționate la prețuri speciale și cabinet oftalmologic propriu."
+      answer: "Sediul de pe Str. Lucian Blaga 7 reunește colecțiile actuale de lux și atelierul de montaj, iar Outlet-ul de pe Str. Paris 2a oferă colecții selecționate de rame și cabinet oftalmologic propriu."
     }
   ]
 };

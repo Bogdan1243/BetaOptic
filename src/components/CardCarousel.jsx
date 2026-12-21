@@ -383,20 +383,47 @@ export function MobileCarouselGrid({
   desktopClassName = 'md:grid md:grid-cols-2 md:gap-8',
   wrapperClassName = '',
   label = 'Carusel carduri',
+  onActiveIndexChange,
 }) {
   const trackRef = useRef(null);
   const items = React.Children.toArray(children);
   const total = items.length;
   const [activeIndex, setActiveIndex] = useState(0);
 
+  useEffect(() => {
+    if (onActiveIndexChange) {
+      onActiveIndexChange(activeIndex);
+    }
+  }, [activeIndex, onActiveIndexChange]);
+
+  const updateActiveIndex = useCallback((nextIdx) => {
+    setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
+  }, []);
+
   const handleScroll = useCallback(() => {
     const track = trackRef.current;
     if (!track || total <= 1) return;
+    const slides = track.querySelectorAll('[data-mobile-slide]');
+    if (slides.length === total) {
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let closestIdx = 0;
+      let minDist = Infinity;
+      slides.forEach((slide, idx) => {
+        const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+        const dist = Math.abs(slideCenter - center);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+      updateActiveIndex(closestIdx);
+      return;
+    }
     const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
     const ratio = track.scrollLeft / maxScroll;
     const idx = Math.min(total - 1, Math.max(0, Math.round(ratio * (total - 1))));
-    setActiveIndex((prev) => (prev === idx ? prev : idx));
-  }, [total]);
+    updateActiveIndex(idx);
+  }, [total, updateActiveIndex]);
 
   const scrollToIndex = useCallback(
     (targetIdx) => {
@@ -409,9 +436,9 @@ export function MobileCarouselGrid({
         const left = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
         track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
       }
-      setActiveIndex(clamped);
+      updateActiveIndex(clamped);
     },
-    [total]
+    [total, updateActiveIndex]
   );
 
   return (

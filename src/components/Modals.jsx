@@ -1,36 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Disc, Sparkles, ShieldCheck, Check, Gift, Calendar } from 'lucide-react';
+import { X, Sparkles, Check, Gift, Calendar } from 'lucide-react';
 import { ATELIER_GALLERY, FRAME_BRANDS_EXTRA } from '../data/opticData';
 import BrandLogo from './BrandLogo';
-import { MobileCarouselGrid } from './CardCarousel';
-import ofertaLuniiImage from '../assets/oferta-lunii-nikon.webp';
-import ofertaLuniiImage640 from '../assets/oferta-lunii-nikon-640w.webp';
-import ofertaLuniiImage960 from '../assets/oferta-lunii-nikon-960w.webp';
-import ofertaMontblancImage from '../assets/oferta-saptamanii-montblanc.webp';
-import ofertaMontblancImage640 from '../assets/oferta-saptamanii-montblanc-640w.webp';
-import ofertaMontblancImage960 from '../assets/oferta-saptamanii-montblanc-960w.webp';
-
-const WEEKLY_OFFER_BRANDS = [
-  {
-    id: 'montblanc',
-    brand: 'Montblanc',
-    title: '40% Reducere la ramele de vedere Montblanc',
-    subtitle: 'Rafinament Clasic & Măiestrie Germană',
-    description:
-      'Săptămâna aceasta beneficiezi de 40% reducere la colecția de rame și ochelari Montblanc disponibilă în showroom-ul Beta Optic.',
-    bullets: [
-      'Finisaje emblematice din metal prețios, titan ușor și acetat premium.',
-      'Disponibile pentru probă și consiliere personalizată în showroom-ul Beta Optic Timișoara.',
-    ],
-    img: ofertaMontblancImage,
-    img640: ofertaMontblancImage640,
-    img960: ofertaMontblancImage960,
-    alt: 'Oferta săptămânii Beta Optic Timișoara: 40% reducere la ramele de vedere Montblanc',
-  },
-];
-
-const WEEKLY_OFFER_PRIMARY = WEEKLY_OFFER_BRANDS[0];
 
 const VIDEO_POSTER_SVG =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'/%3E";
@@ -243,145 +215,36 @@ export function ExtraFramesModal({ isOpen, onClose }) {
 }
 
 const OFFER_TABS = [
-  { id: 'saptamana', label: 'Oferta săptămânii', icon: Calendar, hasActiveOffer: true },
-  { id: 'luna', label: 'Oferta lunii', icon: Gift, hasActiveOffer: true },
+  { id: 'saptamana', label: 'Oferta săptămânii', icon: Calendar },
+  { id: 'luna', label: 'Oferta lunii', icon: Gift },
 ];
 
-export function ActiveOffersSection({ onOpenOffer }) {
+const OFFERS_ANNOUNCEMENT_TITLE = 'Aici veți găsi oferta săptămânii / oferta lunii';
+const OFFERS_ANNOUNCEMENT_MESSAGE =
+  'În acest moment nu există oferte active. Secțiunea va fi actualizată pe măsură ce vor fi disponibile noi oferte.';
+
+export function ActiveOffersSection() {
   return (
     <section
       id="oferte"
       className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-16 w-full bg-[#FAF8F5] text-[#172554] border-t border-[#172554]/10"
     >
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-xs uppercase tracking-widest mb-4">
+      <div className="max-w-4xl mx-auto">
+        <div className="p-8 sm:p-12 md:p-14 rounded-3xl bg-[#F4EFE6]/90 border border-[#E5DEC9] shadow-xs text-center space-y-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#172554]/15 bg-[#FAF8F5] text-[#172554] text-xs uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
-            <span>Promoții Exclusive Beta Optic</span>
+            <span>Oferte Beta Optic</span>
           </div>
 
-          <h2 className="serif-title text-3xl sm:text-5xl md:text-6xl font-semibold text-[#172554] leading-tight mb-4">
-            Oferte Active — Lentile și Rame de Ochelari
-            <span className="sr-only"> în Timișoara</span>
+          <h2 className="serif-title text-3xl sm:text-5xl font-semibold text-[#172554] leading-tight">
+            {OFFERS_ANNOUNCEMENT_TITLE}
+            <span className="sr-only"> — Beta Optic Timișoara</span>
           </h2>
 
-          <p className="text-[#172554]/75 text-sm sm:text-base md:text-lg font-normal">
-            Descoperă promoțiile lunii și săptămânii disponibile în showroom-ul Beta Optic Timișoara (Str. Lucian Blaga 7).
+          <p className="text-[#172554]/75 text-sm sm:text-base md:text-lg font-normal max-w-2xl mx-auto leading-relaxed">
+            {OFFERS_ANNOUNCEMENT_MESSAGE}
           </p>
         </div>
-
-        {/* Two Visible & Crawlable Offer Cards (Horizontal Swipe on Mobile, 2-Col Grid on Desktop) */}
-        <MobileCarouselGrid
-          desktopClassName="md:grid md:grid-cols-2 md:gap-8"
-          label="Oferte active Beta Optic"
-        >
-          {/* Card 1: Oferta Lunii — Nikon 1+1 Cadou */}
-          <article
-            onClick={() => onOpenOffer && onOpenOffer('luna')}
-            className="p-6 sm:p-8 rounded-3xl bg-[#F4EFE6]/90 border border-[#E5DEC9] shadow-xs hover:shadow-xl hover:border-[#172554]/30 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
-          >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#172554] text-[#FAF8F5] text-[11px] uppercase tracking-wider font-semibold">
-                  <Gift className="w-3.5 h-3.5 text-[#C5A059]" />
-                  Oferta Lunii • Activă
-                </span>
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#8A6928] lg:text-[#C5A059]">
-                  Lentile Progresive Nikon
-                </span>
-              </div>
-
-              <div className="rounded-2xl overflow-hidden bg-[#172554] border border-[#E5DEC9] mb-5 aspect-[16/10] flex items-center justify-center">
-                <img
-                  src={ofertaLuniiImage}
-                  srcSet={`${ofertaLuniiImage640} 640w, ${ofertaLuniiImage960} 819w`}
-                  sizes="(max-width: 767px) 360px, 640px"
-                  alt="Oferta lunii Beta Optic Timișoara: Lentile progresive Nikon Presio Z 1+1 Cadou"
-                  width="819"
-                  height="1024"
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-
-              <div className="mb-3">
-                <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#660413] text-[#FAF8F5] text-xs sm:text-sm font-bold shadow-xs">
-                  Valabil doar până la 19 decembrie
-                </span>
-              </div>
-
-              <h3 className="serif-title text-2xl sm:text-3xl font-bold text-[#172554] mb-2">
-                Nikon Presio Z — 1+1 Cadou
-              </h3>
-
-              <p className="text-xs font-semibold text-[#8A6928] lg:text-[#C5A059] uppercase tracking-wider mb-3">
-                Vezi bine. Economisești inteligent.
-              </p>
-
-              <p className="text-sm text-[#172554]/85 leading-relaxed mb-4">
-                La achiziția unei perechi de lentile progresive <strong>Nikon Presio Z</strong> (Z Suite Progressives), primești <strong>CADOU</strong> încă o pereche de lentile progresive — ideală pentru o pereche de rezervă sau o a doua ramă.*
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-[#172554]/10 flex items-center justify-between gap-2 text-xs text-[#172554]/70">
-              <span>*Condiționat de achiziția unei rame noi</span>
-              <span className="font-semibold text-[#172554] group-hover:text-[#8A6928] transition-colors shrink-0 ml-2">
-                Vezi detalii →
-              </span>
-            </div>
-          </article>
-
-          {/* Card 2: Oferta Săptămânii — Montblanc -40% */}
-          <article
-            onClick={() => onOpenOffer && onOpenOffer('saptamana')}
-            className="p-6 sm:p-8 rounded-3xl bg-[#F4EFE6]/90 border border-[#E5DEC9] shadow-xs hover:shadow-xl hover:border-[#172554]/30 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
-          >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#172554] text-[#FAF8F5] text-[11px] uppercase tracking-wider font-semibold">
-                  <Calendar className="w-3.5 h-3.5 text-[#C5A059]" />
-                  Oferta Săptămânii • Activă
-                </span>
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#8A6928] lg:text-[#C5A059]">
-                  -40% Rame de Vedere
-                </span>
-              </div>
-
-              <div className="rounded-2xl overflow-hidden bg-[#172554] border border-[#E5DEC9] mb-5 aspect-[16/10] flex items-center justify-center">
-                <img
-                  src={WEEKLY_OFFER_PRIMARY.img}
-                  srcSet={`${WEEKLY_OFFER_PRIMARY.img640} 640w, ${WEEKLY_OFFER_PRIMARY.img960} 960w, ${WEEKLY_OFFER_PRIMARY.img} 1200w`}
-                  sizes="(max-width: 767px) 360px, 640px"
-                  alt={WEEKLY_OFFER_PRIMARY.alt}
-                  width="1200"
-                  height="900"
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-
-              <h3 className="serif-title text-2xl sm:text-3xl font-bold text-[#172554] mb-2">
-                {WEEKLY_OFFER_PRIMARY.brand} — 40% Reducere
-              </h3>
-
-              <p className="text-xs font-semibold text-[#8A6928] lg:text-[#C5A059] uppercase tracking-wider mb-3">
-                {WEEKLY_OFFER_PRIMARY.subtitle}
-              </p>
-
-              <p className="text-sm text-[#172554]/85 leading-relaxed mb-4">
-                Săptămâna aceasta beneficiezi de <strong>40% reducere</strong> la colecția de rame și ochelari de vedere <strong>{WEEKLY_OFFER_PRIMARY.brand}</strong> disponibilă pentru probă și consiliere personalizată în showroom-ul Beta Optic Timișoara.
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-[#172554]/10 flex items-center justify-between text-xs text-[#172554]/70">
-              <span>*În limita stocului disponibil în showroom</span>
-              <span className="font-semibold text-[#172554] group-hover:text-[#8A6928] transition-colors shrink-0 ml-2">
-                Vezi detalii →
-              </span>
-            </div>
-          </article>
-        </MobileCarouselGrid>
       </div>
     </section>
   );
@@ -389,7 +252,6 @@ export function ActiveOffersSection({ onOpenOffer }) {
 
 export function OffersModal({ isOpen, activeTab = 'luna', onTabChange, onClose }) {
   const [selectedTab, setSelectedTab] = useState(activeTab || 'luna');
-  const [selectedBrandId, setSelectedBrandId] = useState('all');
   useLockBodyScroll(isOpen);
 
   useEffect(() => {
@@ -404,11 +266,6 @@ export function OffersModal({ isOpen, activeTab = 'luna', onTabChange, onClose }
     setSelectedTab(tabId);
     if (onTabChange) onTabChange(tabId);
   };
-
-  const visibleWeeklyBrands =
-    selectedBrandId === 'all'
-      ? WEEKLY_OFFER_BRANDS
-      : WEEKLY_OFFER_BRANDS.filter((b) => b.id === selectedBrandId);
 
   return (
     <AnimatePresence>
@@ -427,7 +284,7 @@ export function OffersModal({ isOpen, activeTab = 'luna', onTabChange, onClose }
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative w-full max-w-4xl bg-[#FAF8F5] text-[#172554] rounded-3xl shadow-2xl overflow-hidden border border-[#E5DEC9] my-auto z-10 max-h-[92dvh] md:max-h-[92vh] flex flex-col"
+          className="relative w-full max-w-2xl bg-[#FAF8F5] text-[#172554] rounded-3xl shadow-2xl overflow-hidden border border-[#E5DEC9] my-auto z-10 max-h-[92dvh] md:max-h-[92vh] flex flex-col"
         >
           {/* Modal Header */}
           <div className="px-5 sm:px-8 py-4 sm:py-5 bg-[#F4EFE6] border-b border-[#E5DEC9] flex flex-col gap-3 sm:gap-4 flex-none">
@@ -435,10 +292,10 @@ export function OffersModal({ isOpen, activeTab = 'luna', onTabChange, onClose }
               <div>
                 <span className="text-xs uppercase tracking-widest font-semibold text-[#C5A059] flex items-center gap-1.5 mb-1">
                   <Sparkles className="w-3.5 h-3.5" />
-                  Promoții Exclusive Beta Optic
+                  Beta Optic Timișoara
                 </span>
                 <h3 className="serif-title text-2xl sm:text-3xl font-bold text-[#172554]">
-                  Ofertele Noastre
+                  Oferte
                 </h3>
               </div>
               <button
@@ -467,9 +324,6 @@ export function OffersModal({ isOpen, activeTab = 'luna', onTabChange, onClose }
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0 text-[#C5A059]" />
                     <span className="truncate">{tab.label}</span>
-                    {tab.hasActiveOffer && (
-                      <span className="w-2 h-2 rounded-full bg-[#C5A059] shrink-0 animate-pulse" />
-                    )}
                   </button>
                 );
               })}
@@ -477,179 +331,35 @@ export function OffersModal({ isOpen, activeTab = 'luna', onTabChange, onClose }
           </div>
 
           {/* Modal Body */}
-          <div className="p-5 sm:p-8 overflow-y-auto flex-1">
-            {selectedTab === 'luna' ? (
-              <motion.div
-                key="luna"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-                className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center"
-              >
-                {/* Offer Poster Image */}
-                <div className="md:col-span-7 rounded-2xl overflow-hidden bg-[#172554] border border-[#E5DEC9] shadow-lg flex items-center justify-center">
-                  <img
-                    src={ofertaLuniiImage}
-                    srcSet={`${ofertaLuniiImage640} 640w, ${ofertaLuniiImage960} 819w`}
-                    sizes="(max-width: 767px) 360px, 819px"
-                    alt="Oferta lunii Nikon - 1+1 Cadou lentile progresive Presio Z"
-                    width="819"
-                    height="1024"
-                    loading="lazy"
-                    className="w-full max-h-[55svh] md:max-h-[62vh] object-contain"
-                  />
-                </div>
-
-                {/* Offer Details */}
-                <div className="md:col-span-5 flex flex-col justify-between space-y-5">
-                  <div className="space-y-4">
-                    <div className="flex flex-col items-start gap-2.5">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C5A059]/20 text-[#172554] border border-[#C5A059]/40 text-[11px] uppercase tracking-wider font-bold">
-                        <Gift className="w-3.5 h-3.5 text-[#C5A059]" />
-                        Oferta Lunii • Activă
-                      </span>
-
-                      <p className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#660413] text-[#FAF8F5] text-xs sm:text-sm font-bold shadow-xs">
-                        Promoție valabilă doar până la data de 19 decembrie
-                      </p>
-                    </div>
-
-                    <h4 className="serif-title text-2xl sm:text-4xl font-bold text-[#172554] leading-tight">
-                      Nikon 1+1 Cadou
-                    </h4>
-
-                    <p className="text-sm font-semibold text-[#C5A059] uppercase tracking-wider">
-                      Vezi bine. Economisești inteligent.
-                    </p>
-
-                    <p className="text-sm text-[#172554]/85 leading-relaxed">
-                      La achiziția unei perechi de lentile progresive <strong>Nikon Presio Z</strong>, primești <strong>CADOU</strong> încă o pereche de lentile progresive.*
-                    </p>
-
-                    <div className="p-4 rounded-2xl bg-[#F4EFE6] border border-[#E5DEC9] space-y-2 text-xs text-[#172554]/80">
-                      <div className="flex items-start gap-2">
-                        <Check className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" />
-                        <span>Oferta perfectă pentru o pereche de rezervă sau o a doua ramă!</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <Check className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" />
-                        <span>Tehnologia Z Suite Progressives — puterea contrastului și o nouă eră de lentile progresive.</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-[#E5DEC9] space-y-2 text-[11px] text-[#172554]/60 leading-relaxed">
-                    <p>*Acordarea perechii gratuite este condiționată de achiziția unei rame noi din magazinul partener.</p>
-                  </div>
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key="saptamana"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-                className="space-y-6 sm:space-y-8"
-              >
-                {/* Brand Filter Pills (shown only when multiple weekly brands exist) */}
-                {WEEKLY_OFFER_BRANDS.length > 1 && (
-                  <div className="flex flex-wrap items-center gap-2 pb-4 border-b border-[#E5DEC9]">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedBrandId('all')}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                        selectedBrandId === 'all'
-                          ? 'bg-[#172554] text-[#FAF8F5] shadow-xs'
-                          : 'bg-[#F4EFE6] text-[#172554]/80 border border-[#E5DEC9] hover:border-[#172554]/30 hover:text-[#172554]'
-                      }`}
-                    >
-                      Toate ({WEEKLY_OFFER_BRANDS.length})
-                    </button>
-                    {WEEKLY_OFFER_BRANDS.map((item) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setSelectedBrandId(item.id)}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
-                          selectedBrandId === item.id
-                            ? 'bg-[#172554] text-[#FAF8F5] shadow-xs'
-                            : 'bg-[#F4EFE6] text-[#172554]/80 border border-[#E5DEC9] hover:border-[#172554]/30 hover:text-[#172554]'
-                        }`}
-                      >
-                        <span>{item.brand}</span>
-                        <span className="text-[#C5A059] font-bold">-40%</span>
-                      </button>
-                    ))}
-                  </div>
+          <div className="p-6 sm:p-10 overflow-y-auto flex-1">
+            <motion.div
+              key={selectedTab}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25 }}
+              className="p-6 sm:p-8 rounded-2xl bg-[#F4EFE6] border border-[#E5DEC9] text-center space-y-4"
+            >
+              <div className="w-12 h-12 rounded-full bg-[#FAF8F5] border border-[#E5DEC9] flex items-center justify-center mx-auto text-[#C5A059]">
+                {selectedTab === 'saptamana' ? (
+                  <Calendar className="w-5 h-5" />
+                ) : (
+                  <Gift className="w-5 h-5" />
                 )}
+              </div>
 
-                {/* Weekly Offer Brand Cards */}
-                <div className="space-y-8 sm:space-y-10">
-                  {visibleWeeklyBrands.map((item, idx) => (
-                    <div
-                      key={item.id}
-                      className={`grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center ${
-                        idx > 0 ? 'pt-8 sm:pt-10 border-t border-[#E5DEC9]' : ''
-                      }`}
-                    >
-                      {/* Offer Poster Image */}
-                      <div className="md:col-span-7 rounded-2xl overflow-hidden bg-[#172554] border border-[#E5DEC9] shadow-lg flex items-center justify-center">
-                        <img
-                          src={item.img}
-                          srcSet={`${item.img640} 640w, ${item.img960} 960w, ${item.img} 1200w`}
-                          sizes="(max-width: 767px) 360px, 819px"
-                          alt={item.alt}
-                          width="1200"
-                          height="900"
-                          loading="lazy"
-                          className="w-full max-h-[55svh] md:max-h-[62vh] object-cover"
-                        />
-                      </div>
+              <h4 className="serif-title text-2xl sm:text-3xl font-bold text-[#172554] leading-tight">
+                {OFFERS_ANNOUNCEMENT_TITLE}
+              </h4>
 
-                      {/* Offer Details */}
-                      <div className="md:col-span-5 flex flex-col justify-between space-y-5">
-                        <div className="space-y-4">
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C5A059]/20 text-[#172554] border border-[#C5A059]/40 text-[11px] uppercase tracking-wider font-bold">
-                            <Calendar className="w-3.5 h-3.5 text-[#C5A059]" />
-                            Oferta Săptămânii • {item.brand}
-                          </span>
-
-                          <h4 className="serif-title text-2xl sm:text-4xl font-bold text-[#172554] leading-tight">
-                            {item.title}
-                          </h4>
-
-                          <p className="text-sm font-semibold text-[#C5A059] uppercase tracking-wider">
-                            {item.subtitle}
-                          </p>
-
-                          <p className="text-sm text-[#172554]/85 leading-relaxed">
-                            Săptămâna aceasta beneficiezi de <strong>40% reducere</strong> la colecția de rame și ochelari <strong>{item.brand}</strong> disponibilă în showroom-ul Beta Optic.
-                          </p>
-
-                          <div className="p-4 rounded-2xl bg-[#F4EFE6] border border-[#E5DEC9] space-y-2 text-xs text-[#172554]/80">
-                            {item.bullets.map((bullet, bIdx) => (
-                              <div key={bIdx} className="flex items-start gap-2">
-                                <Check className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" />
-                                <span>{bullet}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="pt-4 border-t border-[#E5DEC9] space-y-1.5 text-[11px] text-[#172554]/60 leading-relaxed">
-                          <p>*Ofertă valabilă în limita stocului disponibil în showroom-ul Beta Optic.</p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            )}
+              <p className="text-sm sm:text-base text-[#172554]/80 leading-relaxed max-w-lg mx-auto">
+                {OFFERS_ANNOUNCEMENT_MESSAGE}
+              </p>
+            </motion.div>
           </div>
 
           {/* Modal Footer */}
           <div className="px-5 sm:px-8 py-4 bg-[#F4EFE6] border-t border-[#E5DEC9] flex flex-wrap items-center justify-between gap-3 flex-none text-xs text-[#172554]/70">
-            <span>Te așteptăm în showroom-ul Beta Optic Timișoara pentru detalii</span>
+            <span>Beta Optic Timișoara — Str. Lucian Blaga nr. 7</span>
             <button
               onClick={onClose}
               className="px-6 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full bg-[#172554] text-[#FAF8F5] uppercase tracking-wider font-semibold hover:bg-[#C5A059] hover:text-[#172554] transition-all cursor-pointer"

@@ -15,7 +15,7 @@ const OUTLET_JSON_LD = {
       name: 'Beta Optic Outlet',
       alternateName: 'Beta Optic Outlet Timișoara',
       description:
-        'Showroom de optică medicală și cabinet de consult oftalmologic în Timișoara (Str. Paris 2a), cu colecții de rame de vedere și ochelari de soare la prețuri speciale de outlet.',
+        'Showroom de optică medicală și cabinet de consult oftalmologic în Timișoara (Str. Paris 2a), cu colecții selecționate de rame de vedere și ochelari de soare.',
       url: 'https://betaoptic.ro/outlet',
       telephone: '+40748241952',
       email: 'betaoptic@yahoo.com',
@@ -69,20 +69,12 @@ const OUTLET_JSON_LD = {
           medicalSpecialty: 'Ophthalmology',
         },
       ],
-      makesOffer: [
+      availableService: [
         {
-          '@type': 'Offer',
-          name: 'Rame de vedere începând de la 100 RON',
-          priceCurrency: 'RON',
-          price: '100',
-          description:
-            'Colecții de rame de vedere și ochelari de soare originale la prețuri speciale de outlet în Timișoara.',
-        },
-        {
-          '@type': 'Offer',
+          '@type': 'MedicalProcedure',
           name: 'Consult Oftalmologic în cadrul Beta Optic Outlet',
           description:
-            'Consult oftalmologic realizat de medici specialiști oftalmologi (gratuit în lunile Noiembrie și Decembrie).',
+            'Consult oftalmologic realizat de medici specialiști oftalmologi în cadrul cabinetului Beta Optic Outlet.',
         },
       ],
     },
@@ -113,7 +105,7 @@ const OUTLET_JSON_LD = {
           name: 'Ce este Beta Optic Outlet și ce găsesc aici?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Beta Optic Outlet este showroom-ul nostru din Timișoara unde găsești colecții de rame de vedere și ochelari de soare atent selecționate la prețuri speciale de outlet.',
+            text: 'Beta Optic Outlet este showroom-ul nostru din Timișoara unde găsești colecții de rame de vedere și ochelari de soare atent selecționate.',
           },
         },
         {
@@ -134,10 +126,10 @@ const OUTLET_JSON_LD = {
         },
         {
           '@type': 'Question',
-          name: 'Ce promoții și oferte găsesc la Beta Optic Outlet?',
+          name: 'Există oferte active la Beta Optic Outlet?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Rame începând de la 100 de lei, iar în lunile Noiembrie și Decembrie beneficiați de consult gratuit.',
+            text: 'Aici veți găsi oferta săptămânii / oferta lunii. În acest moment nu există oferte active; secțiunea va fi actualizată pe măsură ce vor fi disponibile noi oferte.',
           },
         },
         {
@@ -169,7 +161,7 @@ const OUTLET_JSON_LD = {
           name: 'Care este diferența dintre sediul central și Beta Optic Outlet?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Sediul de pe Str. Lucian Blaga 7 reunește colecțiile actuale de lux și atelierul de montaj, iar Outlet-ul de pe Str. Paris 2a oferă colecții selecționate la prețuri speciale și cabinet oftalmologic propriu.',
+            text: 'Sediul de pe Str. Lucian Blaga 7 reunește colecțiile actuale de lux și atelierul de montaj, iar Outlet-ul de pe Str. Paris 2a oferă colecții selecționate de rame și cabinet oftalmologic propriu.',
           },
         },
       ],
@@ -250,7 +242,7 @@ const ROUTES = [
     view: 'outlet',
     outFile: path.join('outlet', 'index.html'),
     description:
-      'Beta Optic Outlet Timișoara (Str. Paris 2a) — colecții de rame de vedere și ochelari de soare la prețuri speciale de outlet, promoții zilnice și cabinet oftalmologic propriu.',
+      'Beta Optic Outlet Timișoara (Str. Paris 2a) — colecții selecționate de rame de vedere, ochelari de soare și cabinet oftalmologic propriu.',
     canonical: 'https://betaoptic.ro/outlet',
     jsonLd: OUTLET_JSON_LD,
   },
@@ -290,16 +282,8 @@ const ROUTES = [
     view: 'privacy',
     outFile: path.join('politica-de-confidentialitate', 'index.html'),
     description:
-      'Politica de Confidențialitate (GDPR) și Regulamentul Oficial al Campaniei Voucher 100 RON Reducere la Beta Optic Timișoara.',
+      'Politica de Confidențialitate (GDPR) pentru website-ul Beta Optic Timișoara.',
     canonical: 'https://betaoptic.ro/politica-de-confidentialitate',
-    jsonLd: null,
-  },
-  {
-    view: 'unsubscribe',
-    outFile: path.join('dezabonare', 'index.html'),
-    description:
-      'Pagină de dezabonare și retragere a consimțământului GDPR pentru comunicările comerciale pe WhatsApp Beta Optic Timișoara.',
-    canonical: 'https://betaoptic.ro/dezabonare',
     jsonLd: null,
   },
 ];

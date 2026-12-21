@@ -12,9 +12,14 @@
   --color-gold-accent: #C5A059;
 }
 
+:root {
+  color-scheme: light only;
+}
+
 html,
 body,
 #root {
+  color-scheme: light only;
   max-width: 100%;
   overflow-x: clip;
   position: relative;

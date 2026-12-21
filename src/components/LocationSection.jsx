@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Clock, Navigation, ExternalLink, Smile } from 'lucide-react';
+import { MapPin, Phone, Clock, Navigation, ExternalLink, Smile } from 'lucide-react';
 
 const FOOTER_LINKS = [
   { href: '/lentile-ochelari-timisoara', label: 'Lentile Ochelari' },
@@ -9,7 +9,6 @@ const FOOTER_LINKS = [
   { href: '/medici', label: 'Medici Colaboratori' },
   { href: '/outlet', label: 'Outlet' },
   { href: '/politica-de-confidentialitate', label: 'Politică de Confidențialitate (GDPR)' },
-  { href: '/dezabonare', label: 'Dezabonare' },
 ];
 
 export default function LocationSection() {
