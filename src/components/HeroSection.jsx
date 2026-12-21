@@ -239,8 +239,8 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
         </nav>
       </header>
 
-      {/* Main Hero Content — pushed lower so the storefront sign in the background photo remains visible */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-44 md:pt-60 pb-10 sm:pb-14 md:pb-16 text-center flex flex-col items-center justify-end mt-auto w-full">
+      {/* Main Hero Content — positioned so the slogan is immediately visible above the fold on smaller laptop screens too */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-20 sm:pt-28 md:pt-20 lg:pt-24 pb-10 sm:pb-14 md:pb-16 text-center flex flex-col items-center justify-end mt-auto w-full">
         {/* Main Slogan strictly requested */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}

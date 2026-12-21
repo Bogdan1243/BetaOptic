@@ -226,14 +226,14 @@ export default function DoctorsPage({ onBack }) {
             className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-4 sm:mb-5"
           >
             <Stethoscope className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-            <span>Consult Oftalmologic & Optometrie</span>
+            <span>Consult Oftalmologic - Optometrie</span>
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="serif-title text-3xl sm:text-6xl md:text-7xl font-bold text-[#172554] leading-tight mb-4 sm:mb-5"
+            className="serif-title text-2xl sm:text-4xl md:text-5xl font-bold text-[#172554] leading-tight mb-4 sm:mb-5"
           >
             Medici Colaboratori Beta Optic
           </motion.h1>
@@ -398,11 +398,11 @@ export default function DoctorsPage({ onBack }) {
               *Prețul consultației variază între 200 și 350 de RON.
             </p>
 
-            <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#FAF8F5]">
+            <h3 className="serif-title text-xl sm:text-3xl font-bold text-[#FAF8F5]">
               Te Așteptăm la Beta Optic Timișoara
-            </h2>
+            </h3>
           </div>
-          <div className="pt-8 text-xs text-[#FAF8F5]/50 border-t border-[#FAF8F5]/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="pt-8 text-s font-bold text-[#FAF8F5]/50 border-t border-[#FAF8F5]/10 flex flex-col sm:flex-row items-center justify-between gap-3">
             <span>
               Strada Lucian Blaga 7, Timișoara • Luni - Vineri: 09:00 - 18:00 <br /> Sâmbătă: 09:00 - 13:00
             </span>
