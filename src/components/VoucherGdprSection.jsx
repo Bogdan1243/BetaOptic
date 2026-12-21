@@ -6,7 +6,7 @@ import LocationSection from './LocationSection';
 export const COMPANY_LEGAL_INFO = {
   workingPointMain: 'Strada Lucian Blaga nr. 7, 300002 Timișoara, Jud. Timiș',
   workingPointOutlet: 'Strada Paris nr. 2a, 300003 Timișoara, Jud. Timiș',
-  contactEmail: 'contact@betaoptic.ro',
+  contactEmail: 'betaoptic@yahoo.com',
   phoneDisplay: '+40 721 316 224',
 };
 
