@@ -66,7 +66,7 @@ export function AtelierGalleryModal({ isOpen, onClose }) {
             {/* Modal Header */}
             <div className="px-5 sm:px-8 py-5 sm:py-6 bg-[#F4EFE6] border-b border-[#E5DEC9] flex items-center justify-between gap-3 flex-none">
               <div>
-                <span className="text-xs uppercase tracking-widest font-semibold text-[#C5A059] block mb-1">Galerie Atelier Beta Optic</span>
+                <span className="text-xs uppercase tracking-widest font-bold text-[#C5A059] block mb-1">Galerie Atelier Beta Optic</span>
                 <h3 className="serif-title text-xl sm:text-3xl font-bold text-[#172554]">Echipamente & Măiestrie Artizanală</h3>
               </div>
               <button
@@ -125,7 +125,7 @@ export function AtelierGalleryModal({ isOpen, onClose }) {
               <span>Standarde de montaj conform directivelor europene ISO 8980</span>
               <button
                   onClick={onClose}
-                  className="px-6 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full bg-[#172554] text-[#FAF8F5] uppercase tracking-wider font-semibold hover:bg-[#C5A059] hover:text-[#172554] transition-all cursor-pointer"
+                  className="px-6 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full bg-[#172554] text-[#FAF8F5] uppercase tracking-wider font-bold hover:bg-[#C5A059] hover:text-[#172554] transition-all cursor-pointer"
               >
                 Închide Galeria
               </button>
@@ -160,7 +160,7 @@ export function ExtraFramesModal({ isOpen, onClose }) {
             {/* Modal Header */}
             <div className="px-5 sm:px-8 py-5 sm:py-6 bg-[#F4EFE6] border-b border-[#E5DEC9] flex items-center justify-between gap-3 flex-none">
               <div>
-                <span className="text-xs uppercase tracking-widest font-semibold text-[#C5A059] block mb-1">Catalog Rame Premium</span>
+                <span className="text-xs uppercase tracking-widest font-bold text-[#C5A059] block mb-1">Catalog Rame Premium</span>
                 <h3 className="serif-title text-xl sm:text-3xl font-bold text-[#172554]">Portofoliul Integrat de Rame & Ochelari</h3>
               </div>
               <button
@@ -189,7 +189,7 @@ export function ExtraFramesModal({ isOpen, onClose }) {
                         <p className="text-xs text-[#172554]/80 font-light">Materiale: {f.material}</p>
                         {f.desc && <p className="text-xs text-[#172554]/80 leading-relaxed mt-2">{f.desc}</p>}
                       </div>
-                      <div className="mt-4 pt-3 border-t border-[#172554]/10 text-[11px] text-[#C5A059] font-semibold flex items-center gap-1">
+                      <div className="mt-4 pt-3 border-t border-[#172554]/10 text-[11px] text-[#C5A059] font-bold flex items-center gap-1">
                         <Check className="w-3.5 h-3.5" />
                         <span>Disponibil pentru probă în showroom</span>
                       </div>
@@ -203,7 +203,7 @@ export function ExtraFramesModal({ isOpen, onClose }) {
               <span>Serviciu gratuit de ajustare anatomică a ramelor</span>
               <button
                   onClick={onClose}
-                  className="px-6 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full bg-[#172554] text-[#FAF8F5] uppercase tracking-wider font-semibold hover:bg-[#C5A059] hover:text-[#172554] transition-all cursor-pointer"
+                  className="px-6 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full bg-[#172554] text-[#FAF8F5] uppercase tracking-wider font-bold hover:bg-[#C5A059] hover:text-[#172554] transition-all cursor-pointer"
               >
                 Închide Catalogul
               </button>
@@ -231,12 +231,12 @@ export function ActiveOffersSection() {
     >
       <div className="max-w-4xl mx-auto">
         <div className="p-8 sm:p-12 md:p-14 rounded-3xl bg-[#F4EFE6]/90 border border-[#E5DEC9] shadow-xs text-center space-y-5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#172554]/15 bg-[#FAF8F5] text-[#172554] text-xs uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#172554]/15 bg-[#FAF8F5] text-[#172554] text-xs font-bold uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
             <span>Oferte Beta Optic</span>
           </div>
 
-          <h2 className="serif-title text-3xl sm:text-5xl font-semibold text-[#172554] leading-tight">
+          <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#172554] leading-tight">
             {OFFERS_ANNOUNCEMENT_TITLE}
           </h2>
 
@@ -289,7 +289,7 @@ export function OffersModal({ isOpen, activeTab = 'luna', onTabChange, onClose }
           <div className="px-5 sm:px-8 py-4 sm:py-5 bg-[#F4EFE6] border-b border-[#E5DEC9] flex flex-col gap-3 sm:gap-4 flex-none">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <span className="text-xs uppercase tracking-widest font-semibold text-[#C5A059] flex items-center gap-1.5 mb-1">
+                <span className="text-xs uppercase tracking-widest font-bold text-[#C5A059] flex items-center gap-1.5 mb-1">
                   <Sparkles className="w-3.5 h-3.5" />
                   Beta Optic Timișoara
                 </span>
@@ -315,7 +315,7 @@ export function OffersModal({ isOpen, activeTab = 'luna', onTabChange, onClose }
                   <button
                     key={tab.id}
                     onClick={() => handleSelectTab(tab.id)}
-                    className={`relative flex items-center justify-center gap-2 py-2.5 px-3 min-h-[44px] sm:min-h-0 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+                    className={`relative flex items-center justify-center gap-2 py-2.5 px-3 min-h-[44px] sm:min-h-0 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                       isActive
                         ? 'bg-[#172554] text-[#FAF8F5] shadow-sm'
                         : 'text-[#172554]/75 hover:text-[#172554] hover:bg-[#F4EFE6]/70'
@@ -361,7 +361,7 @@ export function OffersModal({ isOpen, activeTab = 'luna', onTabChange, onClose }
             <span>Beta Optic Timișoara — Str. Lucian Blaga nr. 7</span>
             <button
               onClick={onClose}
-              className="px-6 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full bg-[#172554] text-[#FAF8F5] uppercase tracking-wider font-semibold hover:bg-[#C5A059] hover:text-[#172554] transition-all cursor-pointer"
+              className="px-6 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full bg-[#172554] text-[#FAF8F5] uppercase tracking-wider font-bold hover:bg-[#C5A059] hover:text-[#172554] transition-all cursor-pointer"
             >
               Închide
             </button>

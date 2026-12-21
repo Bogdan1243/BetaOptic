@@ -23,7 +23,7 @@ function LegalHeader({ onBack }) {
                 if (onBack) onBack();
               }
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full border border-[#172554]/20 bg-[#F4EFE6] hover:bg-[#172554] hover:text-[#FAF8F5] text-xs uppercase tracking-wider font-semibold transition-all duration-300 shadow-xs group cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full border border-[#172554]/20 bg-[#F4EFE6] hover:bg-[#172554] hover:text-[#FAF8F5] text-xs uppercase tracking-wider font-bold transition-all duration-300 shadow-xs group cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#C5A059] group-hover:text-[#FAF8F5] group-hover:-translate-x-1 transition-transform shrink-0" />
             <span>Pagina Principală</span>
@@ -80,7 +80,7 @@ export function PrivacyPolicyPage({ onBack }) {
 
       <main className="py-12 sm:py-16 px-4 sm:px-6 md:px-16 max-w-4xl mx-auto space-y-8">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-xs uppercase tracking-widest">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-xs font-bold uppercase tracking-widest">
             <FileText className="w-3.5 h-3.5 text-[#C5A059]" />
             <span>Protecția Datelor (GDPR)</span>
           </div>

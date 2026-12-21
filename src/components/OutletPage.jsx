@@ -207,7 +207,7 @@ export default function OutletPage({ onBack }) {
                   className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-5 py-2.5 min-h-[44px] md:min-h-0 rounded-full bg-[#FAF8F5]/85 hover:bg-[#172554] border border-[#172554]/20 hover:border-[#172554] backdrop-blur-md text-[#172554] hover:text-[#FAF8F5] transition-all duration-300 shadow-sm cursor-pointer group whitespace-nowrap"
               >
                 <ArrowLeft className="w-4 h-4 text-[#C5A059] group-hover:-translate-x-1 transition-transform shrink-0" />
-                <span className="text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest font-semibold">
+                <span className="text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest font-bold">
                 Pagina Principală
               </span>
               </motion.a>
@@ -216,7 +216,7 @@ export default function OutletPage({ onBack }) {
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.25 }}
-                className="md:self-end mt-2 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 backdrop-blur-md text-[#FAF8F5] shadow-md text-[10px] sm:text-[11px] font-semibold tracking-wide"
+                className="md:self-end mt-2 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 backdrop-blur-md text-[#FAF8F5] shadow-md text-[10px] sm:text-[11px] font-bold tracking-wide"
               >
                 <Calendar className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
                 <span>Program de sărbători Închis : 21 Decembrie - 9 Ianuarie</span>
@@ -230,7 +230,7 @@ export default function OutletPage({ onBack }) {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full border border-[#172554]/20 bg-[#FAF8F5]/90 backdrop-blur-md text-[#172554] text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest mb-5 sm:mb-6 shadow-xs"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full border border-[#172554]/20 bg-[#FAF8F5]/90 backdrop-blur-md text-[#172554] text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-5 sm:mb-6 shadow-xs"
             >
               <Store className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
               <span>Showroom & Cabinet Oftalmologic • Beta Optic Outlet</span>
@@ -240,7 +240,7 @@ export default function OutletPage({ onBack }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
-                className="serif-title text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold text-[#172554] leading-tight mb-4 sm:mb-6"
+                className="serif-title text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-[#172554] leading-tight mb-4 sm:mb-6"
             >
               Beta Optic Outlet
             </motion.h1>
@@ -259,7 +259,7 @@ export default function OutletPage({ onBack }) {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.7, delay: 0.3 }}
-                className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs font-semibold text-[#172554]/90 mb-8 sm:mb-10"
+                className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs font-bold text-[#172554]/90 mb-8 sm:mb-10"
             >
               <div className="px-3.5 sm:px-4 py-2 rounded-full bg-[#FAF8F5]/90 backdrop-blur-md border border-[#172554]/15 flex items-center gap-2 shadow-xs">
                 <Stethoscope className="w-4 h-4 text-[#C5A059] shrink-0" />
@@ -292,7 +292,7 @@ export default function OutletPage({ onBack }) {
               className="relative z-10 py-14 sm:py-20 px-4 sm:px-6 md:px-16 w-full max-w-7xl mx-auto"
           >
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-xs uppercase tracking-widest mb-4">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-xs font-bold uppercase tracking-widest mb-4">
                 <Stethoscope className="w-3.5 h-3.5 text-[#C5A059]" />
                 <span>Cabinet Oftalmologic Outlet</span>
               </div>
@@ -331,7 +331,7 @@ export default function OutletPage({ onBack }) {
                         />
                       </div>
 
-                      <span className="text-[11px] uppercase tracking-widest font-semibold text-[#8A6928] lg:text-[#C5A059] block mb-1.5">
+                      <span className="text-[11px] uppercase tracking-widest font-bold text-[#8A6928] lg:text-[#C5A059] block mb-1.5">
                     {doctor.title}
                   </span>
 
@@ -345,17 +345,17 @@ export default function OutletPage({ onBack }) {
                       <div className="pt-4 mt-4 border-t border-[#172554]/10 flex items-start gap-2.5 text-xs sm:text-sm text-[#172554]/80">
                         <Clock className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" aria-hidden="true" />
                         <div className="space-y-0.5">
-                          <span className="block text-[10px] uppercase tracking-widest font-semibold text-[#172554]/55">
+                          <span className="block text-[10px] uppercase tracking-widest font-bold text-[#172554]/60">
                             Program consultații
                           </span>
                           {Array.isArray(doctor.schedule) ? (
                             doctor.schedule.map((line, i) => (
-                              <span key={i} className="block font-medium text-[#172554]">
+                              <span key={i} className="block font-bold text-[#172554]">
                                 {line}
                               </span>
                             ))
                           ) : (
-                            <span className="block font-medium text-[#172554]">{doctor.schedule}</span>
+                            <span className="block font-bold text-[#172554]">{doctor.schedule}</span>
                           )}
                         </div>
                       </div>
@@ -372,7 +372,7 @@ export default function OutletPage({ onBack }) {
           >
             <div className="max-w-4xl mx-auto">
               <div className="rounded-3xl bg-[#172554] border border-[#172554] p-8 sm:p-12 shadow-2xl text-center space-y-5">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#FAF8F5]/20 bg-[#FAF8F5]/10 text-[#FAF8F5] text-xs uppercase tracking-widest">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#FAF8F5]/20 bg-[#FAF8F5]/10 text-[#FAF8F5] text-xs font-bold uppercase tracking-widest">
                   <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
                   <span>Oferte Beta Optic Outlet</span>
                 </div>
@@ -454,7 +454,7 @@ export default function OutletPage({ onBack }) {
               <div className="w-12 h-12 rounded-full bg-[#FAF8F5] border border-[#E5DEC9] flex items-center justify-center text-[#C5A059] mb-4">
                 <ImageIcon className="w-5 h-5" />
               </div>
-              <span className="text-xs uppercase tracking-widest font-semibold text-[#8A6928] lg:text-[#C5A059] mb-1">
+              <span className="text-xs uppercase tracking-widest font-bold text-[#8A6928] lg:text-[#C5A059] mb-1">
               Galerie în curs de actualizare
             </span>
               <h3 className="serif-title text-2xl font-bold text-[#172554] mb-2">
@@ -480,7 +480,7 @@ export default function OutletPage({ onBack }) {
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#FAF8F5]/20 bg-[#FAF8F5]/10 text-xs uppercase tracking-widest text-[#C5A059] mb-4"
+                  className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#FAF8F5]/20 bg-[#FAF8F5]/10 text-xs font-bold uppercase tracking-widest text-[#C5A059] mb-4"
               >
                 <MapPin className="w-3.5 h-3.5" />
                 <span>Locație Beta Optic Outlet</span>
@@ -491,7 +491,7 @@ export default function OutletPage({ onBack }) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.1 }}
-                  className="serif-title text-3xl sm:text-6xl font-semibold text-[#FAF8F5] leading-tight mb-4"
+                  className="serif-title text-3xl sm:text-6xl font-bold text-[#FAF8F5] leading-tight mb-4"
               >
                 Te Așteptăm la Beta Optic Outlet
               </motion.h2>
@@ -524,7 +524,7 @@ export default function OutletPage({ onBack }) {
                     <h3 className="serif-title text-2xl sm:text-3xl font-bold text-[#FAF8F5] mb-2">
                       Beta Optic Outlet Timișoara
                     </h3>
-                    <p className="text-xs uppercase tracking-widest text-[#C5A059]">
+                    <p className="text-xs font-bold uppercase tracking-widest text-[#C5A059]">
                       Oftalmologie-Optometrie-Optică medicală-Outlet
                     </p>
                   </div>
@@ -535,10 +535,10 @@ export default function OutletPage({ onBack }) {
                         <MapPin className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <div>
-                        <strong className="block text-xs uppercase tracking-wider text-[#FAF8F5]/50 mb-1">
+                        <strong className="block text-xs font-bold uppercase tracking-wider text-[#FAF8F5]/60 mb-1">
                           Adresă Outlet
                         </strong>
-                        <span>Strada Paris 2a, 300003 Timișoara</span>
+                        <span className="font-bold">Strada Paris 2a, 300003 Timișoara</span>
                       </div>
                     </div>
 
@@ -547,12 +547,12 @@ export default function OutletPage({ onBack }) {
                         <Clock className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <div>
-                        <strong className="block text-xs uppercase tracking-wider text-[#FAF8F5]/50 mb-1">
+                        <strong className="block text-xs font-bold uppercase tracking-wider text-[#FAF8F5]/60 mb-1">
                           Program Programări & Consult
                         </strong>
-                        <span>Luni - Vineri: 10:00 - 18:00</span>
+                        <span className="font-bold">Luni - Vineri: 10:00 - 18:00</span>
                         <br />
-                        <span>Sâmbătă - Duminică: Închis</span>
+                        <span className="font-bold">Sâmbătă - Duminică: Închis</span>
                       </div>
                     </div>
 
@@ -561,12 +561,12 @@ export default function OutletPage({ onBack }) {
                         <Phone className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <div>
-                        <strong className="block text-xs uppercase tracking-wider text-[#FAF8F5]/50 mb-1">
+                        <strong className="block text-xs font-bold uppercase tracking-wider text-[#FAF8F5]/60 mb-1">
                           Telefon & WhatsApp
                         </strong>
                         <a
                             href="tel:+40748241952"
-                            className="inline-flex items-center min-h-[44px] md:inline md:min-h-0 -my-2 md:my-0 py-2 md:py-0 hover:text-[#C5A059] transition-colors"
+                            className="inline-flex items-center min-h-[44px] md:inline md:min-h-0 -my-2 md:my-0 py-2 md:py-0 font-bold hover:text-[#C5A059] transition-colors"
                         >
                           0748 241 952
                         </a>
@@ -582,7 +582,7 @@ export default function OutletPage({ onBack }) {
                       href="https://www.google.com/maps/search/?api=1&query=Strada+Paris+2a,+300003+Timi%C8%99oara"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 min-h-[44px] rounded-full bg-[#FAF8F5] text-[#172554] font-semibold text-xs uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#172554] transition-all shadow-md group"
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 min-h-[44px] rounded-full bg-[#FAF8F5] text-[#172554] font-bold text-xs uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#172554] transition-all shadow-md group"
                   >
                     <Navigation className="w-4 h-4 text-[#172554] group-hover:scale-110 transition-transform max-sm:shrink-0" />
                     <span>Deschide Navigația Google Maps</span>
@@ -624,7 +624,7 @@ export default function OutletPage({ onBack }) {
               */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <span>© {new Date().getFullYear()} Beta Optic. Toate drepturile rezervate.</span>
-                <span className="serif-title text-base font-semibold tracking-widest text-[#FAF8F5]/80 uppercase">
+                <span className="serif-title text-base font-bold tracking-widest text-[#FAF8F5]/85 uppercase">
                   „Vizibilitatea ta, viziunea noastră”
                 </span>
               </div>

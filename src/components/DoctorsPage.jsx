@@ -1,23 +1,91 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import doctorPlaceholder from '../assets/doctors/doctor-placeholder.webp';
+import { motion, AnimatePresence } from 'framer-motion';
 import glassesLogo from '../assets/glasses-logo.webp';
+import unitateOftalmologica from '../assets/cabinet/unitate-oftalmologica-biomicroscop-foropter-topcon.webp';
+import unitateOftalmologica640 from '../assets/cabinet/unitate-oftalmologica-biomicroscop-foropter-topcon-640w.webp';
+import plusoptixPediatric from '../assets/cabinet/plusoptix-autorefractometru-pediatric.webp';
+import plusoptixPediatric640 from '../assets/cabinet/plusoptix-autorefractometru-pediatric-640w.webp';
+import topconMyah from '../assets/cabinet/topcon-myah-biometru-topograf-cornean.webp';
+import topconMyah640 from '../assets/cabinet/topcon-myah-biometru-topograf-cornean-640w.webp';
+import biomicroscopTopcon from '../assets/cabinet/biomicroscop-topcon-tonometru-pahimetru.webp';
+import biomicroscopTopcon640 from '../assets/cabinet/biomicroscop-topcon-tonometru-pahimetru-640w.webp';
+import topconTrk2p from '../assets/cabinet/topcon-trk-2p-autorefractometru-tonometru.webp';
+import topconTrk2p640 from '../assets/cabinet/topcon-trk-2p-autorefractometru-tonometru-640w.webp';
 import {
   ArrowLeft,
-  Award,
   ShieldCheck,
   CheckCircle2,
   Send,
   Stethoscope,
   Clock,
+  X,
 } from 'lucide-react';
 import { DOCTORS_DATA } from '../data/doctorsData';
 import { MobileCarouselGrid } from './CardCarousel';
 
 const WHATSAPP_NUMBER = '40721316224';
 
+const CABINET_EQUIPMENT_PHOTOS = [
+  {
+    id: 'biomicroscop-topcon-tonometru-pahimetru',
+    src: biomicroscopTopcon,
+    srcSet: `${biomicroscopTopcon640} 640w, ${biomicroscopTopcon} 960w`,
+    sizes: '(max-width: 767px) 360px, 640px',
+    width: 960,
+    height: 1280,
+    alt: 'Biomicroscop oftalmologic cu lampă cu fantă și tonometru Topcon TRK-2P — Beta Optic Timișoara',
+    gridClass: 'md:col-span-3 aspect-[4/3]',
+    imgPosition: 'object-center',
+  },
+  {
+    id: 'unitate-oftalmologica-biomicroscop-foropter-topcon',
+    src: unitateOftalmologica,
+    srcSet: `${unitateOftalmologica640} 640w, ${unitateOftalmologica} 1280w`,
+    sizes: '(max-width: 767px) 360px, 640px',
+    width: 1280,
+    height: 960,
+    alt: 'Unitate oftalmologică cu foropter, biomicroscop și autorefractometru Topcon — Beta Optic Timișoara',
+    gridClass: 'md:col-span-3 aspect-[4/3]',
+    imgPosition: 'object-center',
+  },
+  {
+    id: 'topcon-myah-biometru-topograf-cornean',
+    src: topconMyah,
+    srcSet: `${topconMyah640} 640w, ${topconMyah} 960w`,
+    sizes: '(max-width: 767px) 360px, 480px',
+    width: 960,
+    height: 1280,
+    alt: 'Biometru optic și topograf cornean Topcon MYAH — Beta Optic Timișoara',
+    gridClass: 'md:col-span-2 aspect-[4/3] md:aspect-square',
+    imgPosition: 'object-center',
+  },
+  {
+    id: 'topcon-trk-2p-autorefractometru-tonometru',
+    src: topconTrk2p,
+    srcSet: `${topconTrk2p640} 640w, ${topconTrk2p} 960w`,
+    sizes: '(max-width: 767px) 360px, 480px',
+    width: 960,
+    height: 1280,
+    alt: 'Autorefractometru, keratometru și tonometru Topcon TRK-2P — Beta Optic Timișoara',
+    gridClass: 'md:col-span-2 aspect-[4/3] md:aspect-square',
+    imgPosition: 'object-center',
+  },
+  {
+    id: 'plusoptix-autorefractometru-pediatric',
+    src: plusoptixPediatric,
+    srcSet: `${plusoptixPediatric640} 640w, ${plusoptixPediatric} 1280w`,
+    sizes: '(max-width: 767px) 360px, 480px',
+    width: 1280,
+    height: 960,
+    alt: 'Autorefractometru pediatric Plusoptix și optotip digital — Beta Optic Timișoara',
+    gridClass: 'md:col-span-2 aspect-[4/3] md:aspect-square',
+    imgPosition: 'object-[22%_50%]',
+  },
+];
+
 export default function DoctorsPage({ onBack }) {
   const [selectedDoctorForModal, setSelectedDoctorForModal] = useState(null);
+  const [lightboxImage, setLightboxImage] = useState(null);
   const [patientName, setPatientName] = useState('');
   const [patientPhone, setPatientPhone] = useState('');
   const [patientDate, setPatientDate] = useState('');
@@ -26,6 +94,20 @@ export default function DoctorsPage({ onBack }) {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightboxImage(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [lightboxImage]);
 
   const closeBookingModal = () => {
     setSelectedDoctorForModal(null);
@@ -90,7 +172,7 @@ export default function DoctorsPage({ onBack }) {
                   if (onBack) onBack();
                 }
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full border border-[#172554]/20 bg-[#F4EFE6] hover:bg-[#172554] hover:text-[#FAF8F5] text-xs uppercase tracking-wider font-semibold transition-all duration-300 shadow-xs group cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full border border-[#172554]/20 bg-[#F4EFE6] hover:bg-[#172554] hover:text-[#FAF8F5] text-xs uppercase tracking-wider font-bold transition-all duration-300 shadow-xs group cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[#C5A059] group-hover:text-[#FAF8F5] group-hover:-translate-x-1 transition-transform shrink-0" />
               <span>Pagina Principală</span>
@@ -141,17 +223,17 @@ export default function DoctorsPage({ onBack }) {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest mb-5 sm:mb-6"
+            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-5 sm:mb-6"
           >
             <Stethoscope className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-            <span>Cabinet Oftalmologic & Optometrie Clinică</span>
+            <span>Cabinet Oftalmologic & Optometrie</span>
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="serif-title text-3xl sm:text-6xl md:text-7xl font-semibold text-[#172554] leading-tight mb-5 sm:mb-6"
+            className="serif-title text-3xl sm:text-6xl md:text-7xl font-bold text-[#172554] leading-tight mb-5 sm:mb-6"
           >
             Medici Colaboratori Beta Optic
           </motion.h1>
@@ -169,25 +251,21 @@ export default function DoctorsPage({ onBack }) {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.3 }}
-            className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs font-semibold text-[#172554]/85"
+            className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs font-bold text-[#172554]/90"
           >
             <div className="px-3.5 sm:px-4 py-2 rounded-full bg-[#FAF8F5] border border-[#172554]/15 flex items-center gap-2 shadow-2xs">
               <ShieldCheck className="w-4 h-4 text-[#C5A059] shrink-0" />
               <span>Aparatură de Diagnostic Avansat</span>
-            </div>
-            <div className="px-3.5 sm:px-4 py-2 rounded-full bg-[#FAF8F5] border border-[#172554]/15 flex items-center gap-2 shadow-2xs">
-              <Award className="w-4 h-4 text-[#C5A059] shrink-0" />
-              <span>Medici Primari & Specialiști Certificați</span>
             </div>
           </motion.div>
 
         </div>
       </section>
 
-      {/* Main Doctors Cards Grid Section */}
-      <section className="py-12 sm:py-16 px-4 sm:px-6 md:px-16 w-full max-w-7xl mx-auto">
+      {/* Main Doctors Cards Grid Section (fără poze pe carduri — doar nume, titlu și program) */}
+      <section className="pt-10 pb-8 sm:pt-14 sm:pb-10 px-4 sm:px-6 md:px-16 w-full max-w-7xl mx-auto">
         <MobileCarouselGrid
-          desktopClassName="md:grid md:grid-cols-2 max-w-2xl mx-auto md:gap-6"
+          desktopClassName="md:grid md:grid-cols-2 max-w-3xl mx-auto md:gap-6"
           label="Medici oftalmologi colaboratori Beta Optic"
         >
           {DOCTORS_DATA.map((doctor, index) => (
@@ -198,46 +276,34 @@ export default function DoctorsPage({ onBack }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="rounded-3xl bg-[#F4EFE6] border border-[#E5DEC9] p-6 shadow-xs hover:shadow-md hover:border-[#172554]/30 transition-all duration-300 flex flex-col justify-between group"
+              className="rounded-3xl bg-[#F4EFE6] border border-[#E5DEC9] p-6 sm:p-8 shadow-xs hover:shadow-md hover:border-[#172554]/30 transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
-                {/* Doctor Card Visual (Ophthalmic Phoropter) */}
-                <div className="w-full aspect-square rounded-2xl overflow-hidden bg-[#FAF8F5] border border-[#E5DEC9] mb-5 shadow-2xs group-hover:border-[#172554]/20 transition-colors">
-                  <img
-                    src={doctorPlaceholder}
-                    alt={`Aparatură oftalmologică — ${doctor.name}, ${doctor.title} la Beta Optic Timișoara`}
-                    width="800"
-                    height="800"
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-
-                <span className="text-[11px] uppercase tracking-widest font-semibold text-[#8A6928] lg:text-[#C5A059] block mb-1.5">
+                <span className="text-[11px] uppercase tracking-widest font-bold text-[#8A6928] lg:text-[#C5A059] block mb-1.5">
                   {doctor.title}
                 </span>
 
-                <h2 className="serif-title text-2xl font-bold text-[#172554] leading-snug">
+                <h2 className="serif-title text-2xl sm:text-3xl font-bold text-[#172554] leading-snug">
                   {doctor.name}
                 </h2>
               </div>
 
               {/* Program consultații (editabil din src/data/doctorsData.js) */}
               {doctor.schedule && (
-                <div className="pt-4 mt-4 border-t border-[#172554]/10 flex items-start gap-2.5 text-xs sm:text-sm text-[#172554]/80">
+                <div className="pt-4 mt-5 border-t border-[#172554]/10 flex items-start gap-2.5 text-xs sm:text-sm text-[#172554]/80">
                   <Clock className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="space-y-0.5">
-                    <span className="block text-[10px] uppercase tracking-widest font-semibold text-[#172554]/55">
+                    <span className="block text-[10px] uppercase tracking-widest font-bold text-[#172554]/60">
                       Program consultații
                     </span>
                     {Array.isArray(doctor.schedule) ? (
                       doctor.schedule.map((line, i) => (
-                        <span key={i} className="block font-medium text-[#172554]">
+                        <span key={i} className="block font-bold text-[#172554]">
                           {line}
                         </span>
                       ))
                     ) : (
-                      <span className="block font-medium text-[#172554]">{doctor.schedule}</span>
+                      <span className="block font-bold text-[#172554]">{doctor.schedule}</span>
                     )}
                   </div>
                 </div>
@@ -248,13 +314,56 @@ export default function DoctorsPage({ onBack }) {
               <div className="pt-4 mt-4 border-t border-[#172554]/10">
                 <button
                   onClick={() => setSelectedDoctorForModal(doctor)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#172554] text-[#FAF8F5] text-xs font-semibold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#172554] transition-all duration-300 shadow-sm cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#172554] text-[#FAF8F5] text-xs font-bold uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#172554] transition-all duration-300 shadow-sm cursor-pointer"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Programează Consult</span>
                 </button>
               </div>
               */}
+            </motion.div>
+          ))}
+        </MobileCarouselGrid>
+      </section>
+
+      {/* Galerie Foto Aparatură Oftalmologică (fără text suprapus) */}
+      <section
+        aria-label="Aparatură oftalmologică Beta Optic Timișoara"
+        className="pt-4 pb-14 sm:pt-6 sm:pb-20 px-4 sm:px-6 md:px-16 w-full max-w-6xl mx-auto"
+      >
+        <MobileCarouselGrid
+          desktopClassName="md:grid md:grid-cols-6 md:gap-5"
+          label="Galerie foto aparatură oftalmologică"
+        >
+          {CABINET_EQUIPMENT_PHOTOS.map((photo, idx) => (
+            <motion.div
+              key={photo.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Deschide imaginea: ${photo.alt}`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              onClick={() => setLightboxImage(photo)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setLightboxImage(photo);
+                }
+              }}
+              className={`group relative rounded-3xl overflow-hidden bg-[#F4EFE6] border border-[#E5DEC9] shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer ${photo.gridClass}`}
+            >
+              <img
+                src={photo.src}
+                srcSet={photo.srcSet}
+                sizes={photo.sizes}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+                className={`w-full h-full object-cover ${photo.imgPosition || 'object-center'} group-hover:scale-105 transition-transform duration-500`}
+              />
             </motion.div>
           ))}
         </MobileCarouselGrid>
@@ -276,7 +385,7 @@ export default function DoctorsPage({ onBack }) {
           </div>
 
           <div className="space-y-3">
-            <span className="text-xs uppercase tracking-widest text-[#C5A059] font-semibold block">
+            <span className="text-xs uppercase tracking-widest text-[#C5A059] font-bold block">
               Consultare & Atelier de Precizie
             </span>
             <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#FAF8F5]">
@@ -288,12 +397,47 @@ export default function DoctorsPage({ onBack }) {
           </div>
 
           <div className="pt-8 text-xs text-[#FAF8F5]/50 border-t border-[#FAF8F5]/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <span>Strada Lucian Blaga 7, Timișoara • Luni - Vineri: 09:00 - 18:00</span>
+            <span>
+              Strada Lucian Blaga 7, Timișoara • Luni - Vineri: 09:00 - 18:00 <br /> Sâmbătă: 09:00 - 13:00
+            </span>
             <span>Beta Optic © {new Date().getFullYear()}</span>
           </div>
 
         </div>
       </section>
+
+      {/* Lightbox Modal for Cabinet Equipment Photos */}
+      <AnimatePresence>
+        {lightboxImage && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-[#172554]/85 backdrop-blur-md"
+            onClick={() => setLightboxImage(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-4xl w-full bg-[#172554] rounded-3xl overflow-hidden border border-[#E5DEC9]/30 shadow-2xl"
+            >
+              <button
+                onClick={() => setLightboxImage(null)}
+                aria-label="Închide imaginea"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#FAF8F5]/90 text-[#172554] flex items-center justify-center hover:bg-[#C5A059] transition-colors cursor-pointer shadow-md"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <div className="flex items-center justify-center max-h-[85dvh] overflow-hidden">
+                <img
+                  src={lightboxImage.src}
+                  alt={lightboxImage.alt}
+                  className="w-full max-h-[85dvh] object-contain"
+                />
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Appointment Booking Modal (lăsat pregătit / comentat dacă este necesar) */}
       {selectedDoctorForModal && (

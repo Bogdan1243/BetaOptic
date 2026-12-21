@@ -36,7 +36,7 @@ export default function LocationSection() {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#FAF8F5]/20 bg-[#FAF8F5]/10 text-xs uppercase tracking-widest text-[#C5A059] mb-4"
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#FAF8F5]/20 bg-[#FAF8F5]/10 text-xs font-bold uppercase tracking-widest text-[#C5A059] mb-4"
           >
             <MapPin className="w-3.5 h-3.5" />
             <span>Sediul Central Beta Optic</span>
@@ -47,7 +47,7 @@ export default function LocationSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="serif-title text-3xl sm:text-6xl font-semibold text-[#FAF8F5] leading-tight mb-4"
+            className="serif-title text-3xl sm:text-6xl font-bold text-[#FAF8F5] leading-tight mb-4"
           >
             Te Așteptăm în Atelierul Nostru
           </motion.h2>
@@ -79,7 +79,7 @@ export default function LocationSection() {
             <div className="space-y-6 sm:space-y-8">
               <div>
                 <h3 className="serif-title text-2xl sm:text-3xl font-bold text-[#FAF8F5] mb-2">Beta Optic Timișoara</h3>
-                <p className="text-xs uppercase tracking-widest text-[#C5A059]">Oftalmologie-Optometrie-Optică medicală-Atelier</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-[#C5A059]">Oftalmologie-Optometrie-Optică medicală-Atelier</p>
               </div>
 
               <address className="not-italic space-y-5 sm:space-y-6 text-sm text-[#FAF8F5]/90">
@@ -88,8 +88,8 @@ export default function LocationSection() {
                     <MapPin className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <strong className="block text-xs uppercase tracking-wider text-[#FAF8F5]/50 mb-1">Adresă Sediu Principal</strong>
-                    <span>Strada Lucian Blaga 7, Timișoara</span>
+                    <strong className="block text-xs font-bold uppercase tracking-wider text-[#FAF8F5]/60 mb-1">Adresă Sediu Principal</strong>
+                    <span className="font-bold">Strada Lucian Blaga 7, Timișoara</span>
                   </div>
                 </div>
 
@@ -98,9 +98,9 @@ export default function LocationSection() {
                     <Clock className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <strong className="block text-xs uppercase tracking-wider text-[#FAF8F5]/50 mb-1">Program Optică Medicală</strong>
-                    <span>Luni - Vineri: 09:00 - 18:00</span><br />
-                    <span>Sâmbătă: 09:00 - 13:00 (Duminică închis)</span>
+                    <strong className="block text-xs font-bold uppercase tracking-wider text-[#FAF8F5]/60 mb-1">Program Optică Medicală</strong>
+                    <span className="font-bold">Luni - Vineri: 09:00 - 18:00</span><br />
+                    <span className="font-bold">Sâmbătă: 09:00 - 13:00 (Duminică închis)</span>
                   </div>
                 </div>
 
@@ -109,10 +109,10 @@ export default function LocationSection() {
                     <Phone className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <strong className="block text-xs uppercase tracking-wider text-[#FAF8F5]/50 mb-1">Telefon & WhatsApp</strong>
+                    <strong className="block text-xs font-bold uppercase tracking-wider text-[#FAF8F5]/60 mb-1">Telefon & WhatsApp</strong>
                     <a
                       href="tel:+40721316224"
-                      className="inline-flex items-center min-h-[44px] md:inline md:min-h-0 -my-2 md:my-0 py-2 md:py-0 hover:text-[#C5A059] transition-colors"
+                      className="inline-flex items-center min-h-[44px] md:inline md:min-h-0 -my-2 md:my-0 py-2 md:py-0 font-bold hover:text-[#C5A059] transition-colors"
                     >
                       +40 (721) 316 224
                     </a>
@@ -128,7 +128,7 @@ export default function LocationSection() {
                 href="https://www.google.com/maps/place/Beta+Optic/@45.7540572,21.2251246,17z/data=!3m1!4b1!4m6!3m5!1s0x47455d7ff8235135:0xa3750d3f6ff5eecc!8m2!3d45.7540535!4d21.2277049!16s%2Fg%2F11c1n9nsmq"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 min-h-[44px] rounded-full bg-[#FAF8F5] text-[#172554] font-semibold text-xs uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#172554] transition-all shadow-md group"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 min-h-[44px] rounded-full bg-[#FAF8F5] text-[#172554] font-bold text-xs uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#172554] transition-all shadow-md group"
               >
                 <Navigation className="w-4 h-4 text-[#172554] group-hover:scale-110 transition-transform max-sm:shrink-0" />
                 <span>Deschide Navigația Google Maps</span>
@@ -167,7 +167,7 @@ export default function LocationSection() {
         <footer className="mt-14 sm:mt-20 pt-8 border-t border-[#FAF8F5]/10 text-center text-xs text-[#FAF8F5]/50 space-y-5">
           <nav
             aria-label="Pagini și servicii Beta Optic Timișoara"
-            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] uppercase tracking-wider text-[#FAF8F5]/60"
+            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[11px] font-bold uppercase tracking-wider text-[#FAF8F5]/70"
           >
             {FOOTER_LINKS.map((link, idx) => (
               <React.Fragment key={link.href}>
@@ -185,7 +185,7 @@ export default function LocationSection() {
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <span>© {new Date().getFullYear()} Beta Optic. Toate drepturile rezervate.</span>
-            <span className="serif-title text-base font-semibold tracking-widest text-[#FAF8F5]/80 uppercase">
+            <span className="serif-title text-base font-bold tracking-widest text-[#FAF8F5]/85 uppercase">
               „Vizibilitatea ta, viziunea noastră”
             </span>
           </div>

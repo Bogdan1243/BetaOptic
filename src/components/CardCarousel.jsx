@@ -304,11 +304,11 @@ export default function CardCarousel({
                     data-carousel-card
                     className="max-md:w-[88%] max-md:shrink-0 max-md:snap-center p-5 sm:p-6 rounded-2xl bg-[#FAF8F5]/90 border border-[#172554]/10 shadow-sm backdrop-blur-md hover:border-[#172554]/30 transition-all duration-300 flex items-start gap-3.5 sm:gap-4 group"
                   >
-                    <span className="serif-title text-xl font-medium text-[#C5A059] group-hover:scale-110 transition-transform">
+                    <span className="serif-title text-xl font-bold text-[#C5A059] group-hover:scale-110 transition-transform">
                       {String(globalIndex + 1).padStart(2, '0')}
                     </span>
                     <div>
-                      <p className="text-[#172554] text-sm md:text-base leading-relaxed font-semibold">
+                      <p className="text-[#172554] text-sm md:text-base leading-relaxed font-bold">
                         {card.question}
                       </p>
                       {card.answer && (

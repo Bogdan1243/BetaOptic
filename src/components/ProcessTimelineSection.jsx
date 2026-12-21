@@ -108,7 +108,7 @@ export default function ProcessTimelineSection() {
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-xs uppercase tracking-widest mb-4 shadow-xs"
+            className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-xs font-bold uppercase tracking-widest mb-4 shadow-xs"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#C5A059]" />
             <span>Standardul Beta Optic</span>
@@ -119,7 +119,7 @@ export default function ProcessTimelineSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="serif-title text-2xl sm:text-4xl md:text-5xl font-semibold text-[#172554] leading-tight mb-4"
+            className="serif-title text-2xl sm:text-4xl md:text-5xl font-bold text-[#172554] leading-tight mb-4"
           >
             „Împreună vom selecta ramele care îți subliniază personalitatea"
           </motion.h2>
@@ -206,7 +206,7 @@ function TimelineCard({ step, idx, IconComp }) {
 
       {/* Content */}
       <div>
-        <h3 className="serif-title text-2xl font-semibold text-[#172554] mb-3 group-hover:text-[#172554] transition-colors">
+        <h3 className="serif-title text-2xl font-bold text-[#172554] mb-3 group-hover:text-[#172554] transition-colors">
           {step.title}
         </h3>
         <p className="text-[#172554]/80 text-sm leading-relaxed font-normal">

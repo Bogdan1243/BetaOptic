@@ -125,7 +125,7 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
             className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[40px] md:min-h-0 rounded-full bg-[#FAF8F5]/85 hover:bg-[#172554] border border-[#172554]/25 hover:border-[#172554] backdrop-blur-md text-[#172554] hover:text-[#FAF8F5] transition-all duration-300 shadow-sm cursor-pointer group whitespace-nowrap"
           >
             <Stethoscope className="w-3.5 h-3.5 text-[#C5A059] group-hover:scale-110 transition-transform shrink-0" />
-            <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold">
+            <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold">
               <span className="sm:hidden" aria-hidden="true">Medici</span>
               <span className="sr-only sm:not-sr-only">Medici Colaboratori</span>
             </span>
@@ -152,7 +152,7 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
               <span className="relative flex items-center justify-center shrink-0">
                 <Gift className="w-3.5 h-3.5 text-[#C5A059] group-hover:scale-110 transition-transform" />
               </span>
-              <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold">
+              <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold">
                 Oferte
               </span>
               <ChevronDown
@@ -193,7 +193,7 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
                               <Icon className="w-4 h-4 text-[#C5A059]" />
                             </div>
                             <div className="truncate">
-                              <span className="block text-xs font-semibold tracking-wide">
+                              <span className="block text-xs font-bold tracking-wide">
                                 {item.label}
                               </span>
                             </div>
@@ -222,7 +222,7 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
             className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[40px] md:min-h-0 rounded-full bg-[#FAF8F5]/85 hover:bg-[#172554] border border-[#172554]/25 hover:border-[#172554] backdrop-blur-md text-[#172554] hover:text-[#FAF8F5] transition-all duration-300 shadow-sm cursor-pointer group whitespace-nowrap"
           >
             <Store className="w-3.5 h-3.5 text-[#C5A059] group-hover:scale-110 transition-transform shrink-0" />
-            <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold">
+            <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold">
               Outlet
             </span>
             <ArrowRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all hidden sm:block" />
@@ -233,7 +233,7 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.25 }}
-            className="md:self-end mt-2 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 backdrop-blur-md text-[#FAF8F5] shadow-md text-[10px] sm:text-[11px] font-semibold tracking-wide"
+            className="md:self-end mt-2 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 backdrop-blur-md text-[#FAF8F5] shadow-md text-[10px] sm:text-[11px] font-bold tracking-wide"
           >
             <Calendar className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
             <span>Program de sărbători Închis : 21 Decembrie - 9 Ianuarie</span>
@@ -248,7 +248,7 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.4 }}
-          className="serif-title text-[2.5rem] sm:text-7xl md:text-8xl lg:text-9xl font-semibold text-[#172554] tracking-tight leading-none mb-6 sm:mb-10 lowercase"
+          className="serif-title text-[2.5rem] sm:text-7xl md:text-8xl lg:text-9xl font-bold text-[#172554] tracking-tight leading-none mb-6 sm:mb-10 lowercase"
         >
           „{HERO_DATA.slogan}”
         </motion.p>

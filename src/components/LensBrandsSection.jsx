@@ -29,7 +29,7 @@ export default function LensBrandsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="serif-title text-3xl sm:text-6xl font-semibold text-[#172554] leading-tight mb-4"
+            className="serif-title text-3xl sm:text-6xl font-bold text-[#172554] leading-tight mb-4"
           >
             Branduri Partenere Lentile
           </motion.h2>
@@ -77,11 +77,11 @@ export default function LensBrandsSection() {
                         {brand.topBadge}
                       </span>
                     )}
-                    <span className="px-3 py-1 rounded-2xl sm:rounded-full text-[11px] sm:text-xs font-semibold uppercase tracking-wider bg-[#172554] text-[#FAF8F5]">
+                    <span className="px-3 py-1 rounded-2xl sm:rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-[#172554] text-[#FAF8F5]">
                       {brand.badge}
                     </span>
                   </div>
-                  <span className="text-xs uppercase tracking-widest font-semibold text-[#172554]/50 flex items-center gap-1 max-sm:shrink-0">
+                  <span className="text-xs uppercase tracking-widest font-bold text-[#172554]/60 flex items-center gap-1 max-sm:shrink-0">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059]" />
                     {brand.origin}
                   </span>
@@ -90,7 +90,7 @@ export default function LensBrandsSection() {
                 <h3 className="serif-title text-3xl sm:text-4xl font-bold text-[#172554] mb-2 group-hover:text-[#172554] transition-colors">
                   {brand.name}
                 </h3>
-                <p className="text-xs font-semibold text-[#8A6928] lg:text-[#C5A059] uppercase tracking-wider mb-5 sm:mb-6">
+                <p className="text-xs font-bold text-[#8A6928] lg:text-[#C5A059] uppercase tracking-wider mb-5 sm:mb-6">
                   {brand.tagline}
                 </p>
 
@@ -99,9 +99,9 @@ export default function LensBrandsSection() {
                 </p>
               </div>
 
-              <div className="pt-5 sm:pt-8 mt-5 sm:mt-6 border-t border-[#172554]/10 flex max-sm:flex-wrap items-center justify-between max-sm:gap-2 text-xs text-[#172554]/70">
-                <span className="tracking-wider uppercase">Garanție Oficială Premium</span>
-                <span className="font-medium flex items-center gap-1 text-[#172554]">
+              <div className="pt-5 sm:pt-8 mt-5 sm:mt-6 border-t border-[#172554]/10 flex max-sm:flex-wrap items-center justify-between max-sm:gap-2 text-xs text-[#172554]/75">
+                <span className="tracking-wider uppercase font-bold">Garanție Oficială Premium</span>
+                <span className="font-bold flex items-center gap-1 text-[#172554]">
                   Disponibil la Beta Optic
                 </span>
               </div>

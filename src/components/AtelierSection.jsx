@@ -19,7 +19,7 @@ export default function AtelierSection({ onOpenGallery }) {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#FAF8F5]/20 bg-[#FAF8F5]/10 backdrop-blur-md text-xs uppercase tracking-widest text-[#C5A059]"
+              className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#FAF8F5]/20 bg-[#FAF8F5]/10 backdrop-blur-md text-xs font-bold uppercase tracking-widest text-[#C5A059]"
             >
               <Cpu className="w-3.5 h-3.5" />
               <span>Laborator Bespoke</span>
@@ -30,7 +30,7 @@ export default function AtelierSection({ onOpenGallery }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="serif-title text-3xl sm:text-6xl lg:text-7xl font-semibold leading-tight text-[#FAF8F5]"
+              className="serif-title text-3xl sm:text-6xl lg:text-7xl font-bold leading-tight text-[#FAF8F5]"
             >
               Atelierul Nostru — Tehnologie și Precizie
             </motion.h2>
@@ -40,7 +40,7 @@ export default function AtelierSection({ onOpenGallery }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="text-[#FAF8F5] text-base md:text-lg leading-relaxed font-semibold"
+                className="text-[#FAF8F5] text-base md:text-lg leading-relaxed font-bold"
             >
               Nidek & Essilor Mr. Blue
             </motion.p>
@@ -60,7 +60,7 @@ export default function AtelierSection({ onOpenGallery }) {
             >
               <button
                 onClick={onOpenGallery}
-                className="inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-8 py-3.5 sm:py-4 min-h-[48px] md:min-h-0 rounded-full bg-[#FAF8F5] text-[#172554] font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#172554] transition-all duration-300 shadow-lg group cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 sm:gap-3 px-5 sm:px-8 py-3.5 sm:py-4 min-h-[48px] md:min-h-0 rounded-full bg-[#FAF8F5] text-[#172554] font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#C5A059] hover:text-[#172554] transition-all duration-300 shadow-lg group cursor-pointer"
               >
                 <Grid className="w-4 h-4 text-[#172554] group-hover:scale-110 transition-transform shrink-0" />
                 <span>Vezi Galerie Foto & Video Atelier</span>

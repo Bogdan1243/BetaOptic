@@ -13,7 +13,7 @@ export const DOCTORS_DATA = [
     schedule: [
         "Luni: 13:00 - 16:00",
         "Vineri: 11:00 - 13:30",
-        "Sămbătă: 10:00 - 13:00 (Alternativ)"
+        "Sâmbătă: 10:00 - 13:00 (Alternativ)"
     ],
   },
   {
@@ -23,7 +23,7 @@ export const DOCTORS_DATA = [
     schedule: [
         "Marți: 13:00 - 18:00",
         "Miercuri: 13:00 - 18:00",
-      "Sămbătă: 10:00 - 13:00 (Alternativ)"
+        "Sâmbătă: 10:00 - 13:00 (Alternativ)"
 
     ],
   },
