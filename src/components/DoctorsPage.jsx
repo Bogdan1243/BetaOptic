@@ -463,8 +463,18 @@ export default function DoctorsPage({ onBack }) {
             <span>
               Strada Lucian Blaga 7, Timișoara • Luni - Vineri: 09:00 - 18:00 <br /> Sâmbătă: 09:00 - 13:00
             </span>
-            <span>Beta Optic © {new Date().getFullYear()}</span>
+            <span>BETA OPTIC S.R.L. © {new Date().getFullYear()}</span>
           </div>
+
+          <p className="pt-4 border-t border-[#FAF8F5]/10 text-[11px] leading-relaxed text-[#FAF8F5]/55">
+            BETA OPTIC S.R.L. • CUI: RO16756834 • Reg. Com.: J2004002591355 • Sediu social: Jud. Timiș, Mun. Timișoara, Str. Lucian Blaga, nr. 7, SAD1, Parter • E-mail:{' '}
+            <a
+              href="mailto:betaoptic@yahoo.com"
+              className="hover:text-[#C5A059] transition-colors underline-offset-2 hover:underline"
+            >
+              betaoptic@yahoo.com
+            </a>
+          </p>
 
         </div>
       </section>

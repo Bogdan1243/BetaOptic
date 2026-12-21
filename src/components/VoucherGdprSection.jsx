@@ -4,6 +4,10 @@ import { ArrowLeft, FileText } from 'lucide-react';
 import LocationSection from './LocationSection';
 
 export const COMPANY_LEGAL_INFO = {
+  legalName: 'BETA OPTIC S.R.L.',
+  cui: 'RO16756834',
+  regCom: 'J2004002591355',
+  registeredOffice: 'Jud. Timiș, Municipiul Timișoara, Strada Lucian Blaga, nr. 7, SAD1, Parter',
   workingPointMain: 'Strada Lucian Blaga nr. 7, 300002 Timișoara, Jud. Timiș',
   workingPointOutlet: 'Strada Paris nr. 2a, 300003 Timișoara, Jud. Timiș',
   contactEmail: 'betaoptic@yahoo.com',
@@ -98,7 +102,10 @@ export function PrivacyPolicyPage({ onBack }) {
               1. Informații Generale și Date de Contact
             </h2>
             <p>
-              Website-ul <strong>betaoptic.ro</strong> este operat de <strong>Beta Optic Timișoara</strong>, cu punctele de lucru în:
+              Website-ul <strong>betaoptic.ro</strong> este operat de <strong>{COMPANY_LEGAL_INFO.legalName}</strong>,
+              CUI <strong>{COMPANY_LEGAL_INFO.cui}</strong>, Nr. Reg. Comerțului{' '}
+              <strong>{COMPANY_LEGAL_INFO.regCom}</strong>, cu sediul social în{' '}
+              <strong>{COMPANY_LEGAL_INFO.registeredOffice}</strong> și punctele de lucru în:
             </p>
             <ul className="list-disc pl-5 space-y-1">
               <li>
@@ -111,7 +118,13 @@ export function PrivacyPolicyPage({ onBack }) {
             <p>
               Pentru orice solicitări privind protecția datelor cu caracter personal, ne poți
               contacta la adresa de e-mail <strong>{COMPANY_LEGAL_INFO.contactEmail}</strong> sau la
-              numărul de telefon <strong>{COMPANY_LEGAL_INFO.phoneDisplay}</strong>.
+              numărul de telefon{' '}
+              <a
+                href="tel:+40721316224"
+                className="font-bold text-[#172554] hover:text-[#C5A059] underline-offset-2 hover:underline"
+              >
+                {COMPANY_LEGAL_INFO.phoneDisplay}
+              </a>.
             </p>
           </section>
 
@@ -153,7 +166,12 @@ export function PrivacyPolicyPage({ onBack }) {
             <p>
               Pentru exercitarea acestor drepturi ne puteți contacta la{' '}
               <strong>{COMPANY_LEGAL_INFO.contactEmail}</strong> sau telefonic la{' '}
-              <strong>{COMPANY_LEGAL_INFO.phoneDisplay}</strong>. De asemenea, aveți dreptul de a
+              <a
+                href="tel:+40721316224"
+                className="font-bold text-[#172554] hover:text-[#C5A059] underline-offset-2 hover:underline"
+              >
+                {COMPANY_LEGAL_INFO.phoneDisplay}
+              </a>. De asemenea, aveți dreptul de a
               depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu
               Caracter Personal (ANSPDCP — www.dataprotection.ro).
             </p>

@@ -132,7 +132,7 @@ export const LENS_BRANDS_MAIN = [
     tagline: "Inginerie Ultra-Subțire de Înaltă Definiție",
     origin: "Japonia",
     badge: "Singurii Parteneri Oficiali Nikon din Timișoara",
-    text: "Nikon: Măiestria legendară a opticii nipone, tradusă într-o estetică a invizibilului. Suntem singurii parteneri oficiali Nikon din Timișoara. Lentilele Nikon se disting printr-un design ultra-plat și o reducere remarcabilă a grosimii, păstrând liniile feței complet nealterate. O performanță vizuală de înaltă definiție, ascunsă în lentile de o finețe și o transparență aristocratice."
+    text: "Nikon: Măiestria legendară a opticii nipone, tradusă într-o estetică a invizibilului. Suntem singurii parteneri oficiali Nikon din Timișoara. Lentilele Nikon se disting printr-un design ultra-plat și o reducere remarcabilă a grosimii, păstrând liniile feței complet nealterate. O performanță vizuală de înaltă definiție, ascunsă în lentile fine."
   },
   {
     id: "hoya",
@@ -180,7 +180,7 @@ export const FRAME_BRANDS_MAIN = [
     featured: true, // Ocupă 2 coloane
     tagline: "Eleganță Subtilă din Solomeo",
     materials: "Corn Natural • Titan • Acetat Fin",
-    text: "Brunello Cucinelli: O expresie desăvârșită a filozofiei din Solomeo, unde luxul nu strigă, ci se simte. Ramele Brunello Cucinelli sunt eliberate de orice monogramă ostentativă, prestanța lor fiind trădată exclusiv de noblețea absolută a materialelor: corn natural, titan și acetați fini. O estetică a rafinamentului suprem, dedicată celor care preferă o eleganță asumată, rezervată și invizibilă maselor."
+    text: "Brunello Cucinelli: O expresie desăvârșită a filozofiei din Solomeo, unde luxul nu strigă, ci se simte. Ramele Brunello Cucinelli sunt eliberate de orice monogramă ostentativă, prestanța lor fiind trădată exclusiv de noblețea absolută a materialelor: corn natural, titan și acetați fini. O estetică a rafinamentului suprem, dedicată celor care preferă o eleganță asumată."
   },
   {
     id: "linda-farrow",
@@ -382,7 +382,7 @@ export const FRAME_BRANDS_EXTRA = [
     origin: "Italia",
     category: "Lux Discret Milanez",
     material: "Acetat Fin & Titan Lustruit",
-    desc: "Esența luxului discret milanez, proporții armonioase și sobrietate aristocratică"
+    desc: "Esența luxului discret milanez, proporții armonioase. "
   },
   {
     name: "Gucci",
@@ -456,7 +456,7 @@ export const FRAME_BRANDS_EXTRA = [
   },
   {
     name: "Ray-Ban",
-    origin: "Italia",
+    origin: "America",
     category: "Design Iconic Global",
     material: "Acetat & Aliaje Metalice",
     desc: "Modele iconice de referință mondială, ergonomie verificată și stil inconfundabil"
@@ -512,7 +512,7 @@ export const FRAME_BRANDS_EXTRA = [
   },
   {
     name: "Tom Ford",
-    origin: "Italia",
+    origin: "America",
     category: "Lux Cosmopolit",
     material: "Acetat Japonez Dens & Titan",
     desc: "Design sculptural cu balamaua iconică T-Logo și eleganță cosmopolită magnetică"

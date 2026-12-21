@@ -241,20 +241,23 @@ export default function OutletPage({ onBack }) {
 
           {/* Top Bar inside Hero (matches main page HeroSection, does not follow on scroll) */}
           <header className="relative z-30 w-full pt-5 sm:pt-10 px-4 sm:px-8 md:px-16 flex flex-col md:flex-row md:flex-nowrap items-start justify-between gap-3 sm:gap-4">
-            <motion.a
-                href="/"
+            <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1 }}
+                className="flex items-center gap-3 text-left min-h-[44px] md:min-h-0"
+            >
+              <a
+                href="/"
+                aria-label="Beta Optic Timișoara — Pagina Principală"
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
                     e.preventDefault();
                     if (onBack) onBack();
                   }
                 }}
-                className="flex items-center gap-3 text-left cursor-pointer min-h-[44px] md:min-h-0"
-            >
-              <div className="w-12 h-12 rounded-full border border-[#172554]/30 flex items-center justify-center bg-[#FAF8F5]/75 backdrop-blur-md p-2 shrink-0 shadow-xs">
+                className="w-12 h-12 rounded-full border border-[#172554]/30 flex items-center justify-center bg-[#FAF8F5]/75 backdrop-blur-md p-2 shrink-0 shadow-xs hover:border-[#C5A059] transition-colors cursor-pointer"
+              >
                 <img
                   src={glassesLogo}
                   alt="Sigla Beta Optic Timișoara"
@@ -262,17 +265,32 @@ export default function OutletPage({ onBack }) {
                   height="34"
                   className="w-full h-full object-contain"
                 />
-              </div>
+              </a>
               <div>
-              <span className="font-[Arial] text-2xl font-bold tracking-widest text-[#172554] uppercase">
-                BETA OPTIC<sup className="text-xs font-bold align-super ml-0.5">®</sup>
-              </span>
-                <span className="block text-[12px] font-bold tracking-[0.25em] text-[#172554]/70 uppercase font-bold">
-                Strada Paris Nr.2a, Timișoara <br/>
-                  0748 241 952
-              </span>
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      if (onBack) onBack();
+                    }
+                  }}
+                  className="font-[Arial] text-2xl font-bold tracking-widest text-[#172554] uppercase hover:text-[#C5A059] transition-colors cursor-pointer"
+                >
+                  BETA OPTIC<sup className="text-xs font-bold align-super ml-0.5">®</sup>
+                </a>
+                <span className="block text-[12px] tracking-[0.25em] text-[#172554]/70 uppercase font-bold">
+                  Strada Paris Nr.2a, Timișoara <br/>
+                  <a
+                    href="tel:+40748241952"
+                    aria-label="Sună la Beta Optic Outlet: 0748 241 952"
+                    className="inline-block text-[#172554] hover:text-[#C5A059] underline-offset-4 hover:underline transition-colors"
+                  >
+                    0748 241 952
+                  </a>
+                </span>
               </div>
-            </motion.a>
+            </motion.div>
 
             <nav aria-label="Navigare Outlet" className="relative flex flex-col items-start md:items-end gap-2 w-full md:w-auto md:shrink-0 md:ml-auto">
               <div className="flex flex-wrap md:flex-nowrap items-center md:justify-end gap-1.5 sm:gap-2">
@@ -804,11 +822,21 @@ export default function OutletPage({ onBack }) {
               </div>
               */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                <span>© {new Date().getFullYear()} Beta Optic. Toate drepturile rezervate.</span>
+                <span>© {new Date().getFullYear()} BETA OPTIC S.R.L. Toate drepturile rezervate.</span>
                 <span className="slogan-serif text-base font-bold tracking-widest text-[#FAF8F5]/85 uppercase">
                   „Vizibilitatea ta, viziunea noastră”
                 </span>
               </div>
+
+              <p className="pt-4 border-t border-[#FAF8F5]/10 text-[11px] leading-relaxed text-[#FAF8F5]/55">
+                BETA OPTIC S.R.L. • CUI: RO16756834 • Reg. Com.: J2004002591355 • Sediu social: Jud. Timiș, Mun. Timișoara, Str. Lucian Blaga, nr. 7, SAD1, Parter • E-mail:{' '}
+                <a
+                  href="mailto:betaoptic@yahoo.com"
+                  className="hover:text-[#C5A059] transition-colors underline-offset-2 hover:underline"
+                >
+                  betaoptic@yahoo.com
+                </a>
+              </p>
             </footer>
           </div>
         </section>

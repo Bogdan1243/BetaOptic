@@ -188,11 +188,21 @@ export default function LocationSection() {
           </nav>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <span>© {new Date().getFullYear()} Beta Optic. Toate drepturile rezervate.</span>
+            <span>© {new Date().getFullYear()} BETA OPTIC S.R.L. Toate drepturile rezervate.</span>
             <span className="slogan-serif text-base font-bold tracking-widest text-[#FAF8F5]/85 uppercase">
               „Vizibilitatea ta, viziunea noastră”
             </span>
           </div>
+
+          <p className="pt-4 border-t border-[#FAF8F5]/10 text-[11px] leading-relaxed text-[#FAF8F5]/55">
+            BETA OPTIC S.R.L. • CUI: RO16756834 • Reg. Com.: J2004002591355 • Sediu social: Jud. Timiș, Mun. Timișoara, Str. Lucian Blaga, nr. 7, SAD1, Parter • E-mail:{' '}
+            <a
+              href="mailto:betaoptic@yahoo.com"
+              className="hover:text-[#C5A059] transition-colors underline-offset-2 hover:underline"
+            >
+              betaoptic@yahoo.com
+            </a>
+          </p>
         </footer>
 
       </div>

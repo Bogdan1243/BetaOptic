@@ -2,6 +2,30 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+const PHONE_REGEX = /(\+40\s*7\d{2}\s*\d{3}\s*\d{3}|07\d{2}\s*\d{3}\s*\d{3})/g;
+
+function renderTextWithPhoneLinks(text) {
+  if (typeof text !== 'string') return text;
+  const parts = text.split(PHONE_REGEX);
+  if (parts.length === 1) return text;
+  return parts.map((part, idx) => {
+    if (idx % 2 === 1) {
+      const digits = part.replace(/\s+/g, '');
+      const telHref = digits.startsWith('+') ? `tel:${digits}` : `tel:+4${digits}`;
+      return (
+        <a
+          key={idx}
+          href={telHref}
+          className="font-bold text-[#172554] underline decoration-[#C5A059] underline-offset-2 hover:text-[#C5A059] transition-colors whitespace-nowrap"
+        >
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
 export default function CardCarousel({
   cards = [],
   pageSize = 4,
@@ -315,11 +339,11 @@ export default function CardCarousel({
                     </span>
                     <div>
                       <p className="text-[#172554] text-sm md:text-base leading-relaxed font-bold">
-                        {card.question}
+                        {renderTextWithPhoneLinks(card.question)}
                       </p>
                       {card.answer && (
                         <p className="text-[#172554]/90 text-sm md:text-base leading-relaxed font-normal">
-                          {card.answer}
+                          {renderTextWithPhoneLinks(card.answer)}
                         </p>
                       )}
                     </div>

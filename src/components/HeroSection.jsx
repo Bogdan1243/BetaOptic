@@ -82,7 +82,13 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
             </span>
             <span className="block text-sm sm:text-base tracking-[0.18em] text-[#172554] uppercase font-extrabold mt-0.5 leading-snug">
               Strada Lucian Blaga nr. 7, Timișoara <br/>
-              0721 316 224
+              <a
+                href="tel:+40721316224"
+                aria-label="Sună la Beta Optic: 0721 316 224"
+                className="inline-block hover:text-[#C5A059] underline-offset-4 hover:underline transition-colors"
+              >
+                0721 316 224
+              </a>
             </span>
             <h1 className="block text-sm sm:text-sm tracking-[0.18em] text-[#172554] uppercase font-extrabold my-4 sm:my-5 leading-snug">
               Optică Medicală - Consult Oftalmologic
