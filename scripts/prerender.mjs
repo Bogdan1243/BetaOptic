@@ -180,7 +180,7 @@ const DOCTORS_JSON_LD = {
         'Cabinet de consult oftalmologic și optometrie clinică în cadrul Beta Optic Timișoara, Strada Lucian Blaga 7.',
       url: 'https://betaoptic.ro/medici',
       telephone: '+40721316224',
-      email: 'contact@betaoptic.ro',
+      email: 'betaoptic@yahoo.com',
       medicalSpecialty: ['Ophthalmology', 'Optometric'],
       address: {
         '@type': 'PostalAddress',
@@ -229,6 +229,74 @@ const DOCTORS_JSON_LD = {
   ],
 };
 
+function buildSubpageJsonLd({ url, name, description, breadcrumbName }) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name,
+        description,
+        inLanguage: 'ro-RO',
+        isPartOf: { '@id': 'https://betaoptic.ro/#website' },
+        about: { '@id': 'https://betaoptic.ro/#organization' },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Beta Optic Timișoara',
+            item: 'https://betaoptic.ro/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: breadcrumbName,
+            item: url,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+const LENSES_JSON_LD = buildSubpageJsonLd({
+  url: 'https://betaoptic.ro/lentile-ochelari-timisoara',
+  name: 'Lentile de Ochelari Timișoara — Nikon, Zeiss, Hoya, Essilor & ItalLenti',
+  description:
+    'Lentile de ochelari personalizate în Timișoara la Beta Optic: singurii parteneri oficiali Nikon în Timișoara, plus lentile Zeiss, Hoya, Essilor și ItalLenti.',
+  breadcrumbName: 'Lentile de Ochelari Timișoara',
+});
+
+const FRAMES_JSON_LD = buildSubpageJsonLd({
+  url: 'https://betaoptic.ro/rame-ochelari-timisoara',
+  name: 'Rame de Ochelari de Vedere și Ochelari de Soare în Timișoara',
+  description:
+    'Portofoliu complet de rame de ochelari de vedere și ochelari de soare la Beta Optic Timișoara: Brunello Cucinelli, Linda Farrow, Silhouette, Henry Jullien, Blackfin, Miu Miu, Oakley, Maui Jim și peste 35 de branduri.',
+  breadcrumbName: 'Rame și Ochelari de Soare',
+});
+
+const ATELIER_JSON_LD = buildSubpageJsonLd({
+  url: 'https://betaoptic.ro/atelier-montaj-ochelari',
+  name: 'Atelier Montaj Lentile și Ajustare Ochelari în Timișoara',
+  description:
+    'Laborator propriu de șlefuire și montaj lentile în Timișoara cu echipamente computerizate Nidek și Essilor Mr. Blue conform standardului ISO 8980.',
+  breadcrumbName: 'Atelier Montaj Ochelari',
+});
+
+const PRIVACY_JSON_LD = buildSubpageJsonLd({
+  url: 'https://betaoptic.ro/politica-de-confidentialitate',
+  name: 'Politica de Confidențialitate (GDPR) | Beta Optic Timișoara',
+  description: 'Politica de Confidențialitate (GDPR) pentru website-ul Beta Optic Timișoara.',
+  breadcrumbName: 'Politica de Confidențialitate',
+});
+
 const ROUTES = [
   {
     view: 'home',
@@ -260,7 +328,7 @@ const ROUTES = [
     description:
       'Lentile de ochelari în Timișoara la Beta Optic (Str. Lucian Blaga 7): singurii parteneri oficiali Nikon în Timișoara, plus lentile progresive și monofocale Zeiss, Hoya, Essilor și ItalLenti.',
     canonical: 'https://betaoptic.ro/lentile-ochelari-timisoara',
-    jsonLd: null,
+    jsonLd: LENSES_JSON_LD,
   },
   {
     view: 'frames',
@@ -268,7 +336,7 @@ const ROUTES = [
     description:
       'Rame de ochelari de vedere și ochelari de soare în Timișoara la Beta Optic: Brunello Cucinelli, Linda Farrow, Henry Jullien, Blackfin, Miu Miu, Maui Jim, Ray-Ban, Tom Ford și 50 de branduri.',
     canonical: 'https://betaoptic.ro/rame-ochelari-timisoara',
-    jsonLd: null,
+    jsonLd: FRAMES_JSON_LD,
   },
   {
     view: 'atelier',
@@ -276,7 +344,7 @@ const ROUTES = [
     description:
       'Atelier propriu de montaj lentile și ajustare ochelari în Timișoara (Str. Lucian Blaga 7) cu echipamente computerizate Nidek și Essilor Mr. Blue conform standardului ISO 8980.',
     canonical: 'https://betaoptic.ro/atelier-montaj-ochelari',
-    jsonLd: null,
+    jsonLd: ATELIER_JSON_LD,
   },
   {
     view: 'privacy',
@@ -284,7 +352,7 @@ const ROUTES = [
     description:
       'Politica de Confidențialitate (GDPR) pentru website-ul Beta Optic Timișoara.',
     canonical: 'https://betaoptic.ro/politica-de-confidentialitate',
-    jsonLd: null,
+    jsonLd: PRIVACY_JSON_LD,
   },
 ];
 

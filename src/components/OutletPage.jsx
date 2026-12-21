@@ -22,6 +22,7 @@ import outletHero640 from '../assets/outlet-hero-640w.webp';
 import outletHero960 from '../assets/outlet-hero-960w.webp';
 import outletHero1280 from '../assets/outlet-hero-1280w.webp';
 import glassesLogo from '../assets/glasses-logo.webp';
+import optotipOutlet from '../assets/optotip/optotip-outlet.webp';
 import {
   ArrowLeft,
   Sparkles,
@@ -92,49 +93,21 @@ export const OUTLET_GALLERY_IMAGES = [
   },
 ];
 
-// Eye chart (optotip) rows: from smallest & blurriest at the top to largest & sharpest at the bottom
-const EYE_CHART_ROWS = [
-  { text: 'BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC', size: 'text-xs sm:text-base md:text-xl', tracking: 'tracking-[0.06em] md:tracking-[0.1em]', blur: 2.9 },
-  { text: 'BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC', size: 'text-sm sm:text-lg md:text-2xl', tracking: 'tracking-[0.08em] md:tracking-[0.12em]', blur: 2.7 },
-  { text: 'BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC', size: 'text-base sm:text-xl md:text-3xl', tracking: 'tracking-[0.1em] md:tracking-[0.15em]', blur: 2.5 },
-  { text: 'BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC \u00A0 BETA OPTIC', size: 'text-lg sm:text-2xl md:text-4xl', tracking: 'tracking-[0.12em] md:tracking-[0.18em]', blur: 2 },
-  { text: 'BETA OPTIC \u00A0\u00A0 BETA OPTIC \u00A0\u00A0 BETA OPTIC', size: 'text-xl sm:text-3xl md:text-5xl', tracking: 'tracking-[0.14em] md:tracking-[0.2em]', blur: 1.2 },
-  { text: 'BETA OPTIC \u00A0\u00A0 BETA OPTIC', size: 'text-2xl sm:text-4xl md:text-6xl', tracking: 'tracking-[0.16em] md:tracking-[0.25em]', blur: 0.6 },
-  { text: 'BETA OPTIC', size: 'text-3xl sm:text-5xl md:text-8xl lg:text-7xl', tracking: 'tracking-[0.15em] md:tracking-[0.3em]', blur: 0 },
-];
-
-// Decorative eye chart background — hidden from screen readers and search engines
+// Decorative eye chart background — pure WebP graphic, zero text repetition in DOM
 function EyeChartBackground() {
   return (
       <div
           aria-hidden="true"
-          className="absolute inset-0 z-0 pointer-events-none overflow-hidden opacity-[0.5]"
+          className="absolute inset-0 z-0 pointer-events-none overflow-hidden flex items-center justify-center"
       >
-        {/* "Light Box" backlight glow */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-[85%] max-w-3xl h-[75%] bg-white/70 blur-[40px] md:blur-[80px] rounded-full" />
-        </div>
-
-        {/* Eye chart rows */}
-        <div className="relative z-10 select-none text-center w-full h-full flex flex-col justify-between py-24 md:py-32">
-          {EYE_CHART_ROWS.map((row, i) => (
-              <div
-                  key={i}
-                  className={`font-[Arial,sans-serif] font-bold text-[#172554] ${row.tracking} leading-none whitespace-nowrap`}
-                  style={{ filter: `blur(${row.blur}px)` }}
-              >
-                <span className={row.size}>{row.text}</span>
-              </div>
-          ))}
-        </div>
-
-        {/* Soft vignette for blending the edges */}
-        <div
-            className="absolute inset-0"
-            style={{
-              background:
-                  'radial-gradient(ellipse at center, transparent 0%, rgba(250,248,245,0.4) 55%, #FAF8F5 100%)',
-            }}
+        <img
+          src={optotipOutlet}
+          alt=""
+          width="1440"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-center select-none"
         />
       </div>
   );
@@ -269,7 +242,7 @@ export default function OutletPage({ onBack }) {
                 transition={{ duration: 0.7, delay: 0.1 }}
                 className="serif-title text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold text-[#172554] leading-tight mb-4 sm:mb-6"
             >
-              Beta Optic Outlet<span className="sr-only"> Timișoara — Optică Medicală, Rame Ochelari de Vedere, Ochelari de Soare și Consult Oftalmologic</span>
+              Beta Optic Outlet
             </motion.h1>
 
             <motion.p
@@ -302,8 +275,6 @@ export default function OutletPage({ onBack }) {
               </div>
             </motion.div>
 
-            <h2 className="sr-only">Întrebări despre Beta Optic Outlet Timișoara</h2>
-
             <CardCarousel
               cards={OUTLET_HERO_DATA.cards}
               label="Întrebări și răspunsuri despre Beta Optic Outlet Timișoara"
@@ -326,7 +297,7 @@ export default function OutletPage({ onBack }) {
                 <span>Cabinet Oftalmologic Outlet</span>
               </div>
               <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#172554] leading-tight mb-4">
-                Medicii <span className="sr-only">Oftalmologi </span>Colaboratori<span className="sr-only"> — Beta Optic Outlet Timișoara</span>
+                Medicii Colaboratori
               </h2>
               <p className="text-[#172554]/75 text-sm sm:text-base font-light">
                 Un hub de medici tineri, specialiști oftalmologi care oferă consultații în cadrul locației Beta Optic Outlet.
@@ -408,7 +379,6 @@ export default function OutletPage({ onBack }) {
 
                 <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#FAF8F5] leading-tight">
                   {OUTLET_OFFERS_ANNOUNCEMENT_TITLE}
-                  <span className="sr-only"> — Beta Optic Outlet Timișoara</span>
                 </h2>
 
                 <p className="text-sm sm:text-base md:text-lg text-[#FAF8F5]/80 max-w-2xl mx-auto leading-relaxed">
@@ -430,7 +400,7 @@ export default function OutletPage({ onBack }) {
               <span>Imagini Showroom</span>
             </div>
             <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#172554] leading-tight mb-4">
-              Galeria Beta Optic Outlet<span className="sr-only"> Timișoara — Showroom Optică Medicală Strada Paris 2a</span>
+              Galeria Beta Optic Outlet
             </h2>
             <p className="text-[#172554]/75 text-sm sm:text-base font-light">
               Explorează atmosfera și colecțiile expuse în cadrul locației noastre Outlet.
@@ -523,7 +493,7 @@ export default function OutletPage({ onBack }) {
                   transition={{ delay: 0.1 }}
                   className="serif-title text-3xl sm:text-6xl font-semibold text-[#FAF8F5] leading-tight mb-4"
               >
-                Te Așteptăm la Beta Optic Outlet<span className="sr-only"> Timișoara (Strada Paris 2a)</span>
+                Te Așteptăm la Beta Optic Outlet
               </motion.h2>
 
               <motion.p
@@ -644,11 +614,14 @@ export default function OutletPage({ onBack }) {
 
             {/* Footer Copyright */}
             <footer className="mt-14 sm:mt-20 pt-8 border-t border-[#FAF8F5]/10 text-center text-xs text-[#FAF8F5]/50 space-y-4">
+              {/* Ascuns temporar din footer (pagina /politica-de-confidentialitate rămâne activă) */}
+              {/*
               <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-wider text-[#FAF8F5]/60">
                 <a href="/politica-de-confidentialitate" className="hover:text-[#C5A059] transition-colors">
                   Politică de Confidențialitate (GDPR)
                 </a>
               </div>
+              */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <span>© {new Date().getFullYear()} Beta Optic. Toate drepturile rezervate.</span>
                 <span className="serif-title text-base font-semibold tracking-widest text-[#FAF8F5]/80 uppercase">

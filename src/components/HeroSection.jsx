@@ -238,30 +238,25 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
 
       {/* Main Hero Content — pushed lower so the storefront sign in the background photo remains visible */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-44 md:pt-60 pb-10 sm:pb-14 md:pb-16 text-center flex flex-col items-center justify-end mt-auto w-full">
-        {/* Subtle Luxury Tag */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
+        {/* Clean Visible SEO H1 Tag Above Slogan */}
+        <motion.h1
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
+          className="inline-flex items-center px-4 sm:px-5 py-1.5 rounded-full border border-[#172554]/20 bg-[#FAF8F5]/85 backdrop-blur-md text-[#172554] text-[11px] sm:text-xs md:text-sm uppercase tracking-[0.16em] font-semibold mb-4 sm:mb-6 shadow-xs"
         >
-        </motion.div>
+          Beta Optic Timișoara — Optică Medicală &amp; Consult Oftalmologic
+        </motion.h1>
 
         {/* Main Slogan strictly requested */}
-        <motion.h1
+        <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.4 }}
           className="serif-title text-[2.5rem] sm:text-7xl md:text-8xl lg:text-9xl font-semibold text-[#172554] tracking-tight leading-none mb-6 sm:mb-10 lowercase"
         >
-          <span className="sr-only">
-            Beta Optic Timișoara — Optică Medicală, Consult Oftalmologic, Lentile și Rame de Ochelari —{' '}
-          </span>
           „{HERO_DATA.slogan}”
-        </motion.h1>
-
-        <h2 className="sr-only">
-          Întrebări frecvente despre Optică Medicală, Consult Oftalmologic și Ochelari la Beta Optic Timișoara
-        </h2>
+        </motion.p>
 
         {/* Welcoming Statements Grid / Cards */}
         <CardCarousel

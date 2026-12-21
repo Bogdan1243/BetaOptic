@@ -8,7 +8,8 @@ const FOOTER_LINKS = [
   { href: '/atelier-montaj-ochelari', label: 'Atelier Montaj' },
   { href: '/medici', label: 'Medici Colaboratori' },
   { href: '/outlet', label: 'Outlet' },
-  { href: '/politica-de-confidentialitate', label: 'Politică de Confidențialitate (GDPR)' },
+  // Ascuns temporar din footer (pagina /politica-de-confidentialitate rămâne activă)
+  // { href: '/politica-de-confidentialitate', label: 'Politică de Confidențialitate (GDPR)' },
 ];
 
 export default function LocationSection() {
@@ -49,7 +50,6 @@ export default function LocationSection() {
             className="serif-title text-3xl sm:text-6xl font-semibold text-[#FAF8F5] leading-tight mb-4"
           >
             Te Așteptăm în Atelierul Nostru
-            <span className="sr-only"> de Optică Medicală și Consult Oftalmologic din Timișoara (Str. Lucian Blaga 7)</span>
           </motion.h2>
 
           <motion.p
@@ -98,7 +98,7 @@ export default function LocationSection() {
                     <Clock className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <strong className="block text-xs uppercase tracking-wider text-[#FAF8F5]/50 mb-1">Program Programări & Consult</strong>
+                    <strong className="block text-xs uppercase tracking-wider text-[#FAF8F5]/50 mb-1">Program Optică Medicală</strong>
                     <span>Luni - Vineri: 09:00 - 18:00</span><br />
                     <span>Sâmbătă: 09:00 - 13:00 (Duminică închis)</span>
                   </div>

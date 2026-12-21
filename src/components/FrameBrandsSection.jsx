@@ -89,7 +89,6 @@ export default function FrameBrandsSection({ onOpenExtraFrames }) {
                 className="serif-title text-3xl sm:text-6xl font-semibold text-[#172554] leading-tight mb-4"
             >
               Branduri Rame de Ochelari
-              <span className="sr-only"> de Vedere și Ochelari de Soare în Timișoara</span>
             </motion.h2>
 
             <motion.p
@@ -169,28 +168,23 @@ export default function FrameBrandsSection({ onOpenExtraFrames }) {
             </div>
 
             {/* Horizontal Drag/Scroll Carousel */}
-            <div
+            <ul
                 ref={carouselRef}
-                className="flex items-center gap-4 overflow-x-auto pb-4 no-scrollbar scroll-smooth cursor-grab active:cursor-grabbing"
+                className="flex items-center gap-4 overflow-x-auto pb-4 no-scrollbar scroll-smooth cursor-grab active:cursor-grabbing list-none"
             >
               {FRAME_BRANDS_EXTRA.map((item, i) => (
-                  <div
+                  <li
                       key={i}
                       className="flex-none min-w-[265px] p-4 rounded-xl bg-[#FAF8F5] border border-[#172554]/10 hover:border-[#172554]/30 transition-all flex items-center justify-between gap-3"
                   >
                     <div>
-                      <h4 className="serif-title text-lg font-bold text-[#172554]">{item.name}</h4>
+                      <span className="serif-title text-lg font-bold text-[#172554] block">{item.name}</span>
                       <span className="text-[11px] text-[#172554]/60 block">{item.origin}</span>
-                      {item.desc && (
-                        <span className="sr-only">
-                          {item.category} — {item.material}. {item.desc}
-                        </span>
-                      )}
                     </div>
                     <BrandLogo name={item.name} />
-                  </div>
+                  </li>
               ))}
-            </div>
+            </ul>
 
             {/* See More Button triggering Modal Grid */}
             <div className="mt-6 pt-4 border-t border-[#172554]/10 flex justify-center">

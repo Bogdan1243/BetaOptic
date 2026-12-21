@@ -238,7 +238,6 @@ export function ActiveOffersSection() {
 
           <h2 className="serif-title text-3xl sm:text-5xl font-semibold text-[#172554] leading-tight">
             {OFFERS_ANNOUNCEMENT_TITLE}
-            <span className="sr-only"> — Beta Optic Timișoara</span>
           </h2>
 
           <p className="text-[#172554]/75 text-sm sm:text-base md:text-lg font-normal max-w-2xl mx-auto leading-relaxed">

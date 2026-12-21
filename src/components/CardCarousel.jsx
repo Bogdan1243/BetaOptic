@@ -308,12 +308,14 @@ export default function CardCarousel({
                       {String(globalIndex + 1).padStart(2, '0')}
                     </span>
                     <div>
-                      <h3 className="text-[#172554] text-sm md:text-base leading-relaxed font-semibold">
+                      <p className="text-[#172554] text-sm md:text-base leading-relaxed font-semibold">
                         {card.question}
-                      </h3>
-                      <p className="text-[#172554]/90 text-sm md:text-base leading-relaxed font-normal">
-                        {card.answer}
                       </p>
+                      {card.answer && (
+                        <p className="text-[#172554]/90 text-sm md:text-base leading-relaxed font-normal">
+                          {card.answer}
+                        </p>
+                      )}
                     </div>
                   </div>
                 );
