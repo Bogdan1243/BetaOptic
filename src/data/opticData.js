@@ -17,7 +17,7 @@ export const HERO_DATA = {
       question: "Îți recomandăm să aduci ochelarii actuali și rețetele anterioare. Analizăm istoricul tău vizual și urmărim modificările dioptriilor în timp, pentru o prescripție cât mai precisă.",
     },
     {
-      question: "Alegem lentilele împreună, discutând despre nevoile tale vizuale zilnice: lucrul la calculator, condusul, cititul, timpul liber sau sportul, pentru o soluție optică adaptată stilului tău de viață potrivit.",
+      question: "Alegem lentilele împreună, discutând despre nevoile tale vizuale zilnice: lucrul la calculator, condusul, cititul, timpul liber sau sportul, pentru o soluție optică adaptată stilului tău de viață.",
     },
     {
       question: "Lentilele se personalizează introducând datele din prescripție și măsurătorile individuale. Montajul lentilelor comandate se face în atelierul nostru propriu, cu echipamente Nidek și Essilor Mr. Blue.",
@@ -96,7 +96,7 @@ export const PROCESS_STEPS = [
   {
     number: "03",
     title: "Despre lentile",
-    description: "Vom analiza împreună activitățiile complexe de zi cu zi",
+    description: "Vom analiza împreună activitățile complexe de zi cu zi",
     icon: "Disc"
   },
   {
@@ -162,7 +162,7 @@ export const LENS_BRANDS_MAIN = [
   {
     id: "itallenti",
     name: "ItalLenti",
-    tagline: "Pionieri ai Lentilei Progresive",
+    tagline: "Tehnologie Free-Form. Versatilitate",
     origin: "Italia",
     badge: "Inovație Continuă",
     text: "Catalogul de lentile ITAL-LENTI se caracterizează printr-o amploare și complexitate extremă a gamei de produse: de la lentile progresive de ultimă generație, cu tehnologie FREE-FORM, ultra personalizate până la lentilele monofocale disponibile în toate materialele, trecând prin lentilele degresive, lentile cu asistență acomodativă, lentile fotocromatice, lentile speciale pentru ochelari de sport sau lentile polarizante pentru o vedere optimă în toate activitățile externe.\n" +

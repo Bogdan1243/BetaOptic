@@ -122,7 +122,7 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
             <Stethoscope className="w-3.5 h-3.5 text-[#C5A059] group-hover:scale-110 transition-transform shrink-0" />
             <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold">
               <span className="sm:hidden" aria-hidden="true">Medici</span>
-              <span className="sr-only sm:not-sr-only">Medicii Colaboratori</span>
+              <span className="sr-only sm:not-sr-only">Medici Colaboratori</span>
             </span>
             <ArrowRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all hidden sm:block" />
           </motion.a>

@@ -348,15 +348,15 @@ export default function OutletPage({ onBack }) {
                       className="rounded-3xl bg-[#F4EFE6] border border-[#E5DEC9] p-6 shadow-xs hover:shadow-md hover:border-[#172554]/30 transition-all duration-300 flex flex-col justify-between group"
                   >
                     <div>
-                      {/* Doctor Avatar with Eye */}
-                      <div className="w-full aspect-square rounded-2xl overflow-hidden bg-white border border-[#E5DEC9] flex items-center justify-center p-6 mb-5 shadow-2xs group-hover:border-[#172554]/20 transition-colors">
+                      {/* Doctor Card Visual (Ophthalmic Phoropter) */}
+                      <div className="w-full aspect-square rounded-2xl overflow-hidden bg-[#FAF8F5] border border-[#E5DEC9] mb-5 shadow-2xs group-hover:border-[#172554]/20 transition-colors">
                         <img
                             src={doctorPlaceholder}
-                            alt={doctor.name}
-                            width="600"
-                            height="600"
+                            alt={`Aparatură oftalmologică — ${doctor.name}, ${doctor.title} la Beta Optic Outlet Timișoara`}
+                            width="800"
+                            height="800"
                             loading="lazy"
-                            className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
 
@@ -368,6 +368,27 @@ export default function OutletPage({ onBack }) {
                         {doctor.name}
                       </h3>
                     </div>
+
+                    {/* Program consultații (editabil din src/data/doctorsData.js) */}
+                    {doctor.schedule && (
+                      <div className="pt-4 mt-4 border-t border-[#172554]/10 flex items-start gap-2.5 text-xs sm:text-sm text-[#172554]/80">
+                        <Clock className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" aria-hidden="true" />
+                        <div className="space-y-0.5">
+                          <span className="block text-[10px] uppercase tracking-widest font-semibold text-[#172554]/55">
+                            Program consultații
+                          </span>
+                          {Array.isArray(doctor.schedule) ? (
+                            doctor.schedule.map((line, i) => (
+                              <span key={i} className="block font-medium text-[#172554]">
+                                {line}
+                              </span>
+                            ))
+                          ) : (
+                            <span className="block font-medium text-[#172554]">{doctor.schedule}</span>
+                          )}
+                        </div>
+                      </div>
+                    )}
                   </motion.div>
               ))}
             </MobileCarouselGrid>

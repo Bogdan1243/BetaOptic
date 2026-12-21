@@ -1,15 +1,31 @@
+// ============================================================================
+// PROGRAM MEDICI COLABORATORI
+// Modifică valoarea câmpului `schedule` pentru fiecare medic când afli programul.
+// Poți folosi un singur text (ex: "Luni & Miercuri: 10:00 - 17:00")
+// sau o listă pe mai multe rânduri (ex: ["Luni: 10:00 - 14:00", "Joi: 14:00 - 18:00"]).
+// ============================================================================
+
 export const DOCTORS_DATA = [
   {
     id: "dr-gherman-cristiana",
     name: "Dr. Gherman Cristiana",
     title: "Medic Primar Oftalmolog",
-    // schedule: "Luni & Miercuri: 10:00 - 17:00",
+    schedule: [
+        "Luni: 13:00 - 16:00",
+        "Vineri: 11:00 - 13:30",
+        "Sămbătă: 10:00 - 13:00 (Alternativ)"
+    ],
   },
   {
-    id: "dr-orors-nicoleta",
+    id: "dr-oros-nicoleta",
     name: "Dr. Oroș Nicoleta",
     title: "Medic Specialist Oftalmolog",
-    // schedule: "Marți & Joi: 09:00 - 16:30",
+    schedule: [
+        "Marți: 13:00 - 18:00",
+        "Miercuri: 13:00 - 18:00",
+      "Sămbătă: 10:00 - 13:00 (Alternativ)"
+
+    ],
   },
 ];
 
@@ -18,18 +34,23 @@ export const OUTLET_DOCTORS_DATA = [
     id: "dr-calaver-iancu-daniela",
     name: "Dr. Calaver Iancu Daniela",
     title: "Medic Specialist Oftalmolog",
-    // schedule: "Miercuri & Vineri: 11:00 - 18:00",
+    schedule: [
+        "Joi: 15:30 - 17:30"
+    ],
   },
   {
     id: "dr-costache-georgiana-larisa",
     name: "Dr. Costache Georgiana Larisa",
     title: "Medic Specialist Oftalmolog",
-    // schedule: "Luni - Vineri: 09:00 - 18:00",
+    schedule: [
+        "Luni: 14:30 - 17:30",
+        "Miercuri: 14:00 - 16:00"
+    ],
   },
   {
     id: "dr-zinculescu-laura-miruna",
     name: "Dr. Zinculescu Laura Miruna",
     title: "Medic Specialist Oftalmolog",
-    // schedule: "Luni - Vineri: 09:00 - 18:00",
+    schedule: "Concediu maternal",
   },
 ];
