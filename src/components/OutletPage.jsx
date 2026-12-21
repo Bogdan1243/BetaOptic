@@ -344,19 +344,32 @@ export default function OutletPage({ onBack }) {
                     {doctor.schedule && (
                       <div className="pt-4 mt-4 border-t border-[#172554]/10 flex items-start gap-2.5 text-xs sm:text-sm text-[#172554]/80">
                         <Clock className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" aria-hidden="true" />
-                        <div className="space-y-0.5">
+                        <div className="space-y-1 min-w-0">
                           <span className="block text-[10px] uppercase tracking-widest font-bold text-[#172554]/60">
                             Program consultații
                           </span>
-                          {Array.isArray(doctor.schedule) ? (
-                            doctor.schedule.map((line, i) => (
-                              <span key={i} className="block font-bold text-[#172554]">
-                                {line}
-                              </span>
-                            ))
-                          ) : (
-                            <span className="block font-bold text-[#172554]">{doctor.schedule}</span>
-                          )}
+                          <div className="grid grid-cols-[auto_1fr] gap-x-2.5 gap-y-1 tabular-nums">
+                            {(Array.isArray(doctor.schedule) ? doctor.schedule : [doctor.schedule]).map((line, i) => {
+                              const colonIdx = typeof line === 'string' ? line.indexOf(':') : -1;
+                              if (colonIdx !== -1) {
+                                return (
+                                  <React.Fragment key={i}>
+                                    <span className="font-bold text-[#172554] whitespace-nowrap">
+                                      {line.slice(0, colonIdx + 1).trim()}
+                                    </span>
+                                    <span className="font-bold text-[#172554]">
+                                      {line.slice(colonIdx + 1).trim()}
+                                    </span>
+                                  </React.Fragment>
+                                );
+                              }
+                              return (
+                                <span key={i} className="col-span-2 font-bold text-[#172554]">
+                                  {line}
+                                </span>
+                              );
+                            })}
+                          </div>
                         </div>
                       </div>
                     )}

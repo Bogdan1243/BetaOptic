@@ -14,7 +14,7 @@ function LegalHeader({ onBack }) {
   return (
     <header className="sticky top-0 z-40 w-full bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#172554]/10 px-4 sm:px-6 md:px-16 py-3 sm:py-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <div className="flex items-center gap-3 sm:gap-6">
+        <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-6 w-full sm:w-auto">
           <a
             href="/"
             onClick={(e) => {
@@ -23,7 +23,7 @@ function LegalHeader({ onBack }) {
                 if (onBack) onBack();
               }
             }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full border border-[#172554]/20 bg-[#F4EFE6] hover:bg-[#172554] hover:text-[#FAF8F5] text-xs uppercase tracking-wider font-bold transition-all duration-300 shadow-xs group cursor-pointer"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 min-h-[42px] md:min-h-0 rounded-full border border-[#172554]/20 bg-[#F4EFE6] hover:bg-[#172554] hover:text-[#FAF8F5] text-[11px] sm:text-xs uppercase tracking-wider font-bold transition-all duration-300 shadow-xs group cursor-pointer whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#C5A059] group-hover:text-[#FAF8F5] group-hover:-translate-x-1 transition-transform shrink-0" />
             <span>Pagina Principală</span>
@@ -40,9 +40,9 @@ function LegalHeader({ onBack }) {
                 if (onBack) onBack();
               }
             }}
-            className="flex items-center gap-2.5 text-left cursor-pointer group"
+            className="flex items-center gap-2 sm:gap-2.5 min-h-[42px] md:min-h-0 text-left cursor-pointer group shrink-0"
           >
-            <div className="w-9 h-9 rounded-full border border-[#172554]/30 flex items-center justify-center bg-[#FAF8F5] p-1.5 shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#172554]/30 flex items-center justify-center bg-[#FAF8F5] p-1.5 shrink-0">
               <img
                 src={glassesLogo}
                 alt="Sigla Beta Optic Timișoara"
@@ -51,11 +51,11 @@ function LegalHeader({ onBack }) {
                 className="w-full h-full object-contain"
               />
             </div>
-            <div className="hidden sm:block">
-              <span className="serif-title text-lg font-bold tracking-widest text-[#172554] uppercase leading-none block">
-                BETA OPTIC<sup className="text-[10px] font-bold align-super ml-0.5">®</sup>
+            <div>
+              <span className="serif-title text-sm sm:text-lg font-bold tracking-wider sm:tracking-widest text-[#172554] uppercase leading-none block whitespace-nowrap">
+                BETA OPTIC<sup className="text-[9px] sm:text-[10px] font-bold align-super ml-0.5">®</sup>
               </span>
-              <span className="text-[9px] tracking-[0.25em] text-[#172554]/60 uppercase font-medium">
+              <span className="text-[8px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.25em] text-[#172554]/60 uppercase font-bold block mt-0.5">
                 Timișoara
               </span>
             </div>

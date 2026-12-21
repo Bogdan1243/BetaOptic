@@ -20,7 +20,8 @@ DirectoryIndex index.html
   RewriteRule ^rame-ochelari-timisoara/?$ /rame-ochelari-timisoara/index.html [L]
   RewriteRule ^atelier-montaj-ochelari/?$ /atelier-montaj-ochelari/index.html [L]
   RewriteRule ^politica-de-confidentialitate/?$ /politica-de-confidentialitate/index.html [L]
-  RewriteRule ^dezabonare/?$ https://betaoptic.ro/ [R=301,L]
+  # Permanently deleted route: return HTTP 410 Gone so Google drops it from the index
+  RewriteRule ^dezabonare/?$ - [G,L]
 
   # 4. SPA fallback: do not rewrite existing files (robots.txt, sitemap.xml, og-image.jpg, /assets/*) or directories
   RewriteRule ^index\.html$ - [L]
@@ -47,6 +48,10 @@ DirectoryIndex index.html
   # Long-term immutable cache for fingerprinted Vite assets in /assets/
   SetEnvIf Request_URI "^/assets/" IS_HASHED_ASSET
   Header set Cache-Control "public, max-age=31536000, immutable" env=IS_HASHED_ASSET
+
+  # Instruct search engines not to index /politica-de-confidentialitate or /dezabonare
+  SetEnvIf Request_URI "^/(politica-de-confidentialitate|dezabonare)(/|$)" NOINDEX_ROUTE
+  Header always set X-Robots-Tag "noindex, nofollow" env=NOINDEX_ROUTE
 </IfModule>
 
 <IfModule mod_expires.c>

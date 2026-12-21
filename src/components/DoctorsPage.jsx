@@ -163,7 +163,7 @@ export default function DoctorsPage({ onBack }) {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           
           {/* Back Button + Brand Logo */}
-          <div className="flex items-center gap-3 sm:gap-6">
+          <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-6 w-full sm:w-auto">
             <a
               href="/"
               onClick={(e) => {
@@ -172,7 +172,7 @@ export default function DoctorsPage({ onBack }) {
                   if (onBack) onBack();
                 }
               }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 md:py-2 min-h-[44px] md:min-h-0 rounded-full border border-[#172554]/20 bg-[#F4EFE6] hover:bg-[#172554] hover:text-[#FAF8F5] text-xs uppercase tracking-wider font-bold transition-all duration-300 shadow-xs group cursor-pointer"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 min-h-[42px] md:min-h-0 rounded-full border border-[#172554]/20 bg-[#F4EFE6] hover:bg-[#172554] hover:text-[#FAF8F5] text-[11px] sm:text-xs uppercase tracking-wider font-bold transition-all duration-300 shadow-xs group cursor-pointer whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[#C5A059] group-hover:text-[#FAF8F5] group-hover:-translate-x-1 transition-transform shrink-0" />
               <span>Pagina Principală</span>
@@ -189,9 +189,9 @@ export default function DoctorsPage({ onBack }) {
                   if (onBack) onBack();
                 }
               }}
-              className="flex items-center justify-center sm:justify-start gap-2.5 min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 text-left cursor-pointer group"
+              className="flex items-center gap-2 sm:gap-2.5 min-h-[42px] md:min-h-0 text-left cursor-pointer group shrink-0"
             >
-              <div className="w-9 h-9 rounded-full border border-[#172554]/30 flex items-center justify-center bg-[#FAF8F5] p-1.5 group-hover:border-[#C5A059] transition-colors shrink-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#172554]/30 flex items-center justify-center bg-[#FAF8F5] p-1.5 group-hover:border-[#C5A059] transition-colors shrink-0">
                 <img
                   src={glassesLogo}
                   alt="Sigla Beta Optic Timișoara"
@@ -200,11 +200,11 @@ export default function DoctorsPage({ onBack }) {
                   className="w-full h-full object-contain"
                 />
               </div>
-              <div className="hidden sm:block">
-                <span className="serif-title text-lg font-bold tracking-widest text-[#172554] uppercase leading-none block">
-                  BETA OPTIC<sup className="text-[10px] font-bold align-super ml-0.5">®</sup>
+              <div>
+                <span className="serif-title text-sm sm:text-lg font-bold tracking-wider sm:tracking-widest text-[#172554] uppercase leading-none block whitespace-nowrap">
+                  BETA OPTIC<sup className="text-[9px] sm:text-[10px] font-bold align-super ml-0.5">®</sup>
                 </span>
-                <span className="text-[9px] tracking-[0.25em] text-[#172554]/60 uppercase font-medium">
+                <span className="text-[8px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.25em] text-[#172554]/60 uppercase font-bold block mt-0.5">
                   Timișoara
                 </span>
               </div>
@@ -226,7 +226,7 @@ export default function DoctorsPage({ onBack }) {
             className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-4 sm:mb-5"
           >
             <Stethoscope className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-            <span>Cabinet Oftalmologic & Optometrie</span>
+            <span>Consult Oftalmologic & Optometrie</span>
           </motion.div>
 
           <motion.h1
@@ -284,19 +284,32 @@ export default function DoctorsPage({ onBack }) {
               {doctor.schedule && (
                 <div className="pt-4 mt-5 border-t border-[#172554]/10 flex items-start gap-2.5 text-xs sm:text-sm text-[#172554]/80">
                   <Clock className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" aria-hidden="true" />
-                  <div className="space-y-0.5">
+                  <div className="space-y-1 min-w-0">
                     <span className="block text-[10px] uppercase tracking-widest font-bold text-[#172554]/60">
                       Program consultații
                     </span>
-                    {Array.isArray(doctor.schedule) ? (
-                      doctor.schedule.map((line, i) => (
-                        <span key={i} className="block font-bold text-[#172554]">
-                          {line}
-                        </span>
-                      ))
-                    ) : (
-                      <span className="block font-bold text-[#172554]">{doctor.schedule}</span>
-                    )}
+                    <div className="grid grid-cols-[auto_1fr] gap-x-2.5 gap-y-1 tabular-nums">
+                      {(Array.isArray(doctor.schedule) ? doctor.schedule : [doctor.schedule]).map((line, i) => {
+                        const colonIdx = typeof line === 'string' ? line.indexOf(':') : -1;
+                        if (colonIdx !== -1) {
+                          return (
+                            <React.Fragment key={i}>
+                              <span className="font-bold text-[#172554] whitespace-nowrap">
+                                {line.slice(0, colonIdx + 1).trim()}
+                              </span>
+                              <span className="font-bold text-[#172554]">
+                                {line.slice(colonIdx + 1).trim()}
+                              </span>
+                            </React.Fragment>
+                          );
+                        }
+                        return (
+                          <span key={i} className="col-span-2 font-bold text-[#172554]">
+                            {line}
+                          </span>
+                        );
+                      })}
+                    </div>
                   </div>
                 </div>
               )}
@@ -365,7 +378,7 @@ export default function DoctorsPage({ onBack }) {
       {/* Bottom Visit & Atelier Invitation Section */}
       <section className="py-14 sm:py-20 max-sm:pb-[max(3.5rem,calc(2rem+env(safe-area-inset-bottom)))] px-4 sm:px-6 md:px-16 w-full bg-[#172554] text-[#FAF8F5] relative overflow-hidden">
         <div className="max-w-5xl mx-auto text-center space-y-6 sm:space-y-8">
-          
+
           <div className="w-14 h-14 rounded-full bg-[#FAF8F5]/90 p-2.5 flex items-center justify-center mx-auto border border-[#FAF8F5]/30">
             <img
               src={glassesLogo}
@@ -377,17 +390,18 @@ export default function DoctorsPage({ onBack }) {
           </div>
 
           <div className="space-y-3">
-            <span className="text-xs uppercase tracking-widest text-[#C5A059] font-bold block">
-              Consultare & Atelier de Precizie
-            </span>
+            <p className="text-sm sm:text-lg text-[#FAF8F5]/75 max-w-xl mx-auto font-light leading-relaxed">
+              La Beta Optic consultațiile sunt efectuate de medici oftalmologi cu aparatură de ultimă generație, consult oftalmologic pentru prescripții ochelari, pentru lentile de contact, biomicroscopie, investigații biometru - Myah Topcon, screening miopie - măsurarea axului antero-posterior pentru monitorizarea stopării miopiei, analiză sindrom ochi uscat, topografie corneană - screening Keratoconus, tensiune oculară.
+            </p>
+
+            <p className="text-sm sm:text-lg py-4 sm:py-6">
+              *Prețul consultației variază între 200 și 350 de RON.
+            </p>
+
             <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#FAF8F5]">
               Te Așteptăm la Beta Optic Timișoara
             </h2>
-            <p className="text-sm sm:text-lg text-[#FAF8F5]/75 max-w-xl mx-auto font-light leading-relaxed">
-              Fie că ai nevoie de o evaluare medicală a dioptriilor, de adaptarea lentilelor progresive sau de ajustarea ramelor preferate, medicii și optometriștii noștri sunt alături de tine.
-            </p>
           </div>
-
           <div className="pt-8 text-xs text-[#FAF8F5]/50 border-t border-[#FAF8F5]/10 flex flex-col sm:flex-row items-center justify-between gap-3">
             <span>
               Strada Lucian Blaga 7, Timișoara • Luni - Vineri: 09:00 - 18:00 <br /> Sâmbătă: 09:00 - 13:00

@@ -352,6 +352,7 @@ const ROUTES = [
     description:
       'Politica de Confidențialitate (GDPR) pentru website-ul Beta Optic Timișoara.',
     canonical: 'https://betaoptic.ro/politica-de-confidentialitate',
+    robots: 'noindex, nofollow',
     jsonLd: PRIVACY_JSON_LD,
   },
 ];
@@ -373,6 +374,10 @@ function applyRouteMeta(template, route, appHtml) {
   html = html.replace(
     /<link rel="canonical" href="[^"]*" \/>/,
     `<link rel="canonical" href="${route.canonical}" />`
+  );
+  html = html.replace(
+    /<meta name="robots" content="[^"]*" \/>/,
+    `<meta name="robots" content="${route.robots || 'index, follow'}" />`
   );
   html = html.replace(
     /<meta property="og:url" content="[^"]*" \/>/,

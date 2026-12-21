@@ -25,6 +25,7 @@ export default function CardCarousel({
   const [hasFocusInside, setHasFocusInside] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobileView, setIsMobileView] = useState(false);
+  const [mobileActiveCard, setMobileActiveCard] = useState(0);
   const [touchStart, setTouchStart] = useState(null);
   const mobileTrackRef = useRef(null);
 
@@ -55,48 +56,53 @@ export default function CardCarousel({
     }
   }, []);
 
-  const scrollMobileByCard = useCallback((delta) => {
-    const track = mobileTrackRef.current;
-    if (!track) return;
-    const firstCard = track.querySelector('[data-carousel-card]');
-    const step = firstCard ? firstCard.getBoundingClientRect().width + 12 : track.clientWidth * 0.85;
-    track.scrollBy({ left: delta * step, behavior: 'smooth' });
-  }, []);
-
-  const scrollMobileToPage = useCallback(
-    (targetPage) => {
+  const scrollMobileToCard = useCallback(
+    (targetIdx) => {
       const track = mobileTrackRef.current;
-      if (!track || totalPages <= 1) return;
-      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-      const targetLeft = (targetPage / (totalPages - 1)) * maxScroll;
-      track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      if (!track || cards.length <= 1) return;
+      const clamped = (targetIdx + cards.length) % cards.length;
+      const cardEls = track.querySelectorAll('[data-carousel-card]');
+      if (cardEls[clamped]) {
+        const card = cardEls[clamped];
+        const left = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+        track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
+      setMobileActiveCard(clamped);
     },
-    [totalPages]
+    [cards.length]
   );
 
   const handleMobileScroll = useCallback(() => {
-    if (!isMobileView || totalPages <= 1) return;
+    if (!isMobileView || cards.length <= 1) return;
     const track = mobileTrackRef.current;
     if (!track) return;
-    const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
-    const ratio = track.scrollLeft / maxScroll;
-    const approxPage = Math.min(totalPages - 1, Math.max(0, Math.round(ratio * (totalPages - 1))));
-    setState((prev) =>
-      prev.currentPage === approxPage
-        ? prev
-        : { currentPage: approxPage, prevPage: prev.currentPage, direction: 1 }
-    );
-  }, [isMobileView, totalPages]);
+    const cardEls = track.querySelectorAll('[data-carousel-card]');
+    if (cardEls.length > 0) {
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let closestIdx = 0;
+      let minDist = Infinity;
+      cardEls.forEach((card, idx) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(cardCenter - center);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+      setMobileActiveCard((prev) => (prev === closestIdx ? prev : closestIdx));
+    }
+  }, [isMobileView, cards.length]);
 
   const stepPage = useCallback(
     (delta, isUserAction) => {
+      if (isMobileView && isUserAction) {
+        setAutoplayStopped(true);
+        scrollMobileToCard(mobileActiveCard + delta);
+        return;
+      }
       if (totalPages <= 1) return;
       if (isUserAction) {
         setAutoplayStopped(true);
-      }
-      if (isMobileView && isUserAction) {
-        scrollMobileByCard(delta);
-        return;
       }
       setState((prev) => {
         const nextPage = (prev.currentPage + delta + totalPages) % totalPages;
@@ -107,7 +113,7 @@ export default function CardCarousel({
         };
       });
     },
-    [totalPages, isMobileView, scrollMobileByCard]
+    [totalPages, isMobileView, mobileActiveCard, scrollMobileToCard]
   );
 
   const goToPage = useCallback(
@@ -115,9 +121,6 @@ export default function CardCarousel({
       if (totalPages <= 1) return;
       if (isUserAction) {
         setAutoplayStopped(true);
-      }
-      if (isMobileView && isUserAction) {
-        scrollMobileToPage(targetPage);
       }
       setState((prev) => {
         if (targetPage === prev.currentPage) return prev;
@@ -129,7 +132,7 @@ export default function CardCarousel({
         };
       });
     },
-    [totalPages, isMobileView, scrollMobileToPage]
+    [totalPages]
   );
 
   useEffect(() => {
@@ -241,8 +244,11 @@ export default function CardCarousel({
       <div
         ref={mobileTrackRef}
         onScroll={handleMobileScroll}
-        className="max-md:flex max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:pb-2 max-md:scroll-smooth no-scrollbar md:grid md:grid-cols-1 md:overflow-hidden w-full max-w-full"
+        className="relative max-md:flex max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:pb-2 max-md:scroll-smooth no-scrollbar md:grid md:grid-cols-1 md:overflow-hidden w-full max-w-full"
       >
+        {cards.length > 1 && (
+          <div aria-hidden="true" className="md:hidden shrink-0 w-[calc(6%-0.75rem)]" />
+        )}
         {pages.map((pageCards, pageIdx) => {
           const isActive = pageIdx === currentPage;
           const isPrev = pageIdx === prevPage;
@@ -323,21 +329,53 @@ export default function CardCarousel({
             </motion.div>
           );
         })}
+        {cards.length > 1 && (
+          <div aria-hidden="true" className="md:hidden shrink-0 w-[calc(6%-0.75rem)]" />
+        )}
       </div>
 
       {/* Controls: centered below the grid */}
-      {totalPages > 1 && (
+      {(totalPages > 1 || cards.length > 1) && (
         <div className="mt-4 md:mt-5 flex items-center justify-center gap-3 md:gap-4">
           <button
             type="button"
             aria-label="Cardurile anterioare"
             onClick={() => stepPage(-1, true)}
-            className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#FAF8F5]/85 border border-[#172554]/20 hover:bg-[#172554] hover:border-[#172554] text-[#172554] hover:text-[#FAF8F5] backdrop-blur-md shadow-sm flex items-center justify-center transition-all duration-300 cursor-pointer"
+            className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#FAF8F5]/85 border border-[#172554]/20 hover:bg-[#172554] hover:border-[#172554] text-[#172554] hover:text-[#FAF8F5] backdrop-blur-md shadow-sm flex items-center justify-center transition-all duration-300 cursor-pointer shrink-0"
           >
             <ChevronLeft className="w-5 h-5 text-[#C5A059]" aria-hidden="true" />
           </button>
 
-          <div className="flex items-center gap-1 md:gap-2">
+          {/* Mobile per-card dots */}
+          <div className="flex md:hidden items-center gap-1.5 flex-wrap justify-center max-w-[220px]">
+            {cards.map((_, idx) => {
+              const isActive = idx === mobileActiveCard;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={`Cardul ${idx + 1} din ${cards.length}`}
+                  aria-current={isActive ? 'true' : undefined}
+                  onClick={() => {
+                    setAutoplayStopped(true);
+                    scrollMobileToCard(idx);
+                  }}
+                  className="p-1 flex items-center justify-center cursor-pointer"
+                >
+                  <span
+                    className={
+                      isActive
+                        ? 'block w-5 h-2 rounded-full bg-[#C5A059] transition-all duration-300'
+                        : 'block w-2 h-2 rounded-full bg-[#172554]/20 transition-all duration-300'
+                    }
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Desktop per-page dots */}
+          <div className="hidden md:flex items-center gap-2">
             {pages.map((_, idx) => {
               const isActive = idx === currentPage;
               return (
@@ -347,7 +385,7 @@ export default function CardCarousel({
                   aria-label={`Pagina ${idx + 1} din ${totalPages}`}
                   aria-current={isActive ? 'true' : undefined}
                   onClick={() => goToPage(idx, true)}
-                  className="min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0 flex items-center justify-center cursor-pointer"
+                  className="flex items-center justify-center cursor-pointer"
                 >
                   <span
                     className={
@@ -365,7 +403,7 @@ export default function CardCarousel({
             type="button"
             aria-label="Cardurile următoare"
             onClick={() => stepPage(1, true)}
-            className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#FAF8F5]/85 border border-[#172554]/20 hover:bg-[#172554] hover:border-[#172554] text-[#172554] hover:text-[#FAF8F5] backdrop-blur-md shadow-sm flex items-center justify-center transition-all duration-300 cursor-pointer"
+            className="w-11 h-11 md:w-10 md:h-10 rounded-full bg-[#FAF8F5]/85 border border-[#172554]/20 hover:bg-[#172554] hover:border-[#172554] text-[#172554] hover:text-[#FAF8F5] backdrop-blur-md shadow-sm flex items-center justify-center transition-all duration-300 cursor-pointer shrink-0"
           >
             <ChevronRight className="w-5 h-5 text-[#C5A059]" aria-hidden="true" />
           </button>
@@ -448,16 +486,22 @@ export function MobileCarouselGrid({
       <div
         ref={trackRef}
         onScroll={handleScroll}
-        className={`max-md:flex max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory max-md:gap-4 max-md:pb-2 max-md:scroll-smooth no-scrollbar w-full max-w-full ${desktopClassName}`}
+        className={`relative max-md:flex max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:pb-2 max-md:scroll-smooth no-scrollbar w-full max-w-full ${desktopClassName}`}
       >
+        {total > 1 && (
+          <div aria-hidden="true" className="md:hidden shrink-0 w-[calc(6%-0.75rem)]" />
+        )}
         {items.map((child, idx) => {
           if (!React.isValidElement(child)) return child;
           const existingClass = child.props.className || '';
           return React.cloneElement(child, {
             'data-mobile-slide': true,
-            className: `max-md:w-[88%] max-md:shrink-0 max-md:snap-center ${existingClass}`,
+            className: `${total > 1 ? 'max-md:w-[88%]' : 'max-md:w-full'} max-md:shrink-0 max-md:snap-center ${existingClass}`,
           });
         })}
+        {total > 1 && (
+          <div aria-hidden="true" className="md:hidden shrink-0 w-[calc(6%-0.75rem)]" />
+        )}
       </div>
 
       {total > 1 && (

@@ -76,6 +76,16 @@ export default function App({ initialView = 'home' }) {
     };
   }, []);
 
+  useEffect(() => {
+    const robotsMeta = document.querySelector('meta[name="robots"]');
+    if (robotsMeta) {
+      robotsMeta.setAttribute(
+        'content',
+        currentView === 'privacy' ? 'noindex, nofollow' : 'index, follow'
+      );
+    }
+  }, [currentView]);
+
   // Close any open modal with the Escape key
   useEffect(() => {
     if (!isGalleryOpen && !isFramesModalOpen && !activeOfferTab) return;

@@ -63,14 +63,35 @@ export default function FrameBrandsSection({ onOpenExtraFrames }) {
   const carouselRef = useRef(null);
 
   const scrollCarousel = (direction) => {
-    if (carouselRef.current) {
-      const { scrollLeft, clientWidth } = carouselRef.current;
-      const scrollAmount = clientWidth * 0.6;
-      carouselRef.current.scrollTo({
-        left: direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
-        behavior: 'smooth',
+    const track = carouselRef.current;
+    if (!track) return;
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      const cards = track.querySelectorAll('[data-brand-card]');
+      if (cards.length === 0) return;
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let closestIdx = 0;
+      let minDist = Infinity;
+      cards.forEach((card, idx) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const dist = Math.abs(cardCenter - center);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
       });
+      const delta = direction === 'left' ? -1 : 1;
+      const targetIdx = (closestIdx + delta + cards.length) % cards.length;
+      const targetCard = cards[targetIdx];
+      const left = targetCard.offsetLeft - (track.clientWidth - targetCard.clientWidth) / 2;
+      track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      return;
     }
+    const { scrollLeft, clientWidth } = track;
+    const scrollAmount = clientWidth * 0.6;
+    track.scrollTo({
+      left: direction === 'left' ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
+      behavior: 'smooth',
+    });
   };
 
   return (
@@ -170,12 +191,14 @@ export default function FrameBrandsSection({ onOpenExtraFrames }) {
             {/* Horizontal Drag/Scroll Carousel */}
             <ul
                 ref={carouselRef}
-                className="flex items-center gap-4 overflow-x-auto pb-4 no-scrollbar scroll-smooth cursor-grab active:cursor-grabbing list-none"
+                className="relative flex items-center gap-3 md:gap-4 overflow-x-auto pb-4 no-scrollbar scroll-smooth max-md:snap-x max-md:snap-mandatory cursor-grab active:cursor-grabbing list-none"
             >
+              <li aria-hidden="true" className="md:hidden shrink-0 w-[calc(6%-0.75rem)]" />
               {FRAME_BRANDS_EXTRA.map((item, i) => (
                   <li
                       key={i}
-                      className="flex-none min-w-[265px] p-4 rounded-xl bg-[#FAF8F5] border border-[#172554]/10 hover:border-[#172554]/30 transition-all flex items-center justify-between gap-3"
+                      data-brand-card
+                      className="flex-none max-md:w-[88%] max-md:snap-center md:min-w-[265px] p-4 rounded-xl bg-[#FAF8F5] border border-[#172554]/10 hover:border-[#172554]/30 transition-all flex items-center justify-between gap-3"
                   >
                     <div>
                       <span className="serif-title text-lg font-bold text-[#172554] block">{item.name}</span>
@@ -184,6 +207,7 @@ export default function FrameBrandsSection({ onOpenExtraFrames }) {
                     <BrandLogo name={item.name} />
                   </li>
               ))}
+              <li aria-hidden="true" className="md:hidden shrink-0 w-[calc(6%-0.75rem)]" />
             </ul>
 
             {/* See More Button triggering Modal Grid */}

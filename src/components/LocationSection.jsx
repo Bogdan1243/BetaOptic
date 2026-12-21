@@ -99,8 +99,12 @@ export default function LocationSection() {
                   </div>
                   <div>
                     <strong className="block text-xs font-bold uppercase tracking-wider text-[#FAF8F5]/60 mb-1">Program Optică Medicală</strong>
-                    <span className="font-bold">Luni - Vineri: 09:00 - 18:00</span><br />
-                    <span className="font-bold">Sâmbătă: 09:00 - 13:00 (Duminică închis)</span>
+                    <div className="grid grid-cols-[auto_1fr] gap-x-2.5 gap-y-0.5 tabular-nums font-bold">
+                      <span className="whitespace-nowrap">Luni - Vineri:</span>
+                      <span>09:00 - 18:00</span>
+                      <span className="whitespace-nowrap">Sâmbătă:</span>
+                      <span>09:00 - 13:00 (Duminică închis)</span>
+                    </div>
                   </div>
                 </div>
 

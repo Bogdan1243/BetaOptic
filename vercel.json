@@ -1,13 +1,14 @@
 {
   "framework": "vite",
-  "redirects": [
+  "rewrites": [
     {
       "source": "/dezabonare",
-      "destination": "/",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/dezabonare/",
+      "destination": "/api/gone"
+    },
     {
       "source": "/api/(.*)",
       "destination": "/api/$1"
@@ -37,6 +38,30 @@
       "source": "/assets/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/politica-de-confidentialitate",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/politica-de-confidentialitate/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/dezabonare",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/dezabonare/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
     }
   ]
