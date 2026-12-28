@@ -66,8 +66,8 @@ export const OUTLET_HERO_DATA = {
       answer: "Te poți programa telefonic la: +40 748 241 952 ori în sediul de pe Strada Paris 2a, Timișoara, de luni până vineri (10:00–18:00)."
     },
     {
-      question: "Pot comanda ochelari compleți cu lentile personalizate în Outlet?",
-      answer: "Da, ramele alese în Outlet pot fi echipate cu lentile oftalmice personalizate conform rețetei tale, prelucrate și montate cu precizie în atelierul propriu Beta Optic din Timișoara."
+      question: "Pot comanda ochelari cu lentile personalizate în Outlet?",
+      answer: "Da, în ramele alese în Outlet se pot fi monta lentile oftalmice personalizate conform rețetei tale, prelucrate și montate cu precizie în atelierul propriu Beta Optic din Timișoara."
     },
     {
       question: "Ramele din Outlet au aceeași calitate și garanție?",
