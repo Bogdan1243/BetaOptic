@@ -75,7 +75,7 @@ export const OUTLET_HERO_DATA = {
     },
     {
       question: "Care este diferența dintre sediul central și Beta Optic Outlet?",
-      answer: "Sediul de pe Str. Lucian Blaga 7 reunește colecțiile actuale de lux și atelierul de montaj, iar Outlet-ul de pe Str. Paris 2a oferă colecții selecționate de rame și cabinet oftalmologic propriu."
+      answer: "Sediul central reunește colecțiile actuale de lux și atelierul de montaj, iar Outlet-ul oferă colecții de rame la prețuri reduse."
     }
   ]
 };

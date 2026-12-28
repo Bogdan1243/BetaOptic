@@ -1,6 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import doctorPlaceholder from '../assets/doctors/doctor-placeholder.webp';
 import outletExterior from '../assets/outlet-exterior.webp';
 import outletExterior640 from '../assets/outlet-exterior-640w.webp';
 import outletExterior960 from '../assets/outlet-exterior-960w.webp';
@@ -505,33 +504,21 @@ export default function OutletPage({ onBack }) {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: index * 0.05 }}
-                      className="rounded-3xl bg-[#F4EFE6] border border-[#E5DEC9] p-6 shadow-xs hover:shadow-md hover:border-[#172554]/30 transition-all duration-300 flex flex-col justify-between group"
+                      className="rounded-3xl bg-[#F4EFE6] border border-[#E5DEC9] p-6 sm:p-8 shadow-xs hover:shadow-md hover:border-[#172554]/30 transition-all duration-300 flex flex-col justify-between group"
                   >
                     <div>
-                      {/* Doctor Card Visual (Ophthalmic Phoropter) */}
-                      <div className="w-full aspect-square rounded-2xl overflow-hidden bg-[#FAF8F5] border border-[#E5DEC9] mb-5 shadow-2xs group-hover:border-[#172554]/20 transition-colors">
-                        <img
-                            src={doctorPlaceholder}
-                            alt={`Aparatură oftalmologică — ${doctor.name}, ${doctor.title} la Beta Optic Outlet Timișoara`}
-                            width="800"
-                            height="800"
-                            loading="lazy"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      </div>
-
-                      <span className="text-[11px] uppercase tracking-widest font-bold text-[#8A6928] lg:text-[#C5A059] block mb-1.5">
-                    {doctor.title}
-                  </span>
-
-                      <h3 className="serif-title text-2xl font-bold text-[#172554] leading-snug">
+                      <h3 className="serif-title text-2xl sm:text-3xl font-bold text-[#172554] leading-snug">
                         {doctor.name}
                       </h3>
+
+                      <span className="text-[11px] uppercase tracking-widest font-bold text-[#8A6928] lg:text-[#C5A059] block mt-1.5">
+                        {doctor.title}
+                      </span>
                     </div>
 
                     {/* Program consultații (editabil din src/data/doctorsData.js) */}
                     {doctor.schedule && (
-                      <div className="pt-4 mt-4 border-t border-[#172554]/10 flex items-start gap-2.5 text-xs sm:text-sm text-[#172554]/80">
+                      <div className="pt-4 mt-5 border-t border-[#172554]/10 flex items-start gap-2.5 text-xs sm:text-sm text-[#172554]/80">
                         <Clock className="w-4 h-4 text-[#C5A059] shrink-0 mt-0.5" aria-hidden="true" />
                         <div className="space-y-1 min-w-0">
                           <span className="block text-[10px] uppercase tracking-widest font-bold text-[#172554]/60">
