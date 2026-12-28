@@ -67,7 +67,7 @@ export const OUTLET_HERO_DATA = {
     },
     {
       question: "Pot comanda ochelari cu lentile personalizate în Outlet?",
-      answer: "Da, în ramele alese în Outlet se pot fi monta lentile oftalmice personalizate conform rețetei tale, prelucrate și montate cu precizie în atelierul propriu Beta Optic din Timișoara."
+      answer: "Da, în ramele alese în Outlet se pot monta lentile oftalmice personalizate conform rețetei tale, prelucrate și montate cu precizie în atelierul propriu Beta Optic din Timișoara."
     },
     {
       question: "Ramele din Outlet au aceeași calitate și garanție?",
