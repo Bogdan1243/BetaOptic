@@ -79,7 +79,7 @@ export default function LocationSection() {
             <div className="space-y-6 sm:space-y-8">
               <div>
                 <h3 className="serif-title text-2xl sm:text-3xl font-bold text-[#FAF8F5] mb-2">Beta Optic Timișoara</h3>
-                <p className="text-xs font-bold uppercase tracking-widest text-[#C5A059]">Oftalmologie-Optometrie-Optică medicală-Atelier</p>
+                <p className="text-xs font-bold uppercase tracking-widest text-[#C5A059]">Oftalmologie - Optometrie - Optică medicală - Atelier</p>
               </div>
 
               <address className="not-italic space-y-5 sm:space-y-6 text-sm text-[#FAF8F5]/90">

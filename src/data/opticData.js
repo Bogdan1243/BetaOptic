@@ -164,7 +164,7 @@ export const LENS_BRANDS_MAIN = [
     name: "ItalLenti",
     tagline: "Tehnologie Free-Form. Versatilitate",
     origin: "Italia",
-    badge: "Inovație Continuă",
+    badge: "Precizie Italiană",
     text: "Catalogul de lentile ITAL-LENTI se caracterizează printr-o amploare și complexitate extremă a gamei de produse: de la lentile progresive de ultimă generație, cu tehnologie FREE-FORM, ultra personalizate până la lentilele monofocale disponibile în toate materialele, trecând prin lentilele degresive, lentile cu asistență acomodativă, lentile fotocromatice, lentile speciale pentru ochelari de sport sau lentile polarizante pentru o vedere optimă în toate activitățile externe.\n" +
         "\n" +
         "Există mereu o soluție disponibilă în gama ITAL-LENTI pentru fiecare nevoie vizuală."
@@ -235,7 +235,7 @@ export const FRAME_BRANDS_MAIN = [
     name: "Charmant",
     featured: false,
     tagline: "Luxul Tăcut al Ingineriei Japoneze",
-    materials: "Excellence Titan • Ergonomie Sensorială",
+    materials: "Excellence Titan • Ergonomie Senzorială",
     text: "Charmant: Luxul tăcut al ingineriei japoneze de excepție. Artizanii Charmant creează ochelari a căror complexitate tehnologică este ascunsă sub un design de o simplitate dezarmantă. Excelența lor nu este făcută pentru a fi privită, ci pentru a fi purtată: un confort absolut și o flexibilitate inegalabilă, reprezentând o experiență senzorială rezervată exclusiv purtătorului."
   },
   {
@@ -287,14 +287,14 @@ export const SUNGLASS_BRANDS_MAIN = [
 export const FRAME_BRANDS_EXTRA = [
   {
     name: "Ad Lib",
-    origin: "Japonia / Franța",
+    origin: "Japonia",
     category: "Design Urban Dinamic",
     material: "Titan & Beta-Titan Flexibil",
     desc: "Linii contemporane inspirate din cultura urbană, confort ultra-ușor din titan și contraste cromatice"
   },
   {
     name: "Ana Hickmann",
-    origin: "Europa",
+    origin: "Brazilia",
     category: "Eleganță Feminină Contemporană",
     material: "Acetat Fin & Detalii Duo-Fashion",
     desc: "Siluete feminine sofisticate cu brațe rotative Duo-Fashion și finisaje prețioase"
@@ -316,7 +316,7 @@ export const FRAME_BRANDS_EXTRA = [
 
   {
     name: "Bulget",
-    origin: "Europa",
+    origin: "Brazilia",
     category: "Rafinament Clasic & Confort",
     material: "Acetat Polizat & Aliaje Ușoare",
     desc: "Proporții echilibrate, ergonomie verificată și un raport excelent între eleganță și funcționalitate"
@@ -365,10 +365,10 @@ export const FRAME_BRANDS_EXTRA = [
   },
   {
     name: "Fitche",
-    origin: "Franța",
+    origin: "Japonia",
     category: "Minimalism Tehnic & Ergonomie",
     material: "Oțel Chirurgical & Acetat",
-    desc: "Design francez cu linii arhitecturale curate, greutate redusă și stabilitate pe fizionomie"
+    desc: "Design japonez cu linii arhitecturale curate, greutate redusă și stabilitate pe fizionomie"
   },
   {
     name: "Gigi Studios",
@@ -382,7 +382,7 @@ export const FRAME_BRANDS_EXTRA = [
     origin: "Italia",
     category: "Lux Discret Milanez",
     material: "Acetat Fin & Titan Lustruit",
-    desc: "Esența luxului discret milanez, proporții armonioase. "
+    desc: "Esența luxului discret milanez și proporții armonioase"
   },
   {
     name: "Gucci",
@@ -393,7 +393,7 @@ export const FRAME_BRANDS_EXTRA = [
   },
   {
     name: "Hickmann Eyewear",
-    origin: "Europa",
+    origin: "Brazilia",
     category: "Stil Contemporan & Versatilitate",
     material: "Acetat Multistrat & Titan",
     desc: "Rame moderne cu accente arhitecturale subtile și ergonomie adaptată purtării îndelungate"
@@ -438,7 +438,7 @@ export const FRAME_BRANDS_EXTRA = [
     origin: "Franța",
     category: "Romantism Parizian",
     material: "Acetat Translucid & Metal Fin",
-    desc: "Gratie pariziană luminoasă, nuanțe pudrate și linii delicate de inspirație haute couture"
+    desc: "Grație pariziană luminoasă, nuanțe pudrate și linii delicate de inspirație haute couture"
   },
   {
     name: "Persol",
@@ -456,14 +456,14 @@ export const FRAME_BRANDS_EXTRA = [
   },
   {
     name: "Ray-Ban",
-    origin: "America",
+    origin: "SUA",
     category: "Design Iconic Global",
     material: "Acetat & Aliaje Metalice",
     desc: "Modele iconice de referință mondială, ergonomie verificată și stil inconfundabil"
   },
   {
     name: "Reserve",
-    origin: "Europa",
+    origin: "Cehia",
     category: "Colecții Clasice & Funcționale",
     material: "Acetat & Aliaje Metalice Ușoare",
     desc: "Linii clasice atemporale, construcție rezistentă și confort zilnic echilibrat"
@@ -512,7 +512,7 @@ export const FRAME_BRANDS_EXTRA = [
   },
   {
     name: "Tom Ford",
-    origin: "America",
+    origin: "SUA",
     category: "Lux Cosmopolit",
     material: "Acetat Japonez Dens & Titan",
     desc: "Design sculptural cu balamaua iconică T-Logo și eleganță cosmopolită magnetică"

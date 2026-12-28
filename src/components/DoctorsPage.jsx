@@ -449,7 +449,7 @@ export default function DoctorsPage({ onBack }) {
 
           <div className="space-y-3">
             <p className="text-sm sm:text-lg text-[#FAF8F5]/75 max-w-xl mx-auto font-light leading-relaxed">
-              La Beta Optic consultațiile sunt efectuate de medici oftalmologi cu aparatură de ultimă generație, consult oftalmologic pentru prescripții ochelari, pentru lentile de contact, biomicroscopie, investigații biometru - Myah Topcon, screening miopie - măsurarea axului antero-posterior pentru monitorizarea stopării miopiei, analiză sindrom ochi uscat, topografie corneană - screening Keratoconus, tensiune oculară.
+              La Beta Optic, consultațiile sunt efectuate de medici oftalmologi cu aparatură de ultimă generație: consult oftalmologic pentru prescripții ochelari și lentile de contact, biomicroscopie, investigații biometru Topcon MYAH, screening miopie (măsurarea axului antero-posterior pentru monitorizarea stopării miopiei), analiză sindrom ochi uscat, topografie corneană (screening Keratoconus) și măsurarea tensiunii oculare.
             </p>
 
             <p className="text-sm sm:text-lg py-4 sm:py-6">
@@ -460,7 +460,7 @@ export default function DoctorsPage({ onBack }) {
               Te Așteptăm la Beta Optic Timișoara
             </h3>
           </div>
-          <div className="pt-8 text-s font-bold text-[#FAF8F5]/50 border-t border-[#FAF8F5]/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="pt-8 text-xs sm:text-sm font-bold text-[#FAF8F5]/50 border-t border-[#FAF8F5]/10 flex flex-col sm:flex-row items-center justify-between gap-3">
             <span>
               Strada Lucian Blaga 7, Timișoara • Luni - Vineri : 09:00 - 18:00 <br /> Sâmbătă : 09:00 - 13:00
             </span>

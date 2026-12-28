@@ -207,6 +207,24 @@ const DOCTORS_JSON_LD = {
           medicalSpecialty: 'Ophthalmology',
         },
       ],
+      availableService: [
+        {
+          '@type': 'MedicalProcedure',
+          name: 'Consult Oftalmologic pentru Ochelari și Lentile de Contact',
+        },
+        {
+          '@type': 'MedicalProcedure',
+          name: 'Biometrie Oculară Topcon MYAH și Screening Miopie',
+        },
+        {
+          '@type': 'MedicalProcedure',
+          name: 'Topografie Corneană (Screening Keratoconus) și Analiză Sindrom Ochi Uscat',
+        },
+        {
+          '@type': 'MedicalProcedure',
+          name: 'Biomicroscopie, Tensiune Oculară și Autorefractometrie Pediatrică Plusoptix',
+        },
+      ],
     },
     {
       '@type': 'BreadcrumbList',

@@ -241,7 +241,7 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
             className="lg:self-end mt-2 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 backdrop-blur-md text-[#FAF8F5] shadow-md text-[10px] sm:text-[11px] font-bold tracking-wide"
           >
             <Calendar className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-            <span>Program de sărbători Închis : 21 Decembrie 2026 - 9 Ianuarie 2027</span>
+            <span>Program de sărbători - Închis : 21 Decembrie 2026 - 9 Ianuarie 2027</span>
           </motion.div>
         </nav>
       </header>

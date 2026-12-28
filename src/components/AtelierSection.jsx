@@ -22,7 +22,7 @@ export default function AtelierSection({ onOpenGallery }) {
               className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#FAF8F5]/20 bg-[#FAF8F5]/10 backdrop-blur-md text-xs font-bold uppercase tracking-widest text-[#C5A059]"
             >
               <Cpu className="w-3.5 h-3.5" />
-              <span>Laborator Bespoke</span>
+              <span>Laborator Lentile Optice</span>
             </motion.div>
 
             <motion.h2

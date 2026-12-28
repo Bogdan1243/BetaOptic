@@ -69,7 +69,8 @@ const OUTLET_WEEKLY_OFFER_FALLBACK = {
 };
 
 const OUTLET_OFFER_MENU_ITEMS = [
-  { id: 'saptamana', label: 'Oferta săptămânii', icon: Calendar },
+  // Ascuns temporar până la adăugarea unei oferte a săptămânii:
+  // { id: 'saptamana', label: 'Oferta săptămânii', icon: Calendar },
   { id: 'luna', label: 'Oferta lunii', badge: 'Ianuarie 2027', icon: Gift },
 ];
 
@@ -280,7 +281,7 @@ export default function OutletPage({ onBack }) {
                   BETA OPTIC<sup className="text-xs font-bold align-super ml-0.5">®</sup>
                 </a>
                 <span className="block text-[12px] tracking-[0.25em] text-[#172554]/70 uppercase font-bold">
-                  Strada Paris Nr.2a, Timișoara <br/>
+                  Strada Paris nr. 2a, Timișoara <br/>
                   <a
                     href="tel:+40748241952"
                     aria-label="Sună la Beta Optic Outlet: 0748 241 952"
@@ -301,9 +302,15 @@ export default function OutletPage({ onBack }) {
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, delay: 0.08 }}
-                    onClick={() => setIsOffersMenuOpen((prev) => !prev)}
-                    aria-expanded={isOffersMenuOpen}
-                    aria-haspopup="true"
+                    onClick={() => {
+                      if (OUTLET_OFFER_MENU_ITEMS.length === 1) {
+                        setActiveOfferTab(OUTLET_OFFER_MENU_ITEMS[0].id);
+                      } else {
+                        setIsOffersMenuOpen((prev) => !prev);
+                      }
+                    }}
+                    aria-expanded={OUTLET_OFFER_MENU_ITEMS.length > 1 ? isOffersMenuOpen : undefined}
+                    aria-haspopup={OUTLET_OFFER_MENU_ITEMS.length > 1 ? 'true' : 'dialog'}
                     className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 min-h-[44px] md:min-h-0 rounded-full border backdrop-blur-md transition-all duration-300 shadow-sm cursor-pointer group whitespace-nowrap ${
                       isOffersMenuOpen
                         ? 'bg-[#172554] border-[#172554] text-[#FAF8F5]'
@@ -312,13 +319,15 @@ export default function OutletPage({ onBack }) {
                   >
                     <Gift className="w-3.5 h-3.5 text-[#C5A059] group-hover:scale-110 transition-transform shrink-0" />
                     <span className="text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest font-bold">
-                      Oferte
+                      Oferta Lunii
                     </span>
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 opacity-70 transition-transform duration-300 shrink-0 ${
-                        isOffersMenuOpen ? 'rotate-180 opacity-100' : 'group-hover:opacity-100'
-                      }`}
-                    />
+                    {OUTLET_OFFER_MENU_ITEMS.length > 1 && (
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 opacity-70 transition-transform duration-300 shrink-0 ${
+                          isOffersMenuOpen ? 'rotate-180 opacity-100' : 'group-hover:opacity-100'
+                        }`}
+                      />
+                    )}
                   </motion.button>
 
                   <AnimatePresence>
@@ -399,7 +408,7 @@ export default function OutletPage({ onBack }) {
                 className="md:self-end mt-2 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 backdrop-blur-md text-[#FAF8F5] shadow-md text-[10px] sm:text-[11px] font-bold tracking-wide"
               >
                 <Calendar className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-                <span>Program de sărbători Închis : 21 Decembrie - 9 Ianuarie</span>
+                <span>Program de sărbători - Închis : 21 Decembrie 2026 - 9 Ianuarie 2027</span>
               </motion.div>
             </nav>
           </header>
@@ -413,7 +422,7 @@ export default function OutletPage({ onBack }) {
                 className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full border border-[#172554]/20 bg-[#FAF8F5]/90 backdrop-blur-md text-[#172554] text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest mb-5 sm:mb-6 shadow-xs"
             >
               <Store className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-              <span>Optică medicală - Consult Oftalmologic</span>
+              <span>Optică Medicală - Consult Oftalmologic</span>
             </motion.div>
 
             <motion.h1
@@ -599,7 +608,7 @@ export default function OutletPage({ onBack }) {
             className="py-14 sm:py-20 px-4 sm:px-6 md:px-16 w-full max-w-7xl mx-auto"
         >
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-xs uppercase tracking-widest mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-xs font-bold uppercase tracking-widest mb-4">
               <Camera className="w-3.5 h-3.5 text-[#C5A059]" />
               <span>Imagini Magazin</span>
             </div>
@@ -725,7 +734,7 @@ export default function OutletPage({ onBack }) {
                       Beta Optic Outlet Timișoara
                     </h3>
                     <p className="text-xs font-bold uppercase tracking-widest text-[#C5A059]">
-                      Oftalmologie-Optometrie-Optică medicală-Outlet
+                      Oftalmologie - Optometrie - Optică medicală - Outlet
                     </p>
                   </div>
 
@@ -887,28 +896,30 @@ export default function OutletPage({ onBack }) {
                     </button>
                   </div>
 
-                  {/* Category Tabs */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-[#FAF8F5] border border-[#E5DEC9]">
-                    {OUTLET_OFFER_MENU_ITEMS.map((tab) => {
-                      const Icon = tab.icon;
-                      const isActive = activeOfferTab === tab.id;
-                      return (
-                        <button
-                          key={tab.id}
-                          type="button"
-                          onClick={() => setActiveOfferTab(tab.id)}
-                          className={`relative flex items-center justify-center gap-2 py-2.5 px-3 min-h-[44px] sm:min-h-0 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
-                            isActive
-                              ? 'bg-[#172554] text-[#FAF8F5] shadow-sm'
-                              : 'text-[#172554]/75 hover:text-[#172554] hover:bg-[#F4EFE6]/70'
-                          }`}
-                        >
-                          <Icon className="w-3.5 h-3.5 shrink-0 text-[#C5A059]" />
-                          <span className="truncate">{tab.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+                  {/* Category Tabs (afișate automat când sunt minim 2 categorii active) */}
+                  {OUTLET_OFFER_MENU_ITEMS.length > 1 && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 p-1.5 rounded-2xl bg-[#FAF8F5] border border-[#E5DEC9]">
+                      {OUTLET_OFFER_MENU_ITEMS.map((tab) => {
+                        const Icon = tab.icon;
+                        const isActive = activeOfferTab === tab.id;
+                        return (
+                          <button
+                            key={tab.id}
+                            type="button"
+                            onClick={() => setActiveOfferTab(tab.id)}
+                            className={`relative flex items-center justify-center gap-2 py-2.5 px-3 min-h-[44px] sm:min-h-0 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                              isActive
+                                ? 'bg-[#172554] text-[#FAF8F5] shadow-sm'
+                                : 'text-[#172554]/75 hover:text-[#172554] hover:bg-[#F4EFE6]/70'
+                            }`}
+                          >
+                            <Icon className="w-3.5 h-3.5 shrink-0 text-[#C5A059]" />
+                            <span className="truncate">{tab.label}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
 
                 {/* Modal Body */}
