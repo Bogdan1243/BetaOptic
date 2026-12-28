@@ -104,11 +104,11 @@ export function LensesSeoPage({ onBack }) {
               <span>Parteneri Oficiali Nikon Lenswear</span>
             </div>
 
-            <h1 className="serif-title text-3xl sm:text-6xl md:text-7xl font-bold text-[#172554] leading-tight mb-5">
+            <h1 className="serif-title text-3xl sm:text-5xl md:text-6xl font-bold text-[#172554] leading-tight mb-5">
               Lentile de Ochelari în Timișoara — Nikon, Zeiss, Hoya, Essilor & ItalLenti
             </h1>
 
-            <p className="text-[#172554]/80 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
+            <p className="text-[#172554]/80 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed mb-8">
               La Beta Optic Timișoara (Strada Lucian Blaga 7), personalizăm lentile progresive,
               monofocale, degresive - office/calculator, fotocromatice și indici de subțiere, protecție UV, lentile degrade adaptate
               prescripției tale oftalmologice și montate computerizat în laboratorul nostru propriu.
@@ -130,10 +130,10 @@ export function LensesSeoPage({ onBack }) {
         {/* Partner Lens Brands from opticData.js */}
         <section className="py-14 sm:py-20 px-4 sm:px-6 md:px-16 max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#172554] mb-4">
+            <h2 className="serif-title text-3xl sm:text-5xl md:text-6xl font-bold text-[#172554] mb-4">
               Producători Mondiali de Lentile Oftalmice
             </h2>
-            <p className="text-[#172554]/75 text-sm sm:text-base">
+            <p className="text-[#172554]/75 text-sm sm:text-base md:text-lg">
               Alegem exclusiv producători care redefinesc performanța optică, puritatea cromatică și rezistența la zgârieturi.
             </p>
           </div>
@@ -215,11 +215,11 @@ export function FramesSeoPage({ onBack }) {
               <span>Showroom Optică Medicală Timișoara</span>
             </div>
 
-            <h1 className="serif-title text-3xl sm:text-6xl md:text-7xl font-bold text-[#172554] leading-tight mb-5">
+            <h1 className="serif-title text-3xl sm:text-5xl md:text-6xl font-bold text-[#172554] leading-tight mb-5">
               Rame de Ochelari de Vedere și Ochelari de Soare în Timișoara
             </h1>
 
-            <p className="text-[#172554]/80 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
+            <p className="text-[#172554]/80 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
               Portofoliul Beta Optic Timișoara reunește peste 35 de case internaționale de optică și
               haute lunetterie — rame din titan japonez pur, corn natural, aur laminat și acetați
               italieni, disponibile pentru probă și ajustare anatomică în showroom-ul de pe Str. Lucian Blaga 7.
@@ -229,7 +229,7 @@ export function FramesSeoPage({ onBack }) {
 
         {/* Main Luxury Frame Brands */}
         <section className="py-14 sm:py-20 px-4 sm:px-6 md:px-16 max-w-7xl mx-auto">
-          <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#172554] text-center mb-10">
+          <h2 className="serif-title text-3xl sm:text-5xl md:text-6xl font-bold text-[#172554] text-center mb-10">
             Colecții Principale — Rame de Vedere
           </h2>
 
@@ -258,7 +258,7 @@ export function FramesSeoPage({ onBack }) {
                   <p className="text-xs font-bold text-[#172554]/65 uppercase tracking-wider mb-4">
                     Materiale: {brand.materials}
                   </p>
-                  <p className="text-[#172554]/85 text-sm leading-relaxed">
+                  <p className="text-[#172554]/85 text-sm sm:text-base leading-relaxed">
                     {brand.text}
                   </p>
                 </div>
@@ -293,7 +293,7 @@ export function FramesSeoPage({ onBack }) {
                   <p className="text-xs font-bold text-[#172554]/65 uppercase tracking-wider mb-4">
                     Materiale: {brand.materials}
                   </p>
-                  <p className="text-[#172554]/85 text-sm leading-relaxed">
+                  <p className="text-[#172554]/85 text-sm sm:text-base leading-relaxed">
                     {brand.text}
                   </p>
                 </div>
@@ -365,11 +365,11 @@ export function AtelierSeoPage({ onBack }) {
               <span>Laborator Propriu Nidek & Essilor Mr. Blue</span>
             </div>
 
-            <h1 className="serif-title text-3xl sm:text-6xl md:text-7xl font-bold text-[#172554] leading-tight mb-5">
+            <h1 className="serif-title text-3xl sm:text-5xl md:text-6xl font-bold text-[#172554] leading-tight mb-5">
               Atelier Montaj Lentile și Ajustare Ochelari în Timișoara
             </h1>
 
-            <p className="text-[#172554]/80 text-base sm:text-lg max-w-3xl mx-auto leading-relaxed">
+            <p className="text-[#172554]/80 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
               La Beta Optic Timișoara (Str. Lucian Blaga 7), montajul lentilelor oftalmice se
               realizează direct în laboratorul nostru propriu, echipat cu sisteme computerizate de
               șlefuire și centrare Nidek și Essilor Mr. Blue, conform standardelor ISO 8980.
@@ -418,7 +418,7 @@ export function AtelierSeoPage({ onBack }) {
           </div>
 
           {/* 7 Process Steps */}
-          <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#172554] text-center mb-10">
+          <h2 className="serif-title text-3xl sm:text-5xl md:text-6xl font-bold text-[#172554] text-center mb-10">
             Cei 7 Pași ai Montajului și Personalizării Ochelarilor
           </h2>
 
@@ -437,11 +437,11 @@ export function AtelierSeoPage({ onBack }) {
                       {step.number}
                     </span>
                   </div>
-                  <h3 className="serif-title text-xl font-bold text-[#172554] mb-2">
+                  <h3 className="serif-title text-2xl font-bold text-[#172554] mb-2">
                     {step.title}
                   </h3>
                   {step.description && (
-                    <p className="text-sm text-[#172554]/80 leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#172554]/80 leading-relaxed">
                       {step.description}
                     </p>
                   )}

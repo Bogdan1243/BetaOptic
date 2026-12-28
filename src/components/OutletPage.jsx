@@ -241,7 +241,7 @@ export default function OutletPage({ onBack }) {
           </div>
 
           {/* Top Bar inside Hero (matches main page HeroSection, does not follow on scroll) */}
-          <header className="relative z-30 w-full pt-5 sm:pt-10 px-4 sm:px-8 md:px-16 flex flex-col md:flex-row md:flex-nowrap items-start justify-between gap-3 sm:gap-4">
+          <header className="relative z-30 w-full pt-5 sm:pt-10 px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row lg:flex-nowrap items-start justify-between gap-3 sm:gap-4">
             <motion.div
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -276,11 +276,11 @@ export default function OutletPage({ onBack }) {
                       if (onBack) onBack();
                     }
                   }}
-                  className="font-[Arial] text-2xl font-bold tracking-widest text-[#172554] uppercase hover:text-[#C5A059] transition-colors cursor-pointer"
+                  className="font-[Arial] text-3xl sm:text-4xl font-black tracking-widest text-[#172554] uppercase block leading-tight whitespace-nowrap hover:text-[#C5A059] transition-colors cursor-pointer"
                 >
-                  BETA OPTIC<sup className="text-xs font-bold align-super ml-0.5">®</sup>
+                  BETA OPTIC<sup className="text-base sm:text-lg font-bold align-super ml-0.5">®</sup>
                 </a>
-                <span className="block text-[12px] tracking-[0.25em] text-[#172554]/70 uppercase font-bold">
+                <span className="block text-sm sm:text-base tracking-[0.18em] text-[#172554] uppercase font-extrabold mt-0.5 leading-snug">
                   Strada Paris nr. 2a, Timișoara <br/>
                   <a
                     href="tel:+40748241952"
@@ -293,8 +293,8 @@ export default function OutletPage({ onBack }) {
               </div>
             </motion.div>
 
-            <nav aria-label="Navigare Outlet" className="relative flex flex-col items-start md:items-end gap-2 w-full md:w-auto md:shrink-0 md:ml-auto">
-              <div className="flex flex-wrap md:flex-nowrap items-center md:justify-end gap-1.5 sm:gap-2">
+            <nav aria-label="Navigare Outlet" className="relative flex flex-col items-start lg:items-end gap-2 w-full lg:w-auto lg:shrink-0 lg:ml-auto">
+              <div className="flex flex-wrap lg:flex-nowrap items-center lg:justify-end gap-1.5 sm:gap-2">
                 {/* Oferte Button with Dropdown (matches HeroSection) */}
                 <div className="sm:relative" ref={offersMenuRef}>
                   <motion.button
@@ -405,7 +405,7 @@ export default function OutletPage({ onBack }) {
                 initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.25 }}
-                className="md:self-end mt-2 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 backdrop-blur-md text-[#FAF8F5] shadow-md text-[10px] sm:text-[11px] font-bold tracking-wide"
+                className="lg:self-end mt-2 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 backdrop-blur-md text-[#FAF8F5] shadow-md text-[10px] sm:text-[11px] font-bold tracking-wide"
               >
                 <Calendar className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
                 <span>Program de sărbători - Închis : 21 Decembrie 2026 - 9 Ianuarie 2027</span>
@@ -429,7 +429,7 @@ export default function OutletPage({ onBack }) {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
-                className="serif-title text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold text-[#172554] leading-tight mb-4 sm:mb-6"
+                className="serif-title text-3xl sm:text-5xl md:text-6xl font-bold text-[#172554] leading-tight mb-4 sm:mb-6"
             >
               Beta Optic Outlet
             </motion.h1>
@@ -438,7 +438,7 @@ export default function OutletPage({ onBack }) {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.2 }}
-                className="text-[#172554]/85 text-sm sm:text-xl font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8"
+                className="text-[#172554]/85 text-sm sm:text-base md:text-lg font-normal max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8"
             >
               Aceeași grijă pentru vederea ta, colecții de rame atent selecționate.
             </motion.p>
@@ -485,10 +485,10 @@ export default function OutletPage({ onBack }) {
                 <Stethoscope className="w-3.5 h-3.5 text-[#C5A059]" />
                 <span>Cabinet Oftalmologic Outlet</span>
               </div>
-              <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#172554] leading-tight mb-4">
+              <h2 className="serif-title text-3xl sm:text-5xl md:text-6xl font-bold text-[#172554] leading-tight mb-4">
                 Medici Colaboratori Beta Optic
               </h2>
-              <p className="text-[#172554]/75 text-sm sm:text-base font-light">
+              <p className="text-[#172554]/75 text-sm sm:text-base md:text-lg font-normal">
                 Un hub de medici tineri, specialiști oftalmologi care oferă consultații în cadrul locației Beta Optic Outlet.
               </p>
             </div>
@@ -566,6 +566,17 @@ export default function OutletPage({ onBack }) {
                   </motion.div>
               ))}
             </MobileCarouselGrid>
+
+            <div className="mt-7 sm:mt-10 flex justify-center">
+              <a
+                href="tel:+40748241952"
+                aria-label="Sună pentru programări la Beta Optic Outlet: 0748 241 952"
+                className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 min-h-[44px] rounded-full bg-[#172554] text-[#FAF8F5] hover:bg-[#C5A059] hover:text-[#172554] text-xs sm:text-sm font-bold tracking-wider shadow-md transition-all duration-300 group"
+              >
+                <Phone className="w-4 h-4 text-[#C5A059] group-hover:text-[#172554] transition-colors shrink-0" aria-hidden="true" />
+                <span>Programări : 0748 241 952</span>
+              </a>
+            </div>
           </section>
 
           {/* SECTION 2: Oferta Lunii Outlet */}
@@ -612,10 +623,10 @@ export default function OutletPage({ onBack }) {
               <Camera className="w-3.5 h-3.5 text-[#C5A059]" />
               <span>Imagini Magazin</span>
             </div>
-            <h2 className="serif-title text-3xl sm:text-5xl font-bold text-[#172554] leading-tight mb-4">
+            <h2 className="serif-title text-3xl sm:text-5xl md:text-6xl font-bold text-[#172554] leading-tight mb-4">
               Galeria Beta Optic Outlet
             </h2>
-            <p className="text-[#172554]/75 text-sm sm:text-base font-light">
+            <p className="text-[#172554]/75 text-sm sm:text-base md:text-lg font-normal">
               Explorează atmosfera și colecțiile expuse în cadrul locației noastre Outlet.
             </p>
           </div>

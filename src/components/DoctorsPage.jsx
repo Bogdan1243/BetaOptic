@@ -26,6 +26,7 @@ import {
   Send,
   Stethoscope,
   Clock,
+  Phone,
   X,
 } from 'lucide-react';
 import { DOCTORS_DATA } from '../data/doctorsData';
@@ -387,6 +388,17 @@ export default function DoctorsPage({ onBack }) {
             </motion.div>
           ))}
         </MobileCarouselGrid>
+
+        <div className="mt-6 sm:mt-8 flex justify-center">
+          <a
+            href="tel:+40721316224"
+            aria-label="Sună pentru programări la Beta Optic: 0721 316 224"
+            className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 min-h-[44px] rounded-full bg-[#172554] text-[#FAF8F5] hover:bg-[#C5A059] hover:text-[#172554] text-xs sm:text-sm font-bold tracking-wider shadow-md transition-all duration-300 group"
+          >
+            <Phone className="w-4 h-4 text-[#C5A059] group-hover:text-[#172554] transition-colors shrink-0" aria-hidden="true" />
+            <span>Programări : 0721 316 224</span>
+          </a>
+        </div>
       </section>
 
       {/* Galerie Foto Aparatură Oftalmologică (fără text suprapus) */}
@@ -430,6 +442,17 @@ export default function DoctorsPage({ onBack }) {
             </motion.div>
           ))}
         </MobileCarouselGrid>
+
+        <div className="mt-6 sm:mt-8 flex justify-center">
+          <a
+            href="tel:+40721316224"
+            aria-label="Sună pentru programări la Beta Optic: 0721 316 224"
+            className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3 min-h-[44px] rounded-full bg-[#172554] text-[#FAF8F5] hover:bg-[#C5A059] hover:text-[#172554] text-xs sm:text-sm font-bold tracking-wider shadow-md transition-all duration-300 group"
+          >
+            <Phone className="w-4 h-4 text-[#C5A059] group-hover:text-[#172554] transition-colors shrink-0" aria-hidden="true" />
+            <span>Programări : 0721 316 224</span>
+          </a>
+        </div>
       </section>
       </main>
 
@@ -448,15 +471,15 @@ export default function DoctorsPage({ onBack }) {
           </div>
 
           <div className="space-y-3">
-            <p className="text-sm sm:text-lg text-[#FAF8F5]/75 max-w-xl mx-auto font-light leading-relaxed">
+            <p className="text-sm sm:text-base md:text-lg text-[#FAF8F5]/75 max-w-2xl mx-auto font-normal leading-relaxed">
               La Beta Optic, consultațiile sunt efectuate de medici oftalmologi cu aparatură de ultimă generație: consult oftalmologic pentru prescripții ochelari și lentile de contact, biomicroscopie, investigații biometru Topcon MYAH, screening miopie (măsurarea axului antero-posterior pentru monitorizarea stopării miopiei), analiză sindrom ochi uscat, topografie corneană (screening Keratoconus) și măsurarea tensiunii oculare.
             </p>
 
-            <p className="text-sm sm:text-lg py-4 sm:py-6">
+            <p className="text-sm sm:text-base md:text-lg font-bold py-3 sm:py-5">
               *Prețul consultației variază între 200 și 350 de RON.
             </p>
 
-            <h3 className="serif-title text-xl sm:text-3xl font-bold text-[#FAF8F5]">
+            <h3 className="serif-title text-2xl sm:text-4xl md:text-5xl font-bold text-[#FAF8F5]">
               Te Așteptăm la Beta Optic Timișoara
             </h3>
           </div>

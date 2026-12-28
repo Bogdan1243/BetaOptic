@@ -96,7 +96,7 @@ export function PrivacyPolicyPage({ onBack }) {
           </p>
         </div>
 
-        <div className="p-6 sm:p-8 rounded-3xl bg-[#F4EFE6] border border-[#E5DEC9] space-y-6 text-sm leading-relaxed text-[#172554]/90">
+        <div className="p-6 sm:p-8 rounded-3xl bg-[#F4EFE6] border border-[#E5DEC9] space-y-6 text-sm sm:text-base leading-relaxed text-[#172554]/90">
           <section className="space-y-2">
             <h2 className="serif-title text-2xl font-bold text-[#172554]">
               1. Informații Generale și Date de Contact
