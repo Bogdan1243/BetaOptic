@@ -77,6 +77,16 @@ const OUTLET_OFFER_MENU_ITEMS = [
 export const OUTLET_GALLERY_IMAGES = [
   // Rândul 1: Exterior (3)
   {
+    id: 'outlet-ext-2',
+    src: outletExterior2,
+    srcSet: `${outletExterior2_640} 640w, ${outletExterior2_960} 960w, ${outletExterior2_1280} 1280w, ${outletExterior2} 1440w`,
+    sizes: '(max-width: 767px) 360px, (max-width: 1023px) 640px, 1440px',
+    width: 1440,
+    height: 1080,
+    title: 'Vitrina și Firma Luminoasă Beta Optic Outlet',
+    caption: 'Fațada iluminată și vitrina Beta Optic Outlet (Strada Paris 2a)',
+  },
+  {
     id: 'outlet-video-fatada',
     type: 'video',
     src: outletFatadaVideo,
@@ -86,16 +96,6 @@ export const OUTLET_GALLERY_IMAGES = [
     height: 1080,
     title: 'Video Fațadă Beta Optic Outlet',
     caption: 'Prezentare video a magazinului Beta Optic Outlet (Strada Paris 2a)',
-  },
-  {
-    id: 'outlet-ext-2',
-    src: outletExterior2,
-    srcSet: `${outletExterior2_640} 640w, ${outletExterior2_960} 960w, ${outletExterior2_1280} 1280w, ${outletExterior2} 1440w`,
-    sizes: '(max-width: 767px) 360px, (max-width: 1023px) 640px, 1440px',
-    width: 1440,
-    height: 1080,
-    title: 'Vitrina și Firma Luminoasă Beta Optic Outlet',
-    caption: 'Fațada iluminată și vitrina Beta Optic Outlet (Strada Paris 2a)',
   },
   {
     id: 'outlet-ext',

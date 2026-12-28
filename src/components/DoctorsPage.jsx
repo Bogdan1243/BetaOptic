@@ -216,28 +216,16 @@ export default function DoctorsPage({ onBack }) {
   return (
     <div className="min-h-screen w-full bg-[#FAF8F5] text-[#172554] selection:bg-[#172554] selection:text-[#FAF8F5] font-sans antialiased overflow-x-hidden">
       
-      {/* Top Sticky Navigation Bar */}
-      <header className="sticky top-0 z-40 w-full bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#172554]/10 px-4 sm:px-6 md:px-16 py-3 sm:py-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          
-          {/* Back Button + Brand Logo */}
-          <div className="flex items-center justify-between sm:justify-start gap-2 sm:gap-6 w-full sm:w-auto">
-            <a
-              href="/"
-              onClick={(e) => {
-                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
-                  e.preventDefault();
-                  if (onBack) onBack();
-                }
-              }}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 min-h-[42px] md:min-h-0 rounded-full border border-[#172554]/20 bg-[#F4EFE6] hover:bg-[#172554] hover:text-[#FAF8F5] text-[11px] sm:text-xs uppercase tracking-wider font-bold transition-all duration-300 shadow-xs group cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#C5A059] group-hover:text-[#FAF8F5] group-hover:-translate-x-1 transition-transform shrink-0" />
-              <span>Pagina Principală</span>
-            </a>
-
-            <div className="h-6 w-px bg-[#172554]/15 hidden sm:block" />
-
+      <main>
+      {/* Top Branding Header & Hero Section (matches main page HeroSection & OutletPage) */}
+      <section className="w-full relative overflow-hidden bg-gradient-to-b from-[#F4EFE6]/60 to-[#FAF8F5]">
+        <header className="relative z-30 w-full pt-5 sm:pt-10 px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row lg:flex-nowrap items-start justify-between gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="flex items-start gap-3.5"
+          >
             <a
               href="/"
               aria-label="Beta Optic Timișoara — Pagina Principală"
@@ -247,34 +235,83 @@ export default function DoctorsPage({ onBack }) {
                   if (onBack) onBack();
                 }
               }}
-              className="flex items-center gap-2 sm:gap-2.5 min-h-[42px] md:min-h-0 text-left cursor-pointer group shrink-0"
+              className="w-14 h-14 rounded-full border border-[#172554]/30 flex items-center justify-center bg-[#FAF8F5]/75 backdrop-blur-md p-2 shrink-0 mt-1 shadow-xs hover:border-[#C5A059] transition-colors cursor-pointer"
             >
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#172554]/30 flex items-center justify-center bg-[#FAF8F5] p-1.5 group-hover:border-[#C5A059] transition-colors shrink-0">
-                <img
-                  src={glassesLogo}
-                  alt="Sigla Beta Optic Timișoara"
-                  width="36"
-                  height="26"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div>
-                <span className="serif-title text-sm sm:text-lg font-bold tracking-wider sm:tracking-widest text-[#172554] uppercase leading-none block whitespace-nowrap">
-                  BETA OPTIC<sup className="text-[9px] sm:text-[10px] font-bold align-super ml-0.5">®</sup>
-                </span>
-                <span className="text-[8px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.25em] text-[#172554]/60 uppercase font-bold block mt-0.5">
-                  Timișoara
-                </span>
-              </div>
+              <img
+                src={glassesLogo}
+                alt="Sigla Beta Optic Timișoara"
+                width="48"
+                height="34"
+                className="w-full h-full object-contain"
+              />
             </a>
-          </div>
+            <div>
+              <a
+                href="/"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    if (onBack) onBack();
+                  }
+                }}
+                className="font-[Arial] text-3xl sm:text-4xl font-black tracking-widest text-[#172554] uppercase block leading-tight whitespace-nowrap hover:text-[#C5A059] transition-colors cursor-pointer"
+              >
+                BETA OPTIC<sup className="text-base sm:text-lg font-bold align-super ml-0.5">®</sup>
+              </a>
+              <span className="block text-sm sm:text-base tracking-[0.18em] text-[#172554] uppercase font-extrabold mt-0.5 leading-snug">
+                Strada Lucian Blaga nr. 7, Timișoara <br />
+                <a
+                  href="tel:+40721316224"
+                  aria-label="Sună la Beta Optic: 0721 316 224"
+                  className="inline-block hover:text-[#C5A059] underline-offset-4 hover:underline transition-colors"
+                >
+                  0721 316 224
+                </a>
+              </span>
+              <span className="block text-sm sm:text-sm tracking-[0.18em] text-[#172554] uppercase font-extrabold my-4 sm:my-5 leading-snug">
+                Optică Medicală - Consult Oftalmologic
+              </span>
+              <ul className="space-y-1.5 text-[11px] sm:text-xs tracking-[0.15em] text-[#172554] uppercase font-bold">
+                <li className="flex items-center gap-1.5">
+                  <span className="text-[#C5A059] font-black">—</span>
+                  <span>Lentile personalizate progresive</span>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span className="text-[#C5A059] font-black">—</span>
+                  <span>Atelier propriu de montaj lentile</span>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span className="text-[#C5A059] font-black">—</span>
+                  <span>Colecții ample de rame premium, de nișă și clasice</span>
+                </li>
+              </ul>
+            </div>
+          </motion.div>
 
-        </div>
-      </header>
+          <nav aria-label="Navigare Medici" className="relative flex items-center lg:justify-end w-full lg:w-auto lg:shrink-0 lg:ml-auto">
+            <motion.a
+              href="/"
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1 }}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  if (onBack) onBack();
+                }
+              }}
+              className="inline-flex items-center gap-2 sm:gap-2.5 px-3.5 sm:px-5 py-2.5 min-h-[44px] md:min-h-0 rounded-full bg-[#FAF8F5]/85 hover:bg-[#172554] border border-[#172554]/20 hover:border-[#172554] backdrop-blur-md text-[#172554] hover:text-[#FAF8F5] transition-all duration-300 shadow-sm cursor-pointer group whitespace-nowrap"
+            >
+              <ArrowLeft className="w-4 h-4 text-[#C5A059] group-hover:-translate-x-1 transition-transform shrink-0" />
+              <span className="text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest font-bold">
+                Pagina Principală
+              </span>
+            </motion.a>
+          </nav>
+        </header>
 
-      <main>
-      {/* Hero Section of Doctors Page */}
-      <section className="pt-8 pb-5 sm:pt-12 sm:pb-7 px-4 sm:px-6 md:px-16 w-full relative overflow-hidden bg-gradient-to-b from-[#F4EFE6]/60 to-[#FAF8F5]">
+        {/* Hero Section of Doctors Page */}
+        <div className="pt-8 pb-5 sm:pt-10 sm:pb-7 px-4 sm:px-6 md:px-16 w-full relative">
         <div className="max-w-5xl mx-auto text-center">
           
           <motion.div
@@ -309,6 +346,7 @@ export default function DoctorsPage({ onBack }) {
             </div>
           </motion.div>
 
+        </div>
         </div>
       </section>
 
