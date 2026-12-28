@@ -31,7 +31,7 @@ export const HERO_DATA = {
       question: "Timpul alocat finalizării comenzii depinde de tipul lentilelor alese. Deoarece montajul se face în laboratorul nostru propriu din Timișoara, predarea este rapidă și atent verificată.",
     },
     {
-      question: "Colaborăm cu Nikon — ca unici parteneri oficiali în Timișoara — Hoya, Zeiss, Essilor și ItalLenti, iar portofoliul de rame include Brunello Cucinelli, Linda Farrow, Henry Jullien, Blackfin, Miu Miu, Maui Jim, Tom Ford și Ray-Ban.",
+      question: "Colaborăm cu Nikon — parteneri oficiali Nikon Lenswear — Hoya, Zeiss, Essilor și ItalLenti, iar portofoliul de rame include Brunello Cucinelli, Linda Farrow, Henry Jullien, Blackfin, Miu Miu, Maui Jim, Tom Ford și Ray-Ban.",
 
     },
     // DE VERIFICAT: Adaugă perioada exactă de garanție comercială (ex. 24 luni) pentru rame și tratamentele lentilelor.
@@ -131,8 +131,8 @@ export const LENS_BRANDS_MAIN = [
     topBadge: "Claritate fără compromis",
     tagline: "Inginerie Ultra-Subțire de Înaltă Definiție",
     origin: "Japonia",
-    badge: "Singurii Parteneri Oficiali Nikon din Timișoara",
-    text: "Nikon: Măiestria legendară a opticii nipone, tradusă într-o estetică a invizibilului. Suntem singurii parteneri oficiali Nikon din Timișoara. Lentilele Nikon se disting printr-un design ultra-plat și o reducere remarcabilă a grosimii, păstrând liniile feței complet nealterate. O performanță vizuală de înaltă definiție, ascunsă în lentile fine."
+    badge: "Parteneri Oficiali Nikon Lenswear",
+    text: "Nikon: Măiestria legendară a opticii nipone, tradusă într-o estetică a invizibilului. Suntem parteneri oficiali Nikon Lenswear. Lentilele Nikon se disting printr-un design ultra-plat și o reducere remarcabilă a grosimii, păstrând liniile feței complet nealterate. O performanță vizuală de înaltă definiție, ascunsă în lentile fine."
   },
   {
     id: "hoya",

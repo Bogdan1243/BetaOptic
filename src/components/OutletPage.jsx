@@ -77,16 +77,6 @@ const OUTLET_OFFER_MENU_ITEMS = [
 export const OUTLET_GALLERY_IMAGES = [
   // Rândul 1: Exterior (3)
   {
-    id: 'outlet-ext',
-    src: outletExterior,
-    srcSet: `${outletExterior640} 640w, ${outletExterior960} 960w, ${outletExterior1280} 1280w, ${outletExterior} 1920w`,
-    sizes: '(max-width: 767px) 360px, (max-width: 1023px) 640px, 1920px',
-    width: 1920,
-    height: 1076,
-    title: 'Fațada Beta Optic Outlet',
-    caption: 'Exteriorul magazinului Beta Optic Outlet',
-  },
-  {
     id: 'outlet-video-fatada',
     type: 'video',
     src: outletFatadaVideo,
@@ -106,6 +96,16 @@ export const OUTLET_GALLERY_IMAGES = [
     height: 1080,
     title: 'Vitrina și Firma Luminoasă Beta Optic Outlet',
     caption: 'Fațada iluminată și vitrina Beta Optic Outlet (Strada Paris 2a)',
+  },
+  {
+    id: 'outlet-ext',
+    src: outletExterior,
+    srcSet: `${outletExterior640} 640w, ${outletExterior960} 960w, ${outletExterior1280} 1280w, ${outletExterior} 1920w`,
+    sizes: '(max-width: 767px) 360px, (max-width: 1023px) 640px, 1920px',
+    width: 1920,
+    height: 1076,
+    title: 'Fațada Beta Optic Outlet',
+    caption: 'Exteriorul magazinului Beta Optic Outlet',
   },
   // Rândul 2: Interior (3)
   {
@@ -528,15 +528,16 @@ export default function OutletPage({ onBack }) {
                           <span className="block text-[10px] uppercase tracking-widest font-bold text-[#172554]/60">
                             Program consultații
                           </span>
-                          <div className="grid grid-cols-[auto_1fr] gap-x-2.5 gap-y-1 tabular-nums">
+                          <div className="grid grid-cols-[auto_auto_1fr] gap-x-1.5 gap-y-1 tabular-nums">
                             {(Array.isArray(doctor.schedule) ? doctor.schedule : [doctor.schedule]).map((line, i) => {
                               const colonIdx = typeof line === 'string' ? line.indexOf(':') : -1;
                               if (colonIdx !== -1) {
                                 return (
                                   <React.Fragment key={i}>
                                     <span className="font-bold text-[#172554] whitespace-nowrap">
-                                      {line.slice(0, colonIdx + 1).trim()}
+                                      {line.slice(0, colonIdx).trim()}
                                     </span>
+                                    <span className="font-bold text-[#172554]" aria-hidden="true">:</span>
                                     <span className="font-bold text-[#172554]">
                                       {line.slice(colonIdx + 1).trim()}
                                     </span>
@@ -544,7 +545,7 @@ export default function OutletPage({ onBack }) {
                                 );
                               }
                               return (
-                                <span key={i} className="col-span-2 font-bold text-[#172554]">
+                                <span key={i} className="col-span-3 font-bold text-[#172554]">
                                   {line}
                                 </span>
                               );
@@ -749,9 +750,14 @@ export default function OutletPage({ onBack }) {
                         <strong className="block text-xs font-bold uppercase tracking-wider text-[#FAF8F5]/60 mb-1">
                           Program Programări & Consult
                         </strong>
-                        <span className="font-bold">Luni - Vineri: 10:00 - 18:00</span>
-                        <br />
-                        <span className="font-bold">Sâmbătă - Duminică: Închis</span>
+                        <div className="grid grid-cols-[auto_auto_1fr] gap-x-1.5 gap-y-0.5 tabular-nums font-bold">
+                          <span className="whitespace-nowrap">Luni - Vineri</span>
+                          <span aria-hidden="true">:</span>
+                          <span>10:00 - 18:00</span>
+                          <span className="whitespace-nowrap">Sâmbătă - Duminică</span>
+                          <span aria-hidden="true">:</span>
+                          <span>Închis</span>
+                        </div>
                       </div>
                     </div>
 

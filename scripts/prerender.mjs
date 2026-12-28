@@ -270,7 +270,7 @@ const LENSES_JSON_LD = buildSubpageJsonLd({
   url: 'https://betaoptic.ro/lentile-ochelari-timisoara',
   name: 'Lentile de Ochelari Timișoara — Nikon, Zeiss, Hoya, Essilor & ItalLenti',
   description:
-    'Lentile de ochelari personalizate în Timișoara la Beta Optic: singurii parteneri oficiali Nikon în Timișoara, plus lentile Zeiss, Hoya, Essilor și ItalLenti.',
+    'Lentile de ochelari personalizate în Timișoara la Beta Optic: parteneri oficiali Nikon Lenswear, plus lentile Zeiss, Hoya, Essilor și ItalLenti.',
   breadcrumbName: 'Lentile de Ochelari Timișoara',
 });
 
@@ -326,7 +326,7 @@ const ROUTES = [
     view: 'lenses',
     outFile: path.join('lentile-ochelari-timisoara', 'index.html'),
     description:
-      'Lentile de ochelari în Timișoara la Beta Optic (Str. Lucian Blaga 7): singurii parteneri oficiali Nikon în Timișoara, plus lentile progresive și monofocale Zeiss, Hoya, Essilor și ItalLenti.',
+      'Lentile de ochelari în Timișoara la Beta Optic (Str. Lucian Blaga 7): parteneri oficiali Nikon Lenswear, plus lentile progresive și monofocale Zeiss, Hoya, Essilor și ItalLenti.',
     canonical: 'https://betaoptic.ro/lentile-ochelari-timisoara',
     jsonLd: LENSES_JSON_LD,
   },

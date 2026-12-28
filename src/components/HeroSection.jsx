@@ -60,7 +60,7 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
       </div>
 
       {/* Top Ambient Branding Watermark & Top-Right Action Buttons */}
-      <header className="relative z-30 w-full pt-5 sm:pt-10 px-4 sm:px-8 md:px-16 flex flex-col md:flex-row md:flex-nowrap items-start justify-between gap-3 sm:gap-4">
+      <header className="relative z-30 w-full pt-5 sm:pt-10 px-4 sm:px-8 lg:px-16 flex flex-col lg:flex-row lg:flex-nowrap items-start justify-between gap-3 sm:gap-4">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -112,8 +112,8 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
         </motion.div>
 
         {/* Top-Right Action Group: 3 Buttons on Top Row + Holiday Schedule Badge */}
-        <nav aria-label="Navigare principală" className="relative flex flex-col items-start md:items-end gap-2 w-full md:w-auto md:shrink-0 md:ml-auto">
-          <div className="flex flex-wrap md:flex-nowrap items-center md:justify-end gap-1.5 sm:gap-2">
+        <nav aria-label="Navigare principală" className="relative flex flex-col items-start lg:items-end gap-2 w-full lg:w-auto lg:shrink-0 lg:ml-auto">
+          <div className="flex flex-wrap lg:flex-nowrap items-center lg:justify-end gap-1.5 sm:gap-2">
           {/* 1. Medicii Noștri Button */}
           <motion.a
             href="/medici"
@@ -130,13 +130,13 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
           >
             <Stethoscope className="w-3.5 h-3.5 text-[#C5A059] group-hover:scale-110 transition-transform shrink-0" />
             <span className="text-[10px] sm:text-[11px] uppercase tracking-wider font-bold">
-              <span className="sm:hidden" aria-hidden="true">Medici</span>
-              <span className="sr-only sm:not-sr-only">Medici Colaboratori</span>
+              Medici<span className="hidden sm:inline"> Colaboratori</span>
             </span>
             <ArrowRight className="w-3 h-3 opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all hidden sm:block" />
           </motion.a>
 
-          {/* 2. Oferte Button with Dropdown */}
+          {/* 2. Oferte Button with Dropdown (ascuns temporar până la adăugarea de noi oferte) */}
+          {/*
           <div className="sm:relative" ref={offersMenuRef}>
             <motion.button
               initial={{ opacity: 0, y: -10 }}
@@ -210,6 +210,7 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
               )}
             </AnimatePresence>
           </div>
+          */}
 
           {/* 3. Outlet Button — on the top-right row */}
           <motion.a
@@ -237,10 +238,10 @@ export default function HeroSection({ onOpenDoctors, onOpenOffer, onOpenOutlet }
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.25 }}
-            className="md:self-end mt-2 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 backdrop-blur-md text-[#FAF8F5] shadow-md text-[10px] sm:text-[11px] font-bold tracking-wide"
+            className="lg:self-end mt-2 inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#660413] border border-[#FAF8F5]/25 backdrop-blur-md text-[#FAF8F5] shadow-md text-[10px] sm:text-[11px] font-bold tracking-wide"
           >
             <Calendar className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-            <span>Program de sărbători Închis : 21 Decembrie - 9 Ianuarie</span>
+            <span>Program de sărbători Închis : 21 Decembrie 2026 - 9 Ianuarie 2027</span>
           </motion.div>
         </nav>
       </header>

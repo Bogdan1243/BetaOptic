@@ -345,15 +345,16 @@ export default function DoctorsPage({ onBack }) {
                     <span className="block text-[10px] uppercase tracking-widest font-bold text-[#172554]/60">
                       Program consultații
                     </span>
-                    <div className="grid grid-cols-[auto_1fr] gap-x-2.5 gap-y-1 tabular-nums">
+                    <div className="grid grid-cols-[auto_auto_1fr] gap-x-1.5 gap-y-1 tabular-nums">
                       {(Array.isArray(doctor.schedule) ? doctor.schedule : [doctor.schedule]).map((line, i) => {
                         const colonIdx = typeof line === 'string' ? line.indexOf(':') : -1;
                         if (colonIdx !== -1) {
                           return (
                             <React.Fragment key={i}>
                               <span className="font-bold text-[#172554] whitespace-nowrap">
-                                {line.slice(0, colonIdx + 1).trim()}
+                                {line.slice(0, colonIdx).trim()}
                               </span>
+                              <span className="font-bold text-[#172554]" aria-hidden="true">:</span>
                               <span className="font-bold text-[#172554]">
                                 {line.slice(colonIdx + 1).trim()}
                               </span>
@@ -361,7 +362,7 @@ export default function DoctorsPage({ onBack }) {
                           );
                         }
                         return (
-                          <span key={i} className="col-span-2 font-bold text-[#172554]">
+                          <span key={i} className="col-span-3 font-bold text-[#172554]">
                             {line}
                           </span>
                         );
@@ -461,7 +462,7 @@ export default function DoctorsPage({ onBack }) {
           </div>
           <div className="pt-8 text-s font-bold text-[#FAF8F5]/50 border-t border-[#FAF8F5]/10 flex flex-col sm:flex-row items-center justify-between gap-3">
             <span>
-              Strada Lucian Blaga 7, Timișoara • Luni - Vineri: 09:00 - 18:00 <br /> Sâmbătă: 09:00 - 13:00
+              Strada Lucian Blaga 7, Timișoara • Luni - Vineri : 09:00 - 18:00 <br /> Sâmbătă : 09:00 - 13:00
             </span>
             <span>BETA OPTIC S.R.L. © {new Date().getFullYear()}</span>
           </div>

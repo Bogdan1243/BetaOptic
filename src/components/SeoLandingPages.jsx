@@ -101,7 +101,7 @@ export function LensesSeoPage({ onBack }) {
           <div className="max-w-5xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#172554]/15 bg-[#F4EFE6] text-[#172554] text-xs font-bold uppercase tracking-widest mb-5">
               <Disc className="w-3.5 h-3.5 text-[#C5A059] shrink-0" />
-              <span>Singurii Parteneri Oficiali Nikon în Timișoara</span>
+              <span>Parteneri Oficiali Nikon Lenswear</span>
             </div>
 
             <h1 className="serif-title text-3xl sm:text-6xl md:text-7xl font-bold text-[#172554] leading-tight mb-5">

@@ -119,7 +119,6 @@ export default function FrameBrandsSection({ onOpenExtraFrames }) {
                 transition={{ delay: 0.2 }}
                 className="text-[#172554]/75 text-sm sm:text-base md:text-lg font-normal"
             >
-              Rame alese pentru personalitate, rigoare inginerească și nobilimea materialelor.
             </motion.p>
           </div>
 

@@ -11,9 +11,9 @@ export const DOCTORS_DATA = [
     name: "Dr. Gherman Cristiana",
     title: "Medic Primar Oftalmolog",
     schedule: [
-        "Luni: 13:00 - 16:00",
-        "Vineri: 11:00 - 13:30",
-        "Sâmbătă: 10:00 - 13:00 (Alternativ)"
+        "Luni : 13:00 - 16:00",
+        "Vineri : 11:00 - 13:30",
+        "Sâmbătă : 10:00 - 13:00 (Alternativ)"
     ],
   },
   {
@@ -21,9 +21,9 @@ export const DOCTORS_DATA = [
     name: "Dr. Oroș Nicoleta",
     title: "Medic Specialist Oftalmolog",
     schedule: [
-        "Marți: 13:00 - 18:00",
-        "Miercuri: 13:00 - 18:00",
-        "Sâmbătă: 10:00 - 13:00 (Alternativ)"
+        "Marți : 13:00 - 18:00",
+        "Miercuri : 13:00 - 18:00",
+        "Sâmbătă : 10:00 - 13:00 (Alternativ)"
 
     ],
   },
@@ -35,7 +35,7 @@ export const OUTLET_DOCTORS_DATA = [
     name: "Dr. Calaver Iancu Daniela",
     title: "Medic Specialist Oftalmolog",
     schedule: [
-        "Joi: 15:30 - 17:30"
+        "Joi : 15:30 - 17:30"
     ],
   },
   {
@@ -43,8 +43,8 @@ export const OUTLET_DOCTORS_DATA = [
     name: "Dr. Costache Georgiana Larisa",
     title: "Medic Specialist Oftalmolog",
     schedule: [
-        "Luni: 14:30 - 17:30",
-        "Miercuri: 14:00 - 16:00"
+        "Luni : 14:30 - 17:30",
+        "Miercuri : 14:00 - 16:00"
     ],
   },
   {
